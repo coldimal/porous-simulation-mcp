@@ -140,7 +140,21 @@ def main():
         "PorousBench-1.0",
         {
             **common,
-            "README.md": b"# PorousBench 1.0\n\n[Dataset card and reproduction guide](benchmark/README.md) | [Paired results](benchmark/RESULTS.md) | [Verified fields](benchmark/grounded/README.md) | [Data license](benchmark/LICENSE.md)\n\nThe bundled MCP software is MIT licensed. RASPA3 model definitions retain the notice in [src/porous/data/LICENSE.md](src/porous/data/LICENSE.md).\n",
+            "README.md": """# PorousBench 1.0
+
+[English](#english) · [中文](#中文)
+
+## English
+
+Start with the [dataset and reproduction guide](benchmark/README.md).
+Compare the [original results](benchmark/RESULTS.md) with [direct field delivery](benchmark/grounded/README.md).
+The bundled server is MIT licensed. See the [data license](benchmark/LICENSE.md) and [RASPA3 notice](src/porous/data/LICENSE.md).
+
+## 中文
+
+先阅读[数据与复现指南](benchmark/README.md#中文)，再对比[原版成绩](benchmark/RESULTS.md)和[直接读取字段的复测](benchmark/grounded/README.md#中文)。
+随包服务采用 MIT 许可。请核对[基准数据授权](benchmark/LICENSE.md)与 [RASPA3 声明](src/porous/data/LICENSE.md)。
+""".encode("utf8"),
             "CITATION.cff": common["benchmark/CITATION.cff"],
         },
     )
