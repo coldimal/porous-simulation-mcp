@@ -1,343 +1,343 @@
-# 文件用途索引
+# Repository file guide
 
-共 173 个文件。使用 Ctrl+F 或 ⌘F 搜索文件名、工具或物理量。点击文件名查看内容。
+Browse all 173 tracked files. Use Ctrl+F or ⌘F to find a filename, tool or physical quantity.
 
-维护时先更新对应目录 README 的用途表，再暂存新增文件并在仓库根运行 `python scripts/file_guide.py`。
+To update this index, edit the English file descriptions in the relevant README, stage new files and run `python scripts/file_guide.py` from the repository root.
 
-## 根目录
+## Repository root
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`.gitattributes`](.gitattributes) | 固定文本换行，保留 CIF、JSON、JSONL 和 CSV 数据的原始字节。 |
-| [`.gitignore`](.gitignore) | 排除密钥、计算工作区、账本、测试记录和本地构建产物。 |
-| [`CITATION.cff`](CITATION.cff) | 为 GitHub 的引用功能提供软件名称、版本和署名。 |
-| [`FILES.md`](FILES.md) | 全仓文件索引，可在 GitHub 页内搜索文件名和科学术语。 |
-| [`LICENSE`](LICENSE) | 原创软件的 MIT 许可。 |
-| [`README.md`](README.md) | 服务安装、客户端配置、DeepSeek 示例、评测范围与项目授权。 |
-| [`THIRD_PARTY.md`](THIRD_PARTY.md) | 区分原创代码、基准数据、结构、力场与协议样本的授权。 |
-| [`pyproject.toml`](pyproject.toml) | 声明 Python 版本、可选依赖、包数据和 `porous-mcp` 命令。 |
-| [`requirements.lock`](requirements.lock) | 记录验证环境的 Python 依赖版本，外部模拟程序需单独安装。 |
-| [`server.py`](server.py) | 从源码启动 stdio 服务，转交给 Python 主入口。 |
-| [`start.ps1`](start.ps1) | 在 Windows 通过 Ubuntu WSL 启动服务，转发标准输入和可选开关。 |
+| [`.gitattributes`](.gitattributes) | Normalize source line endings while preserving the exact bytes of CIF, JSON, JSONL and CSV files. |
+| [`.gitignore`](.gitignore) | Exclude credentials, workspaces, ledgers, test evidence and local builds from Git. |
+| [`CITATION.cff`](CITATION.cff) | Provide GitHub with the software title, version and citation credits. |
+| [`FILES.md`](FILES.md) | Search all tracked files by name, scientific quantity or purpose. |
+| [`LICENSE`](LICENSE) | Set the MIT license terms for the original software. |
+| [`README.md`](README.md) | Install the server, connect a client, try DeepSeek and interpret benchmark results. |
+| [`THIRD_PARTY.md`](THIRD_PARTY.md) | Identify the licenses for benchmark data, structures, force fields and protocol fixtures. |
+| [`pyproject.toml`](pyproject.toml) | Define Python requirements, optional dependencies, package data and the `porous-mcp` command. |
+| [`requirements.lock`](requirements.lock) | Pin Python packages for the verification environment. Install external engines separately. |
+| [`server.py`](server.py) | Launch the stdio server from a source checkout through `porous.main`. |
+| [`start.ps1`](start.ps1) | Start the server from Windows through Ubuntu WSL and forward profile flags. |
 
 ## .github/workflows
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`ci.yml`](.github/workflows/ci.yml) | 推送和提交 PR 后构建安装包、重放离线成绩、运行测试并检查导出。 |
+| [`ci.yml`](.github/workflows/ci.yml) | Build the wheel, check documentation, replay offline results, run tests and verify exports on pushes and pull requests. |
 
 ## benchmark
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`CITATION.cff`](benchmark/CITATION.cff) | 描述 PorousBench 的名称、版本和署名，供引用基准时使用。 |
-| [`LICENSE.md`](benchmark/LICENSE.md) | 说明原创题目、标注和示例记录的授权边界。 |
-| [`README.md`](benchmark/README.md) | 复算 DeepSeek 成绩，按题查看工具请求、结果与失败。 |
-| [`RESULTS.md`](benchmark/RESULTS.md) | 解释原版 DeepSeek 对照、回退题目、统计条件和费用。 |
-| [`__init__.py`](benchmark/__init__.py) | 使评测程序可以通过 `python -m benchmark.<模块名>` 运行。 |
-| [`audit.py`](benchmark/audit.py) | 重放原始工具调用，核对参数、返回值和最终回答。 |
-| [`compare.py`](benchmark/compare.py) | 比较同一模型两次完整配对运行的正确性与开销。 |
-| [`ground.py`](benchmark/ground.py) | 从有标签的数据绑定参数，由 DeepSeek 选择操作，直接提取结果。支持单题与成套评测。 |
-| [`provider.py`](benchmark/provider.py) | 向 DeepSeek 发送请求，过滤敏感内容，预留预算并记录用量。 |
-| [`reference.py`](benchmark/reference.py) | 使用标准库直接计算参考值，并给出方法题的参考标签。 |
-| [`run.py`](benchmark/run.py) | 启动只读 MCP 客户端，按固定顺序比较无工具与允许模型选工具的回答。 |
-| [`score.py`](benchmark/score.py) | 离线校验题号和答案类型，按划分与题型计算配对成绩。 |
-| [`submission.py`](benchmark/submission.py) | 导出指定划分的题面，或给外部模型提交的单组答案评分。 |
-| [`verify_ground.py`](benchmark/verify_ground.py) | 重建操作选项，复核参数绑定、基线来源、工具结果及交付字段。 |
+| [`CITATION.cff`](benchmark/CITATION.cff) | Provide the benchmark version and authorship for citation. |
+| [`LICENSE.md`](benchmark/LICENSE.md) | Define the attribution and reuse terms for original tasks, labels and records. |
+| [`README.md`](benchmark/README.md) | Reproduce DeepSeek scores and inspect individual tool calls and failures. |
+| [`RESULTS.md`](benchmark/RESULTS.md) | Review the original paired results, regressions, statistical conditions and costs. |
+| [`__init__.py`](benchmark/__init__.py) | Expose the benchmark commands through `python -m benchmark.<module>`. |
+| [`audit.py`](benchmark/audit.py) | Replay tool calls offline and check arguments, responses and final answers. |
+| [`compare.py`](benchmark/compare.py) | Compare accuracy and cost across two complete paired runs of the same model. |
+| [`ground.py`](benchmark/ground.py) | Bind labelled inputs, ask DeepSeek to choose an operation and return its MCP field for one question or a full suite. |
+| [`provider.py`](benchmark/provider.py) | Filter outgoing requests, reserve the estimated API cost and record token usage. |
+| [`reference.py`](benchmark/reference.py) | Calculate independent reference values and assign method labels using the standard library. |
+| [`run.py`](benchmark/run.py) | Run the baseline and tool-assisted arms in a fixed order over local stdio. |
+| [`score.py`](benchmark/score.py) | Validate answer types and IDs, then compute paired scores by split and task. |
+| [`submission.py`](benchmark/submission.py) | Export prompts for a split or score a set of predictions from another model. |
+| [`verify_ground.py`](benchmark/verify_ground.py) | Reconstruct routing choices and check input bindings, baseline hashes and delivered fields. |
 
 ## benchmark/data
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](benchmark/data/README.md) | 主评测的输入、参考答案、晶胞来源与工具定义。 |
-| [`answers.jsonl`](benchmark/data/answers.jsonl) | 记录参考答案、单位和误差容限，只供评分使用。 |
-| [`cells.json`](benchmark/data/cells.json) | 给出晶胞数据来源和文件摘要，用于追溯结构版本。 |
-| [`questions.jsonl`](benchmark/data/questions.jsonl) | 逐题保存题号、划分、研究任务、已知条件和自然语言问题。 |
-| [`tools.json`](benchmark/data/tools.json) | 保留原版实验向模型开放的工具定义，供兼容模式重放。 |
+| [`README.md`](benchmark/data/README.md) | Find the main prompts, answer keys, source cells and original tool definitions. |
+| [`answers.jsonl`](benchmark/data/answers.jsonl) | Supply reference answers, units and tolerances for scoring only. |
+| [`cells.json`](benchmark/data/cells.json) | Trace public lattice parameters to versioned structures and checksums. |
+| [`questions.jsonl`](benchmark/data/questions.jsonl) | Store each prompt with its ID, split, task, inputs, material family, source and requested unit. |
+| [`tools.json`](benchmark/data/tools.json) | Preserve the original tool definitions for compatibility replay. |
 
 ## benchmark/engineering
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](benchmark/engineering/README.md) | 查看实际引擎计算和直接复算的对照，单独统计。 |
-| [`cases.csv`](benchmark/engineering/cases.csv) | 全部引擎任务的条件、完成状态和资源计数。统计失败率时以此为准。 |
-| [`values.csv`](benchmark/engineering/values.csv) | 部分成功任务的逐种子计算量、区间半宽与复算一致性标志。 |
+| [`README.md`](benchmark/engineering/README.md) | Inspect the separate comparison of engine runs and direct recalculations. |
+| [`cases.csv`](benchmark/engineering/cases.csv) | Track the conditions, status and resource use of every engine case, including failures. |
+| [`values.csv`](benchmark/engineering/values.csv) | List per-seed values, interval half widths and agreement flags for a subset of completed cases. |
 
 ## benchmark/followup
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](benchmark/followup/README.md) | 专门检查组分方向和吸附热符号的 12 道诊断题。 |
-| [`answers.jsonl`](benchmark/followup/answers.jsonl) | 逐题给出带方向或符号的参考值及容差。 |
-| [`frozen.sha256`](benchmark/followup/frozen.sha256) | 校验专项题的冻结输入，在仓库根目录执行检查。 |
-| [`predictions.jsonl`](benchmark/followup/predictions.jsonl) | 保存两组回答和工具调用记录，可用 `benchmark.score` 重算。 |
-| [`questions.jsonl`](benchmark/followup/questions.jsonl) | 12 道专项题的工况、输入和问题。 |
-| [`summary.json`](benchmark/followup/summary.json) | 汇总诊断集成绩，用于检查失误是否集中在某一类题。 |
-| [`tools.json`](benchmark/followup/tools.json) | 记录专项题使用的修订工具参数与说明。 |
+| [`README.md`](benchmark/followup/README.md) | Diagnose selectivity direction and heat signs on 12 separate questions. |
+| [`answers.jsonl`](benchmark/followup/answers.jsonl) | Specify the expected direction, signed values and tolerances. |
+| [`frozen.sha256`](benchmark/followup/frozen.sha256) | Verify frozen diagnostic inputs from the repository root. |
+| [`predictions.jsonl`](benchmark/followup/predictions.jsonl) | Record paired model responses and tool calls for offline scoring. |
+| [`questions.jsonl`](benchmark/followup/questions.jsonl) | Define the conditions and inputs of the 12 diagnostic questions. |
+| [`summary.json`](benchmark/followup/summary.json) | Break down diagnostic scores by task. |
+| [`tools.json`](benchmark/followup/tools.json) | Preserve the revised tool schemas used by the diagnostics. |
 
 ## benchmark/grounded
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](benchmark/grounded/README.md) | 对照路由初试与修订后按字段直接交付的结果。 |
-| [`deepseek-followup.json`](benchmark/grounded/deepseek-followup.json) | 专项题的已核对参数与按题型得分。 |
-| [`deepseek-followup.jsonl`](benchmark/grounded/deepseek-followup.jsonl) | 专项题修订后的逐题调用与交付结果。 |
-| [`deepseek-main.json`](benchmark/grounded/deepseek-main.json) | 主集交付成绩、参数核对和重放次数汇总。 |
-| [`deepseek-main.jsonl`](benchmark/grounded/deepseek-main.jsonl) | 主集修订后的逐题操作、MCP 返回字段与基线来源。 |
-| [`pilot-followup.json`](benchmark/grounded/pilot-followup.json) | 专项初试的未选择操作次数与分组成绩。 |
-| [`pilot-followup.jsonl`](benchmark/grounded/pilot-followup.jsonl) | 专项初试与基线，重放专项题时核对其来源。 |
-| [`pilot-main.json`](benchmark/grounded/pilot-main.json) | 主集初试的未选择操作次数、交付分数与转述检查结果。 |
-| [`pilot-main.jsonl`](benchmark/grounded/pilot-main.jsonl) | 主集初试和无工具基线，重放主集时作为 `--baseline-source`。 |
+| [`README.md`](benchmark/grounded/README.md) | Compare the routing pilot with direct delivery of verified MCP fields. |
+| [`deepseek-followup.json`](benchmark/grounded/deepseek-followup.json) | Summarize diagnostic argument checks and scores. |
+| [`deepseek-followup.jsonl`](benchmark/grounded/deepseek-followup.jsonl) | Record revised diagnostic calls and delivered fields. |
+| [`deepseek-main.json`](benchmark/grounded/deepseek-main.json) | Summarize main-suite scores, argument checks and replays. |
+| [`deepseek-main.jsonl`](benchmark/grounded/deepseek-main.jsonl) | Record the revised main-suite choices, delivered fields and baseline provenance. |
+| [`pilot-followup.json`](benchmark/grounded/pilot-followup.json) | Summarize diagnostic pilot abstentions and scores by group. |
+| [`pilot-followup.jsonl`](benchmark/grounded/pilot-followup.jsonl) | Supply diagnostic pilot attempts and baseline answers for hash verification. |
+| [`pilot-main.json`](benchmark/grounded/pilot-main.json) | Count main pilot abstentions, transcription mismatches and scores. |
+| [`pilot-main.jsonl`](benchmark/grounded/pilot-main.jsonl) | Keep the pilot attempts and original plain answers for main-suite baseline verification. |
 
 ## benchmark/results
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](benchmark/results/README.md) | 原接口主评测的逐题记录、汇总和校验清单。 |
-| [`frozen.sha256`](benchmark/results/frozen.sha256) | 校验冻结的主集输入。在仓库根运行 `sha256sum -c benchmark/results/frozen.sha256`。 |
-| [`predictions.jsonl`](benchmark/results/predictions.jsonl) | 保存每道题无工具和有工具两组的原始回答、调用过程与用量。 |
-| [`summary.json`](benchmark/results/summary.json) | 汇总各划分、任务和配对增减分，便于与离线重算对比。 |
+| [`README.md`](benchmark/results/README.md) | Inspect the original paired predictions, aggregate scores and checksums. |
+| [`frozen.sha256`](benchmark/results/frozen.sha256) | Check the frozen main-suite inputs from the repository root. |
+| [`predictions.jsonl`](benchmark/results/predictions.jsonl) | Keep both arms of the original evaluation, including tool calls and token usage. |
+| [`summary.json`](benchmark/results/summary.json) | Summarize accuracy by split and task, including paired gains and losses. |
 
 ## datasets
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](datasets/README.md) | 查找样本文件路径和 SHA-256。 |
-| [`dataset.json`](datasets/dataset.json) | 给出每个参考结构的材料类别、相对路径和文件哈希，用于核对输入。 |
+| [`README.md`](datasets/README.md) | Look up sample paths, material classes and SHA-256 checksums. |
+| [`dataset.json`](datasets/dataset.json) | Map each reference sample to its material class, relative path and SHA-256 checksum. |
 
 ## examples
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](examples/README.md) | 查看从登记结构到准备吸附计算的示例。 |
+| [`README.md`](examples/README.md) | Walk through structure registration and adsorption planning with Google ADK. |
 
 ## examples/google-adk
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](examples/google-adk/README.md) | 连接 Google ADK、复用前置计算并检查吸附作业的参数与确认步骤。 |
-| [`adsorption.py`](examples/google-adk/adsorption.py) | 使用本地 RASPA3 示例检查吸附计划。真实执行需显式给出 `--confirm-example`。 |
-| [`checkresult.py`](examples/google-adk/checkresult.py) | 用 ADK 连接服务并检查核心工具调用、可见工具和声明大小，输出核对记录。 |
+| [`README.md`](examples/google-adk/README.md) | Connect Google ADK, reuse compatible prerequisites and confirm adsorption plans. |
+| [`adsorption.py`](examples/google-adk/adsorption.py) | Preview the RASPA3 example and run it only with explicit `--confirm-example` approval. |
+| [`checkresult.py`](examples/google-adk/checkresult.py) | Check tool discovery, declarations and core calls through ADK and write a verification record. |
 
 ## examples/google-adk/strus
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](examples/google-adk/strus/README.md) | 说明示例从哪里读取 MOF 和 COF，以及如何保留原始输入。 |
+| [`README.md`](examples/google-adk/strus/README.md) | Locate the original MOF and COF samples used in temporary workspaces. |
 
 ## quick_start
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](quick_start/README.md) | 用临时工作区验证 ADK 能否连接 MCP，无需模型密钥。 |
-| [`agent.py`](quick_start/agent.py) | 创建临时工作区和 `McpToolset`，列出核心工具并调用 `health_check`。 |
-| [`quick_start.sh`](quick_start/quick_start.sh) | 选择可用的 Python 环境，运行下方 ADK 连接检查。 |
+| [`README.md`](quick_start/README.md) | Check that Google ADK can connect to MCP without a model key. |
+| [`agent.py`](quick_start/agent.py) | Create a temporary workspace and an MCP toolset, list core tools and call `health_check`. |
+| [`quick_start.sh`](quick_start/quick_start.sh) | Select a Python environment and run the ADK connection check. |
 
 ## references
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`CURATED-COFs-LICENSE.txt`](references/CURATED-COFs-LICENSE.txt) | 随 COF-5 结构保留的 CURATED-COFs MIT 许可。 |
-| [`MOFid-LICENSE.txt`](references/MOFid-LICENSE.txt) | 随 MOFid 参考结构保留的 GPL v2 许可。 |
-| [`README.md`](references/README.md) | 获取两份原始 CIF、材料身份依据和上游许可。 |
-| [`cof.cif`](references/cof.cif) | COF-5 的原始结构，用于层内拓扑、堆积与层距检查。 |
-| [`mof.cif`](references/mof.cif) | P1-IRMOF-1 的原始结构，用于 MOF 注册、几何和身份回归检查。 |
+| [`CURATED-COFs-LICENSE.txt`](references/CURATED-COFs-LICENSE.txt) | Retain the MIT license distributed with the CURATED-COFs structure. |
+| [`MOFid-LICENSE.txt`](references/MOFid-LICENSE.txt) | Retain the GPL v2 license distributed with the MOFid structure. |
+| [`README.md`](references/README.md) | Inspect the two original CIFs, their provenance and upstream licenses. |
+| [`cof.cif`](references/cof.cif) | Use the original COF-5 structure to check layer topology, stacking and interlayer distance. |
+| [`mof.cif`](references/mof.cif) | Use the original P1-IRMOF-1 structure to check registration, geometry and MOF identification. |
 
 ## scripts
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](scripts/README.md) | 启动服务、构建依赖、执行验证或导出发布包。 |
-| [`adk_check.py`](scripts/adk_check.py) | 兼容入口，转交给 ADK 核对程序。 |
-| [`build_mofid.sh`](scripts/build_mofid.sh) | 下载和构建 MOFid 及所需依赖。需要网络与本地编译环境。 |
-| [`check_simulations.py`](scripts/check_simulations.py) | 读取已有模拟的原始输出与 MSD 表，独立复核数值，不会重跑引擎。 |
-| [`export_release.py`](scripts/export_release.py) | 按允许的文件清单生成项目和独立基准压缩包，检查敏感内容并写入 SHA-256。 |
-| [`file_guide.py`](scripts/file_guide.py) | 根据各目录的说明生成 文件索引，检查缺项、重复项或失效路径。 |
-| [`guards.py`](scripts/guards.py) | 在隔离服务验证重复提交、确认、过期和重新连接行为。 |
-| [`index_run.py`](scripts/index_run.py) | 索引已有验证记录，汇总环境、结果、输入文件与哈希。 |
-| [`reference_run.py`](scripts/reference_run.py) | 将参考 CIF 复制到临时工作区，通过真实 stdio 子进程执行结构链并记录耗时。 |
-| [`serve.sh`](scripts/serve.sh) | 选择 Python 解释器与数据目录，转发功能开关并启动 stdio 服务。 |
-| [`verify.sh`](scripts/verify.sh) | 串联隔离测试、参考结构、ADK 调用和 pytest，把本次运行记录放入独立目录。 |
-| [`verify_simulations.py`](scripts/verify_simulations.py) | 显式确认后启动真实 CPU 模拟，包括吸附和分子动力学。先阅读 资源和前提。 |
+| [`README.md`](scripts/README.md) | Start the service, build dependencies, run checks and export releases. |
+| [`adk_check.py`](scripts/adk_check.py) | Forward the original verification command to the Google ADK example. |
+| [`build_mofid.sh`](scripts/build_mofid.sh) | Download and build MOFid and its dependencies with a local compiler. |
+| [`check_simulations.py`](scripts/check_simulations.py) | Check raw engine output and MSD tables without launching the engine again. |
+| [`export_release.py`](scripts/export_release.py) | Export reviewed project and benchmark archives with secret checks and SHA-256 manifests. |
+| [`file_guide.py`](scripts/file_guide.py) | Generate the file index from README tables and detect missing, duplicate or broken entries. |
+| [`guards.py`](scripts/guards.py) | Exercise confirmation, duplicate submission, expiration and reconnection on the isolated service. |
+| [`index_run.py`](scripts/index_run.py) | Index an existing run, including its environment, results, inputs and hashes. |
+| [`reference_run.py`](scripts/reference_run.py) | Copy reference CIFs to a test workspace and record real stdio responses and timings. |
+| [`serve.sh`](scripts/serve.sh) | Select Python and the workspace, forward profile flags and start the stdio server. |
+| [`verify.sh`](scripts/verify.sh) | Run the isolated service, reference structures, ADK checks and pytest in a fresh evidence directory. |
+| [`verify_simulations.py`](scripts/verify_simulations.py) | Run real CPU simulations, including adsorption and MD, after explicit confirmation. |
 
 ## src
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](src/README.md) | Python 源码入口。按协议、科学计算、任务执行和推荐流程查找实现。 |
+| [`README.md`](src/README.md) | Start here for the Python package, request routing and scientific modules. |
 
 ## src/porous
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](src/porous/README.md) | 服务启动、请求处理、科学模块和数据定义的逐文件导览。 |
-| [`__init__.py`](src/porous/__init__.py) | 提供服务版本号，供初始化和结果溯源使用。 |
-| [`adk_guard.py`](src/porous/adk_guard.py) | 检查 ADK 当前轮次是否擅自改变用户指定的孔径分布分辨率。 |
-| [`contracts.py`](src/porous/contracts.py) | 定义核心工具与隔离验证工具的输入、输出及公用字段。 |
-| [`env.py`](src/porous/env.py) | 从环境变量和已安装程序定位 Zeo++、MOFid 与结构处理器。 |
-| [`grounding.py`](src/porous/grounding.py) | 将带标签的测量值绑定到只读操作，挑选返回字段并保留单位。 |
-| [`init_mcp.py`](src/porous/init_mcp.py) | 处理协议初始化、工具发现与调用、资源读取和提示词请求。 |
-| [`main.py`](src/porous/main.py) | 解析工作区与功能开关，启动逐行读取请求的 stdio 循环。 |
-| [`manuals.json`](src/porous/manuals.json) | 记录外部程序的文档来源、版本和授权线索。当前安装版本由健康检查读取。 |
-| [`prompt.py`](src/porous/prompt.py) | 维护中英文 Agent 指令和 MCP 可发现的提示词。 |
-| [`server.py`](src/porous/server.py) | 兼容 `python -m porous.server` 以及旧版 Python 导入路径。 |
-| [`service.py`](src/porous/service.py) | 组装 `App`，按启动配置注册工具，校验请求并返回结构化结果或错误。 |
+| [`README.md`](src/porous/README.md) | Trace server startup, request handling, scientific modules and domain schemas. |
+| [`__init__.py`](src/porous/__init__.py) | Expose the server version for initialization and provenance. |
+| [`adk_guard.py`](src/porous/adk_guard.py) | Check whether an ADK turn changes the requested pore-size histogram resolution. |
+| [`contracts.py`](src/porous/contracts.py) | Define core and validation-only tool contracts and shared fields. |
+| [`env.py`](src/porous/env.py) | Locate Zeo++, MOFid and the structure worker from configuration and installed packages. |
+| [`grounding.py`](src/porous/grounding.py) | Bind labelled measurements to read-only operations and extract fields with units. |
+| [`init_mcp.py`](src/porous/init_mcp.py) | Handle MCP initialization, tool discovery and calls, resources and prompts. |
+| [`main.py`](src/porous/main.py) | Parse workspace and profile options and read newline-delimited JSON-RPC requests. |
+| [`manuals.json`](src/porous/manuals.json) | Record upstream documentation sources, versions and licensing notes. |
+| [`prompt.py`](src/porous/prompt.py) | Maintain shared Chinese and English agent instructions and discoverable MCP prompts. |
+| [`server.py`](src/porous/server.py) | Support `python -m porous.server` and the earlier Python import paths. |
+| [`service.py`](src/porous/service.py) | Assemble the enabled tools, validate inputs and return structured results or errors. |
 
 ## src/porous/data
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`LICENSE.md`](src/porous/data/LICENSE.md) | 随包分发的 RASPA3 参数和分子文件的许可与来源。 |
-| [`README.md`](src/porous/data/README.md) | 查阅随包模型、分子定义、哈希和推荐依据。 |
-| [`manifest.json`](src/porous/data/manifest.json) | 记录 RASPA3 版本、来源、单位、混合规则、相对路径和文件哈希。 |
-| [`recommendations.json`](src/porous/data/recommendations.json) | 按结构版本记录证据、建议参数及风险，供只读推荐和计划复核使用。 |
+| [`LICENSE.md`](src/porous/data/LICENSE.md) | Preserve attribution and licensing for bundled RASPA3 data. |
+| [`README.md`](src/porous/data/README.md) | Inspect bundled model definitions, checksums and the evidence behind recommendations. |
+| [`manifest.json`](src/porous/data/manifest.json) | Map each RASPA3 example to its sources, units, mixing rule, file paths and checksums. |
+| [`recommendations.json`](src/porous/data/recommendations.json) | Link structure versions to scientific evidence, parameter choices and applicability warnings. |
 
 ## src/porous/data/forcefields
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](src/porous/data/forcefields/README.md) | 按框架查找原子类型和力场参数。 |
+| [`README.md`](src/porous/data/forcefields/README.md) | Locate framework atom types and force field parameters. |
 
 ## src/porous/data/forcefields/Cu-BTC
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`force_field.json`](src/porous/data/forcefields/Cu-BTC/force_field.json) | Cu-BTC 示例中的位点类型、非键相互作用与混合规则，配套 CO₂ 模型。 |
+| [`force_field.json`](src/porous/data/forcefields/Cu-BTC/force_field.json) | Define atom types, nonbonded interactions and mixing rules for the Cu-BTC CO₂ example. |
 
 ## src/porous/data/forcefields/IRMOF-1
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`force_field.json`](src/porous/data/forcefields/IRMOF-1/force_field.json) | IRMOF-1 示例中的位点类型、非键相互作用与混合规则，配套 CO₂ 和甲烷模型。 |
+| [`force_field.json`](src/porous/data/forcefields/IRMOF-1/force_field.json) | Define atom types, nonbonded interactions and mixing rules for the IRMOF-1 CO₂ and methane example. |
 
 ## src/porous/data/molecules
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](src/porous/data/molecules/README.md) | 按框架查找配套的气体分子定义。 |
+| [`README.md`](src/porous/data/molecules/README.md) | Locate gas models by framework and species. |
 
 ## src/porous/data/molecules/Cu-BTC
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`CO2.json`](src/porous/data/molecules/Cu-BTC/CO2.json) | Cu-BTC 示例所用的 CO₂ 分子几何与位点定义。 |
+| [`CO2.json`](src/porous/data/molecules/Cu-BTC/CO2.json) | Specify the CO₂ geometry and sites paired with the Cu-BTC example. |
 
 ## src/porous/data/molecules/IRMOF-1
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`CO2.json`](src/porous/data/molecules/IRMOF-1/CO2.json) | IRMOF-1 混合气示例所用的 CO₂ 分子定义。 |
-| [`methane.json`](src/porous/data/molecules/IRMOF-1/methane.json) | IRMOF-1 混合气示例所用的甲烷分子定义。 |
+| [`CO2.json`](src/porous/data/molecules/IRMOF-1/CO2.json) | Specify the CO₂ model for the IRMOF-1 mixture. |
+| [`methane.json`](src/porous/data/molecules/IRMOF-1/methane.json) | Specify the methane model for the IRMOF-1 mixture. |
 
 ## src/porous/modules
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](src/porous/modules/README.md) | 逐项查找结构、孔性质、吸附和扩散算法，以及任务执行组件。 |
-| [`__init__.py`](src/porous/modules/__init__.py) | 声明科学模块包。新增工具还需在对应工具表中注册。 |
-| [`analysis.py`](src/porous/modules/analysis.py) | 从给定数值计算晶胞指标、二元选择性、吸附热和 MSD 拟合，无需提交模拟。 |
-| [`catalog.py`](src/porous/modules/catalog.py) | 定位 RASPA3 程序、示例和包内模型，核对模型文件摘要。 |
-| [`charges.py`](src/porous/modules/charges.py) | 将原始 CIF 位点映射到对称展开后的结构，核对电荷、扩胞并支持可选 EQeq 赋值。 |
-| [`diffusion.py`](src/porous/modules/diffusion.py) | 准备单组分 NVT 轨迹，检查三维自 MSD 的扩散区间并拟合自扩散系数。 |
-| [`engines.py`](src/porous/modules/engines.py) | 探测外部依赖，运行本地程序，处理版本、超时、错误和几何结果。 |
-| [`forcefield.py`](src/porous/modules/forcefield.py) | 读取力场与刚性分子定义，检查位点和相互作用参数，按需加入氦探针。 |
-| [`gcmc.py`](src/porous/modules/gcmc.py) | 展开模板与压力单位，生成单点或多阶段 RASPA3 输入及可审查快照。 |
-| [`health.py`](src/porous/modules/health.py) | 汇总当前启用的工具和引擎可用性，为缺失能力给出诊断。 |
-| [`henry.py`](src/porous/modules/henry.py) | 组织不同温度下的稀释极限采样，计算 Henry 系数与零覆盖吸附热。 |
-| [`import_raspa3_output.py`](src/porous/modules/import_raspa3_output.py) | 解析 RASPA3 文本输出，核对模拟条件、截断半径、吸附口径和统计量。 |
-| [`mixture.py`](src/porous/modules/mixture.py) | 组织混合气单点采样，按用户要求的组分方向计算绝对摩尔吸附选择性。 |
-| [`pore_geometry.py`](src/porous/modules/pore_geometry.py) | 把孔径、表面积、孔体积和孔径分布整理为属性与可读取的分布数据。 |
-| [`pxrd.py`](src/porous/modules/pxrd.py) | 按波长和 2θ 范围模拟粉末衍射，返回峰位、相对强度及计算条件。 |
-| [`recommend_workflow.py`](src/porous/modules/recommend_workflow.py) | 接收研究目标与已知条件，调用只读推荐逻辑，返回建议步骤。 |
-| [`registry.py`](src/porous/modules/registry.py) | 定义吸附工具参数与返回契约，分派准备、提交、查询和结果操作。 |
-| [`structure_check.py`](src/porous/modules/structure_check.py) | 注册及整理结构，组织核查、MOF 身份识别和 COF 堆积判断。 |
-| [`structure_worker.py`](src/porous/modules/structure_worker.py) | 在独立进程解析结构，利用 ASE 与 pymatgen 处理晶胞、位点和连通性。 |
-| [`visualize.py`](src/porous/modules/visualize.py) | 从已有结果生成图表，保留数据顺序与缺失点信息。 |
-| [`void_fraction.py`](src/porous/modules/void_fraction.py) | 准备氦 Widom 空隙率计算，检查已有估计是否与当前条件匹配。 |
+| [`README.md`](src/porous/modules/README.md) | Find structure, pore, adsorption, diffusion and job execution code. |
+| [`__init__.py`](src/porous/modules/__init__.py) | Declare the scientific adapter package. Register new tools in the relevant tool table. |
+| [`analysis.py`](src/porous/modules/analysis.py) | Calculate cell metrics, selectivity, heat and MSD fits from measurements without a simulation job. |
+| [`catalog.py`](src/porous/modules/catalog.py) | Locate RASPA3 and its examples and validate bundled model checksums. |
+| [`charges.py`](src/porous/modules/charges.py) | Map CIF sites to the expanded cell, check charges and repeats, and support optional EQeq assignment. |
+| [`diffusion.py`](src/porous/modules/diffusion.py) | Prepare NVT trajectories, check the diffusive regime and fit three-dimensional self MSD. |
+| [`engines.py`](src/porous/modules/engines.py) | Detect dependencies, run local programs and handle versions, timeouts and geometric results. |
+| [`forcefield.py`](src/porous/modules/forcefield.py) | Validate force field sites and rigid molecules and add the helium probe when required. |
+| [`gcmc.py`](src/porous/modules/gcmc.py) | Expand templates, convert pressures and build reviewable RASPA3 input bundles. |
+| [`health.py`](src/porous/modules/health.py) | Report enabled profiles, engine availability and setup diagnostics. |
+| [`henry.py`](src/porous/modules/henry.py) | Sample the dilute limit at specified temperatures and estimate Henry coefficients and zero-coverage heat. |
+| [`import_raspa3_output.py`](src/porous/modules/import_raspa3_output.py) | Parse RASPA3 text and verify conditions, cutoffs, loading conventions and statistics. |
+| [`mixture.py`](src/porous/modules/mixture.py) | Set up one mixture state and calculate directional selectivity from absolute molar loadings. |
+| [`pore_geometry.py`](src/porous/modules/pore_geometry.py) | Store pore dimensions, surface area, volume and size distributions with probe settings. |
+| [`pxrd.py`](src/porous/modules/pxrd.py) | Simulate powder diffraction over a specified 2θ range and retain peak positions and intensities. |
+| [`recommend_workflow.py`](src/porous/modules/recommend_workflow.py) | Accept research goals and return a read-only plan for review. |
+| [`registry.py`](src/porous/modules/registry.py) | Define adsorption tool contracts and dispatch preparation, submission and result requests. |
+| [`structure_check.py`](src/porous/modules/structure_check.py) | Register and curate structures, coordinate checks, identify MOFs and assess COF stacking. |
+| [`structure_worker.py`](src/porous/modules/structure_worker.py) | Use ASE and pymatgen in a separate process to handle cells, atomic sites and connectivity. |
+| [`visualize.py`](src/porous/modules/visualize.py) | Plot stored results while preserving point order and gaps. |
+| [`void_fraction.py`](src/porous/modules/void_fraction.py) | Prepare helium Widom calculations and check cached void fractions for compatibility. |
 
 ## src/porous/modules/util
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](src/porous/modules/util/README.md) | 查看确认、持久化、执行、结果摘要和隔离测试的分工。 |
-| [`__init__.py`](src/porous/modules/util/__init__.py) | 标记共享工具包，保持导入时不启动后台任务。 |
-| [`comm.py`](src/porous/modules/util/comm.py) | 管理作业准备、确认令牌、状态转换、取消和幂等提交。 |
-| [`common.py`](src/porous/modules/util/common.py) | 提供 JSON 序列化、大小限制、标识符、哈希、时间与校验工具。 |
-| [`store.py`](src/porous/modules/util/store.py) | 保存并查询材料、结构、计算和属性，处理资源 URI 与分页列表。 |
-| [`summary.py`](src/porous/modules/util/summary.py) | 把结构化结果转成客户端可读文本，保留吸附口径、单位、误差及错误提示。 |
-| [`validation.py`](src/porous/modules/util/validation.py) | 隔离验证服务的计数器与状态机，用来验证过期和重复提交，不启动模拟。 |
-| [`worker.py`](src/porous/modules/util/worker.py) | 在独立进程执行本地引擎，跟踪超时与各步骤结果，调用解析和汇总逻辑。 |
+| [`README.md`](src/porous/modules/util/README.md) | Trace job confirmation, storage, execution, summaries and isolated checks. |
+| [`__init__.py`](src/porous/modules/util/__init__.py) | Mark the shared utility package without starting background jobs on import. |
+| [`comm.py`](src/porous/modules/util/comm.py) | Manage preparation, confirmation tokens, cancellation and idempotent job submission. |
+| [`common.py`](src/porous/modules/util/common.py) | Share JSON validation, size limits, identifiers, hashes and timestamps. |
+| [`store.py`](src/porous/modules/util/store.py) | Persist and retrieve structures, calculations and properties through resources and paginated lists. |
+| [`summary.py`](src/porous/modules/util/summary.py) | Render structured results with units, uncertainty, loading basis and error guidance. |
+| [`validation.py`](src/porous/modules/util/validation.py) | Exercise job transitions in an isolated counter without running a simulation. |
+| [`worker.py`](src/porous/modules/util/worker.py) | Execute the local engine in a separate process, track timeouts and collect step results. |
 
 ## src/porous/schemas
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](src/porous/schemas/README.md) | 查阅材料、计算、作业和结果等 JSON 对象的字段及约束。 |
-| [`calculation.json`](src/porous/schemas/calculation.json) | 标识一次计算及其结构、计算类型和溯源信息。 |
-| [`conditions.json`](src/porous/schemas/conditions.json) | 描述温度、压力、吸附质等计算条件。 |
-| [`error.json`](src/porous/schemas/error.json) | 定义错误码、原因、可重试性和替代建议。 |
-| [`isotherm_dataset.json`](src/porous/schemas/isotherm_dataset.json) | 保存同一组分和吸附口径下按压力组织的等温线点。 |
-| [`job.json`](src/porous/schemas/job.json) | 描述作业状态、确认信息与执行进度。 |
-| [`material.json`](src/porous/schemas/material.json) | 材料身份、类别、来源与外部标识。 |
-| [`property.json`](src/porous/schemas/property.json) | 约定单个物性结果的数值、单位、方法和条件。 |
-| [`provenance.json`](src/porous/schemas/provenance.json) | 记录引擎版本、参数和计算依据，便于复算。 |
-| [`structure_model.json`](src/porous/schemas/structure_model.json) | 与材料关联的具体结构版本、内容哈希和处理记录。 |
+| [`README.md`](src/porous/schemas/README.md) | Check the fields and constraints of domain objects. |
+| [`calculation.json`](src/porous/schemas/calculation.json) | Identify a calculation, its structure, calculation type and provenance. |
+| [`conditions.json`](src/porous/schemas/conditions.json) | Define temperature, pressure, adsorbates and other calculation conditions. |
+| [`error.json`](src/porous/schemas/error.json) | Specify error codes, explanations, retry guidance and alternatives. |
+| [`isotherm_dataset.json`](src/porous/schemas/isotherm_dataset.json) | Group pressure points for one adsorbate and loading convention. |
+| [`job.json`](src/porous/schemas/job.json) | Describe job state, confirmation and progress. |
+| [`material.json`](src/porous/schemas/material.json) | Describe material identity, class, sources and external identifiers. |
+| [`property.json`](src/porous/schemas/property.json) | Define the value, unit, method and conditions of a single property. |
+| [`provenance.json`](src/porous/schemas/provenance.json) | Record engine versions, parameters and the basis for reproducing a result. |
+| [`structure_model.json`](src/porous/schemas/structure_model.json) | Link a concrete structure version to its material, content hash and transformations. |
 
 ## src/porous/workflows
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](src/porous/workflows/README.md) | 组合科研步骤，审查参数风险，汇总等温线与工作容量。 |
-| [`__init__.py`](src/porous/workflows/__init__.py) | 标记流程包，使工作流和单项计算实现分开导入。 |
-| [`isotherm.py`](src/porous/workflows/isotherm.py) | 从同一作业的已验证压力点生成等温线，用高压减低压计算工作容量并保留缺失值。 |
-| [`recommendation.py`](src/porous/workflows/recommendation.py) | 将目标映射到计算步骤，检查已知条件、缺失项与可复用的前置结果。 |
-| [`scientific_review.py`](src/porous/workflows/scientific_review.py) | 根据结构证据和实际计划核对适用范围、参数来源与风险提示。 |
+| [`README.md`](src/porous/workflows/README.md) | Plan scientific steps, review risks and aggregate isotherms and working capacities. |
+| [`__init__.py`](src/porous/workflows/__init__.py) | Expose planning and aggregation separately from individual calculations. |
+| [`isotherm.py`](src/porous/workflows/isotherm.py) | Collect validated points and compute high-minus-low working capacity while preserving gaps. |
+| [`recommendation.py`](src/porous/workflows/recommendation.py) | Map a research goal to steps, missing information and reusable prerequisite results. |
+| [`scientific_review.py`](src/porous/workflows/scientific_review.py) | Recheck model applicability, parameter sources and scientific risks against the proposed settings. |
 
 ## tests
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](tests/README.md) | 按改动类型选择单测和集成测试。 |
-| [`budget.json`](tests/budget.json) | 定义工具列表大小和 ADK 声明的 token 警戒值，与 API 费用无关。 |
-| [`test_adsorption.py`](tests/test_adsorption.py) | 使用受控输入检查吸附计划、提交确认、并发状态、失败处理和结果解析。 |
-| [`test_analysis.py`](tests/test_analysis.py) | 验证数值工具、配对评分和真实 stdio 重放。 |
-| [`test_contract.py`](tests/test_contract.py) | 核对 MCP 协商、工具契约、结构化响应、资源限制与隔离验证服务。 |
-| [`test_grounding.py`](tests/test_grounding.py) | 验证题面绑定、字段提取、错误转述、交付记录及 DeepSeek 单次调用。 |
-| [`test_recommendations.py`](tests/test_recommendations.py) | 验证推荐只读、材料证据和相互冲突的参数。 |
-| [`test_science.py`](tests/test_science.py) | 检查结构格式、占位、客体处理、层间堆积、参考结构与科学负例。 |
-| [`test_tasks.py`](tests/test_tasks.py) | 核对模型文件、混合选择性方向、热量符号、扩散拟合与不可用情形。 |
+| [`README.md`](tests/README.md) | Choose unit and integration checks for the component you changed. |
+| [`budget.json`](tests/budget.json) | Set tool-list byte and ADK token thresholds independently of API spending. |
+| [`test_adsorption.py`](tests/test_adsorption.py) | Test plans, confirmation, concurrency, failures and parsing with controlled inputs. |
+| [`test_analysis.py`](tests/test_analysis.py) | Test numerical tools, paired scoring and real stdio replay. |
+| [`test_contract.py`](tests/test_contract.py) | Check MCP negotiation, tool contracts, payload limits and validation-only jobs. |
+| [`test_grounding.py`](tests/test_grounding.py) | Check input binding, field extraction, transcription errors and single-request routing. |
+| [`test_recommendations.py`](tests/test_recommendations.py) | Verify that recommendations are read-only and flag conflicting evidence or cutoffs. |
+| [`test_science.py`](tests/test_science.py) | Test structure formats, occupancies, guests, stacking and reference structures. |
+| [`test_tasks.py`](tests/test_tasks.py) | Check model data, selectivity direction, heat signs, MSD fits and unresolved results. |
 
 ## tests/fixtures
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`MCP-LICENSE`](tests/fixtures/MCP-LICENSE) | 随上游协议 Schema 保留的许可文本。 |
-| [`README.md`](tests/fixtures/README.md) | 查找协议样例、反例和上游 Schema。 |
-| [`mcp-schema.json`](tests/fixtures/mcp-schema.json) | 上游 MCP 协议结构，供契约测试核对协议消息。 |
+| [`MCP-LICENSE`](tests/fixtures/MCP-LICENSE) | Preserve the upstream license for the protocol schema. |
+| [`README.md`](tests/fixtures/README.md) | Browse protocol examples, invalid inputs and the upstream schema. |
+| [`mcp-schema.json`](tests/fixtures/mcp-schema.json) | Validate protocol messages against the upstream MCP schema. |
 
 ## tests/fixtures/examples
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`01_register_structure.json`](tests/fixtures/examples/01_register_structure.json) | 用工作区相对路径登记结构，返回材料和结构两个标识。 |
-| [`02_pore_geometry.json`](tests/fixtures/examples/02_pore_geometry.json) | 展示孔径相关属性的名称、单位、计算方法和来源。 |
-| [`03_identify_material.json`](tests/fixtures/examples/03_identify_material.json) | 展示材料身份识别请求与返回的标识信息。 |
-| [`04_bet_surface_area.json`](tests/fixtures/examples/04_bet_surface_area.json) | BET 比表面积扩展示例。当前正式工具未开放这一接口。 |
-| [`05_gcmc_prepare_submit.json`](tests/fixtures/examples/05_gcmc_prepare_submit.json) | 历史等温线示例，解释准备、确认、重复提交与过期。当前工具名和可用引擎请查 `tools/list`。 |
-| [`06_guardrail_refusal.json`](tests/fixtures/examples/06_guardrail_refusal.json) | 对 COF 请求 MOFid 时应收到 `NOT_APPLICABLE` 和可选方案。 |
-| [`07_health_check.json`](tests/fixtures/examples/07_health_check.json) | 展示服务能力、引擎状态及版本信息的组织形式。 |
-| [`README.md`](tests/fixtures/examples/README.md) | 按场景查看请求、正常响应、保护性拒绝和预留功能示例。 |
+| [`01_register_structure.json`](tests/fixtures/examples/01_register_structure.json) | Register a relative workspace path and distinguish the returned material and structure IDs. |
+| [`02_pore_geometry.json`](tests/fixtures/examples/02_pore_geometry.json) | Illustrate pore dimensions, units, calculation methods and provenance. |
+| [`03_identify_material.json`](tests/fixtures/examples/03_identify_material.json) | Show a material identification request and its identifiers. |
+| [`04_bet_surface_area.json`](tests/fixtures/examples/04_bet_surface_area.json) | Illustrate a proposed BET surface area extension unavailable in the production tool list. |
+| [`05_gcmc_prepare_submit.json`](tests/fixtures/examples/05_gcmc_prepare_submit.json) | Illustrate legacy isotherm preparation, approval, repeat submission and expiry. |
+| [`06_guardrail_refusal.json`](tests/fixtures/examples/06_guardrail_refusal.json) | Show the expected `NOT_APPLICABLE` response when MOFid is requested for a COF. |
+| [`07_health_check.json`](tests/fixtures/examples/07_health_check.json) | Illustrate service capabilities and engine versions. |
+| [`README.md`](tests/fixtures/examples/README.md) | Inspect requests, successful responses, expected refusals and illustrative extensions. |
 
 ## tests/fixtures/invalid
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`01_register_structure.json`](tests/fixtures/invalid/01_register_structure.json) | 使用不支持的 `kind=file`。工作区相对路径应使用 `kind=path`。 |
-| [`02_pore_geometry.json`](tests/fixtures/invalid/02_pore_geometry.json) | 在几何孔径查询中增加探针条件，检查接口能否拒绝不适用的参数。 |
-| [`README.md`](tests/fixtures/invalid/README.md) | 查看需要被拒绝的旧格式及不支持的字段。 |
+| [`01_register_structure.json`](tests/fixtures/invalid/01_register_structure.json) | Reject `kind=file` in place of `kind=path` for a relative workspace path. |
+| [`02_pore_geometry.json`](tests/fixtures/invalid/02_pore_geometry.json) | Detect mismatched probe radii in the reported conditions and provenance. |
+| [`README.md`](tests/fixtures/invalid/README.md) | Identify unsupported fields and obsolete request formats. |
 
 ## tests/integrate_test
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`README.md`](tests/integrate_test/README.md) | 查看外部程序、真实结构验证和显式确认模拟的运行条件。 |
+| [`README.md`](tests/integrate_test/README.md) | Check prerequisites and commands for integration tests and opt-in engine runs. |
