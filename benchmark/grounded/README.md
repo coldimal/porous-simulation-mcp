@@ -1,5 +1,20 @@
 # DeepSeek Flash · Paired results
 
+## 文件说明
+
+`pilot` 是保留了失败尝试的初试。`deepseek` 使用修订后的选择指令，复用同一批无工具回答。`main` 为主集，`followup` 为独立诊断题。
+
+| 文件或目录 | 用途 |
+| --- | --- |
+| [`deepseek-main.jsonl`](deepseek-main.jsonl) | 主集修订后的逐题操作、MCP 返回字段与基线来源。 |
+| [`deepseek-main.json`](deepseek-main.json) | 主集交付成绩、参数核对和重放次数汇总。 |
+| [`deepseek-followup.jsonl`](deepseek-followup.jsonl) | 专项题修订后的逐题调用与交付结果。 |
+| [`deepseek-followup.json`](deepseek-followup.json) | 专项题的已核对参数与按题型得分。 |
+| [`pilot-main.jsonl`](pilot-main.jsonl) | 主集初试和无工具基线，重放主集时作为 `--baseline-source`。 |
+| [`pilot-main.json`](pilot-main.json) | 主集初试的未选择操作次数、交付分数与转述检查结果。 |
+| [`pilot-followup.jsonl`](pilot-followup.jsonl) | 专项初试与基线，重放专项题时核对其来源。 |
+| [`pilot-followup.json`](pilot-followup.json) | 专项初试的未选择操作次数与分组成绩。 |
+
 | Split | No tools | Direct MCP field |
 | --- | ---: | ---: |
 | Main test | 15/32 | 32/32 |

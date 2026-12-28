@@ -2,6 +2,39 @@
 
 A compact, open benchmark for numerical postprocessing and method selection in metal–organic framework (MOF) and covalent organic framework (COF) research. An item provides the numbers needed to solve it. The same system instruction and problem are used with and without MCP access. The [results report](RESULTS.md) includes regressions and an independent set of diagnostic prompts.
 
+## 按任务查文件
+
+只看结果可从 [原始配对实验](RESULTS.md) 或 [直接读取字段的复测](grounded/README.md) 开始。`run.py` 和 `ground.py` 的在线模式会向 DeepSeek 发送请求。评分和重放不需要模型密钥。
+
+### 题目与成绩
+
+| 文件或目录 | 用途 |
+| --- | --- |
+| [`data/`](data/README.md) | 主评测的输入、参考答案、晶胞来源与工具定义。 |
+| [`results/`](results/README.md) | 原接口主评测的逐题记录、汇总和校验清单。 |
+| [`followup/`](followup/README.md) | 专门检查组分方向和吸附热符号的 12 道诊断题。 |
+| [`grounded/`](grounded/README.md) | 对照路由初试与修订后按字段直接交付的结果。 |
+| [`engineering/`](engineering/README.md) | 查看实际引擎计算和直接复算的对照，单独统计。 |
+| [`RESULTS.md`](RESULTS.md) | 解释原版 DeepSeek 对照、回退题目、统计条件和费用。 |
+
+
+### 运行和复现
+
+| 文件或目录 | 用途 |
+| --- | --- |
+| [`run.py`](run.py) | 启动只读 MCP 客户端，按固定顺序比较无工具与允许模型选工具的回答。 |
+| [`ground.py`](ground.py) | 从有标签的数据绑定参数，由 DeepSeek 选择操作，直接提取结果。支持单题与成套评测。 |
+| [`provider.py`](provider.py) | 向 DeepSeek 发送请求，过滤敏感内容，预留预算并记录用量。 |
+| [`reference.py`](reference.py) | 使用标准库直接计算参考值，并给出方法题的参考标签。 |
+| [`score.py`](score.py) | 离线校验题号和答案类型，按划分与题型计算配对成绩。 |
+| [`compare.py`](compare.py) | 比较同一模型两次完整配对运行的正确性与开销。 |
+| [`audit.py`](audit.py) | 重放原始工具调用，核对参数、返回值和最终回答。 |
+| [`verify_ground.py`](verify_ground.py) | 重建操作选项，复核参数绑定、基线来源、工具结果及交付字段。 |
+| [`submission.py`](submission.py) | 导出指定划分的题面，或给外部模型提交的单组答案评分。 |
+| [`__init__.py`](__init__.py) | 使评测程序可以通过 `python -m benchmark.<模块名>` 运行。 |
+| [`CITATION.cff`](CITATION.cff) | 描述 PorousBench 的名称、版本和署名，供引用基准时使用。 |
+| [`LICENSE.md`](LICENSE.md) | 说明原创题目、标注和示例记录的授权边界。 |
+
 ## Direct scientific results
 
 See [labelled input binding and result verification](grounded/README.md) for new paired DeepSeek Flash runs. This is a separate, more constrained workflow. Its end-to-end scores include deterministic extraction of measurements and the selected output field.

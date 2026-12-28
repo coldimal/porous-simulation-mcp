@@ -4,6 +4,11 @@ This separate, historical L3 track checks reproducibility of calculations throug
 MCP against direct runs. **It has no unaided language model arm.** Its 32 cases
 are independent of the 32 scored test items in the paired suite.
 
+| 文件 | 用途 |
+| --- | --- |
+| [`cases.csv`](cases.csv) | 全部引擎任务的条件、完成状态和资源计数。统计失败率时以此为准。 |
+| [`values.csv`](values.csv) | 部分成功任务的逐种子计算量、区间半宽与复算一致性标志。 |
+
 - [cases.csv](cases.csv) contains all Chinese prompts, materials, stages, matched groups,
   charged runs and seconds, including failures. M0 is P1-IRMOF-1 and C0 is
   CURATED-COFs 05001N2. A and B are RASPA3 example Cu-BTC and IRMOF-1, respectively.
