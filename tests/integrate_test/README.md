@@ -1,4 +1,29 @@
-# 集成验证
+# Integration checks · 集成验证
+
+[English](#english) · [中文](#中文)
+
+## English
+
+From the project root in WSL, run `bash scripts/verify.sh` after installing dependencies. It creates a fresh output directory and checks the isolated service, real structures and ADK. Plain pytest skips tests that depend on those records.
+
+The [schema](../fixtures/mcp-schema.json) comes from [MCP 2026-07-28](https://github.com/modelcontextprotocol/modelcontextprotocol/tree/main/schema/2026-07-28) with its [license](../fixtures/MCP-LICENSE). Values in the examples are illustrative.
+
+[Adsorption tests](../test_adsorption.py) check errors, approvals, concurrency, prerequisites, parsing and limits with a controlled executor. Standard verification launches no adsorption jobs. The separate [ADK example](../../examples/google-adk/README.md) requires `--confirm-example` for real runs. Git ignores `evidence/`.
+
+### Opt-in engine verification
+
+Install RASPA3 3.0.28, Zeo++, Open Babel EQeq and Matplotlib. The first command explicitly authorizes fixed CPU checks including two MD trajectories of 150,000 steps each. Pass the printed directory to the second command. Agent jobs still require separate approval.
+
+```bash
+python scripts/verify_simulations.py --confirm-examples
+python scripts/check_simulations.py evidence/simulation-YYYYMMDD-HHMMSS
+```
+
+The run uses Cu-BTC and IRMOF-1 from RASPA3 and the bundled COF. Unique row labels and EQeq charges are applied to a derived COF. UFF and methane sites test the workflow only. No model service is needed. The second command verifies selectivity, Henry coefficients, heat differences, two plots and MSD slopes without new jobs.
+
+Retain failed runs, inspect the reasons and leave unresolved values missing. See [ADK questions](../../examples/google-adk/README.md) for manual review.
+
+## 中文
 
 在已安装依赖的 WSL 项目根目录运行 `bash scripts/verify.sh`。脚本创建独立输出目录，运行隔离服务、真实结构链与 ADK，最后校验本次结果。默认 pytest 跳过依赖这些结果的集成测试。
 
@@ -6,7 +31,7 @@
 
 [吸附测试](../test_adsorption.py) 使用隔离输入和可控执行器验证错误、确认、并发、依赖、解析与资源上限。运行 `bash scripts/verify.sh` 不会启动真实吸附作业。独立的 [ADK 示例](../../examples/google-adk/README.md) 提供真实 RASPA3 验证，需要显式指定 `--confirm-example`。默认输出目录 `evidence/` 已被 Git 忽略。
 
-## 二期基础计算复验
+### 二期基础计算复验
 
 只在已安装 RASPA3 3.0.28、Zeo++、Open Babel EQeq 和 Matplotlib 的本机运行。确认开关授权脚本在新建的 evidence 子目录执行固定的 CPU 软件测试，包含两条各 150000 步的 MD 轨迹。脚本会打印输出目录。不要用该开关代替 Agent 面向用户的作业确认。
 

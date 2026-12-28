@@ -1,4 +1,7 @@
-"""Verify MCP message contracts, tool discovery, payload limits and isolated job behavior."""
+"""Verify MCP message contracts, tool discovery, payload limits and isolated job behavior.
+
+The optional integration checks use evidence from scripts/verify.sh.
+"""
 
 import os, json
 from concurrent.futures import ThreadPoolExecutor

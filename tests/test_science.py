@@ -1,4 +1,7 @@
-"""Check structural transformations, material identity and saved integration results."""
+"""Check structural transformations, material identity and saved integration results.
+
+Protocol examples supply test fixtures only. Structure checks use the reference CIFs.
+"""
 
 import json, math, base64, sys
 import pytest
