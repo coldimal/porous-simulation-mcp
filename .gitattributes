@@ -1,3 +1,4 @@
+# Keep source files portable and preserve exact bytes for hashed data and reference structures.
 * text=auto eol=lf
 *.cif -text
 *.json -text
