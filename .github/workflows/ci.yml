@@ -22,7 +22,11 @@ jobs:
           python -m pip install dist/*.whl pytest
           porous-mcp --help
       - name: Check planning tasks
-        run: python -m benchmark.v2 --check
+        run: |
+          python datasets/validate_data.py
+          python datasets/create_data.py build --output dist/rebuilt
+          python datasets/validate_data.py dist/rebuilt
+          python -m benchmark.v2 --check
       - name: Offline paired scores
         run: |
           sha256sum -c benchmark/results/frozen.sha256
