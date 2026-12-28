@@ -1,4 +1,7 @@
-"""Render MCP results as text while preserving units, uncertainty and loading basis."""
+"""Render MCP results as text while preserving units, uncertainty and loading basis.
+
+Clients needing the full dataset should follow its resource URI.
+"""
 
 from porous.modules.util.common import dump
 

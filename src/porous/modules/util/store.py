@@ -1,4 +1,7 @@
-"""Persist domain objects and expose stored calculations, provenance and resources."""
+"""Persist domain objects and expose stored calculations, provenance and resources.
+
+Resource readers use stable object identifiers rather than workspace file paths.
+"""
 
 import json
 import re

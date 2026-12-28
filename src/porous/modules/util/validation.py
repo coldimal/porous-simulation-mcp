@@ -1,4 +1,7 @@
-"""Exercise job transitions in an isolated SQLite counter without starting an engine."""
+"""Exercise job transitions in an isolated SQLite counter without starting an engine.
+
+The counter and the job state change in the same database transaction.
+"""
 
 import json
 from datetime import datetime

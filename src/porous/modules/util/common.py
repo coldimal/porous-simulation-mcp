@@ -1,4 +1,7 @@
-"""Shared JSON validation, response size limits, timestamps and identifiers."""
+"""Shared JSON validation, response size limits, timestamps and identifiers.
+
+Response sizes are measured in UTF-8 bytes after serialization.
+"""
 
 import hashlib
 import json

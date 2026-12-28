@@ -1,13 +1,23 @@
-# 作业和结果管理
+# Jobs and results · 作业和结果管理
+
+[English](#english) · [中文](#中文) · [File guide](#file-guide)
+
+## English
+
+A separate worker runs approved jobs. After failure, inspect stored status and results before resubmitting.
+
+## 中文
 
 准备和提交由 `comm.py` 管理，已确认的任务交给独立进程执行。遇到失败时先查作业状态与已有结果，避免重复提交。
 
-| 文件或目录 | 用途 |
+## File guide
+
+| File or directory | Purpose |
 | --- | --- |
-| [`comm.py`](comm.py) | 管理作业准备、确认令牌、状态转换、取消和幂等提交。 |
-| [`worker.py`](worker.py) | 在独立进程执行本地引擎，跟踪超时与各步骤结果，调用解析和汇总逻辑。 |
-| [`store.py`](store.py) | 保存并查询材料、结构、计算和属性，处理资源 URI 与分页列表。 |
-| [`summary.py`](summary.py) | 把结构化结果转成客户端可读文本，保留吸附口径、单位、误差及错误提示。 |
-| [`common.py`](common.py) | 提供 JSON 序列化、大小限制、标识符、哈希、时间与校验工具。 |
-| [`validation.py`](validation.py) | 隔离验证服务的计数器与状态机，用来验证过期和重复提交，不启动模拟。 |
-| [`__init__.py`](__init__.py) | 标记共享工具包，保持导入时不启动后台任务。 |
+| [`comm.py`](comm.py) | Manage preparation, confirmation tokens, cancellation and idempotent job submission. |
+| [`worker.py`](worker.py) | Execute the local engine in a separate process, track timeouts and collect step results. |
+| [`store.py`](store.py) | Persist and retrieve structures, calculations and properties through resources and paginated lists. |
+| [`summary.py`](summary.py) | Render structured results with units, uncertainty, loading basis and error guidance. |
+| [`common.py`](common.py) | Share JSON validation, size limits, identifiers, hashes and timestamps. |
+| [`validation.py`](validation.py) | Exercise job transitions in an isolated counter without running a simulation. |
+| [`__init__.py`](__init__.py) | Mark the shared utility package without starting background jobs on import. |
