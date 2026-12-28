@@ -1,4 +1,19 @@
-# 源码入口
+# Source tree · 源码入口
+
+[English](#english) · [中文](#中文) · [File guide](#file-guide)
+
+## English
+
+Start with the [package overview](porous/README.md). Follow a call through [dispatch](porous/init_mcp.py), [routing](porous/service.py) and [scientific tools](porous/modules/README.md).
+
+| Symptom | Trace |
+| --- | --- |
+| Missing tool | [Flags](porous/main.py) → [service](porous/service.py) → [registry](porous/modules/registry.py) |
+| Rejected arguments | [Contracts](porous/contracts.py) → [schemas](porous/schemas/README.md) → [checks](porous/modules/README.md) |
+| Approval or recovery | [State](porous/modules/util/comm.py) → [execution](porous/modules/util/worker.py) → [storage](porous/modules/util/store.py) |
+| Incorrect answer | [Bindings](porous/grounding.py) → [analysis](porous/modules/analysis.py) → [verification](../benchmark/verify_ground.py) |
+
+## 中文
 
 从 [porous 包](porous/README.md) 进入服务实现。排查工具调用时，先看 [请求分派](porous/init_mcp.py)，再看 [服务路由](porous/service.py) 和 [对应的科学模块](porous/modules/README.md)。
 
@@ -9,6 +24,8 @@
 | 需要确认或恢复作业 | [确认与状态](porous/modules/util/comm.py) → [执行进程](porous/modules/util/worker.py) → [资源存储](porous/modules/util/store.py) |
 | 数值与回答不一致 | [单位和参数绑定](porous/grounding.py) → [计算](porous/modules/analysis.py) → [结果核对](../benchmark/verify_ground.py) |
 
-| 目录 | 用途 |
+## File guide
+
+| File or directory | Purpose |
 | --- | --- |
-| [`porous/`](porous/README.md) | 服务启动、请求处理、科学模块和数据定义的逐文件导览。 |
+| [`porous/`](porous/README.md) | Trace server startup, request handling, scientific modules and domain schemas. |

@@ -1,4 +1,7 @@
-"""Assemble the enabled tools and validate requests and structured results for one workspace."""
+"""Assemble the enabled tools and validate requests and structured results for one workspace.
+
+App connects the protocol dispatcher to the object store and scientific adapters.
+"""
 
 import sqlite3
 import sys

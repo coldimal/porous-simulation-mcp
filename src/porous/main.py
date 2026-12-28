@@ -1,4 +1,7 @@
-"""Parse service profiles and stream JSON-RPC requests between stdin and the MCP dispatcher."""
+"""Parse service profiles and stream JSON-RPC requests between stdin and the MCP dispatcher.
+
+The validation profile and the adsorption profile are mutually exclusive.
+"""
 
 import argparse
 import json
