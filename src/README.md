@@ -4,6 +4,8 @@
 
 ## English
 
+The [planning scorers](../benchmark/v2/README.md) run outside the server. Keep answer keys out of tool responses.
+
 Start with the [package overview](porous/README.md). Follow a call through [dispatch](porous/init_mcp.py), [routing](porous/service.py) and [scientific tools](porous/modules/README.md).
 
 | Symptom | Trace |
@@ -14,6 +16,8 @@ Start with the [package overview](porous/README.md). Follow a call through [disp
 | Incorrect answer | [Bindings](porous/grounding.py) → [analysis](porous/modules/analysis.py) → [verification](../benchmark/verify_ground.py) |
 
 ## 中文
+
+[规划评分器](../benchmark/v2/README.md#中文) 独立于服务运行。工具返回中不包含参考答案。
 
 从 [porous 包](porous/README.md) 进入服务实现。排查工具调用时，先看 [请求分派](porous/init_mcp.py)，再看 [服务路由](porous/service.py) 和 [对应的科学模块](porous/modules/README.md)。
 
