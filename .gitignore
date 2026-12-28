@@ -1,4 +1,5 @@
 # Keep local structures, credentials, model billing records and build artifacts out of Git.
+# Only versioned examples and reviewed benchmark records belong in a release.
 /.local-archive/
 /evidence/
 /workspace/
