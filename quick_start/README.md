@@ -1,6 +1,13 @@
 # 快速启动
 
-在项目根目录的 PowerShell 执行下面一行。
+快速验证客户端能否列出工具并读取健康状态。
+
+| 文件或目录 | 用途 |
+| --- | --- |
+| [`quick_start.sh`](quick_start.sh) | 选择可用的 Python 环境，运行下方 ADK 连接检查。 |
+| [`agent.py`](agent.py) | 创建临时工作区和 `McpToolset`，列出核心工具并调用 `health_check`。 |
+
+在仓库根目录的 PowerShell 中执行以下命令。
 
 ```powershell
 wsl.exe -d Ubuntu -- bash quick_start/quick_start.sh
