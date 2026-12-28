@@ -19,7 +19,7 @@ Run `python -m pytest -q tests/test_analysis.py` from the repository root for nu
 | [`test_adsorption.py`](test_adsorption.py) | Test plans, confirmation, concurrency, failures and parsing with controlled inputs. |
 | [`test_tasks.py`](test_tasks.py) | Check model data, selectivity direction, heat signs, MSD fits and unresolved results. |
 | [`test_planning.py`](test_planning.py) | Exercise offline scoring, alternative workflows and invalid scientific inputs. |
-| [`test_dataset.py`](test_dataset.py) | Check byte-for-byte rebuilds, incremental imports and invalid job inputs. |
+| [`test_dataset.py`](test_dataset.py) | Round-trip simulation inputs, descriptions and CIF records. |
 | [`test_recommendations.py`](test_recommendations.py) | Verify that recommendations are read-only and flag conflicting evidence or cutoffs. |
 | [`test_analysis.py`](test_analysis.py) | Test numerical tools, paired scoring and real stdio replay. |
 | [`test_grounding.py`](test_grounding.py) | Check input binding, field extraction, transcription errors and single-request routing. |

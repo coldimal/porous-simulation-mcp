@@ -4,7 +4,7 @@
 
 ## English
 
-This development set contains 24 original, hypothetical MOF and COF scenarios. Each family has four tasks, covering extraction, model or analysis choices, incomplete or inconsistent input, and adjustment after a simulated observation. The records contain no measured property labels. For the two actual CIFs see the [structure inventory](../README.md).
+This development set contains 24 original, hypothetical MOF and COF scenarios. Each family has four tasks, covering extraction, model or analysis choices, incomplete or inconsistent input, and adjustment after a simulated observation. The records contain no measured property labels. For the two actual CIFs see the [reference structures](../../../references/README.md).
 
 | Family | IDs | Decision |
 | --- | --- | --- |
@@ -24,11 +24,11 @@ This development set contains 24 original, hypothetical MOF and COF scenarios. E
 - `level` 1 covers extraction and questions, 2 covers scientific choices, 3 covers simulated diagnostics. `choices` maps each allowed option to a reason code. `ranges` contains inclusive lower and upper bounds. A null upper endpoint means no specified maximum. `observations` contains scenario evidence only.
 - All tasks are development data. The split manifest keeps shared templates in one `group_id`. No training or confirmation records exist. Before introducing real structures, group parent structures, near duplicates, source papers and simulation batches together.
 
-Keep task annotations out of model inputs. Use the [prompt exporter](../../benchmark/v2/README.md). See the [data license](../../benchmark/LICENSE.md) for attribution.
+Keep task annotations out of model inputs. Use the [prompt exporter](../README.md). See the [data license](../../LICENSE.md) for attribution.
 
 ## 中文
 
-本批有 24 道原创开发题，分为孔结构、纯气吸附、混合气选择性、亨利极限、工作容量和自扩散六类。每类四题，依次检查单位与工况、模型或分析设置、缺失或异常输入、替身观测下的调整。材料为假设场景，原有两个 CIF 仍在[结构清单](../README.md)中。
+本批有 24 道原创开发题，分为孔结构、纯气吸附、混合气选择性、亨利极限、工作容量和自扩散六类。每类四题，依次检查单位与工况、模型或分析设置、缺失或异常输入、替身观测下的调整。材料为假设场景，原有两个 CIF 仍在[结构清单](../../../references/README.md)中。
 
 ### 数据字典
 
@@ -39,7 +39,7 @@ Keep task annotations out of model inputs. Use the [prompt exporter](../../bench
 - `level` 依次表示提取与追问、科学设置、基于替身观测调整。`choices` 给出允许的选项及理由代码，`ranges` 是闭区间，右端为空表示未规定上限。`observations` 仅为题设。
 - 同一方法族的模板按 `group_id` 整组保留在开发集。尚无训练集和确认集。引入实际结构前需按母结构、近重复、论文来源及计算批次合并关联组。
 
-模型输入只用[导出的题面](../../benchmark/v2/README.md#中文)，不包含评分记录。原创题目及标注适用[基准数据许可](../../benchmark/LICENSE.md)。
+模型输入只用[导出的题面](../README.md#中文)，不包含评分记录。原创题目及标注适用[基准数据许可](../../LICENSE.md)。
 
 ## File guide
 

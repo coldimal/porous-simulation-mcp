@@ -5,20 +5,16 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from .catalog import HERE, catalog, check, load_rows
+from .catalog import catalog, check, load_rows
 from .scorers import SCORERS, score_case
 
 
 def prompts(track):
     # Only the parameter control is given a method. Never serialize joined keys.
-    public = load_rows(HERE / "cases.jsonl")
-    methods = load_rows(HERE / "method_context.jsonl") if track == "parameter" else {}
-    for key, case in public.items():
-        check(isinstance(case.get("user_request"), str), "invalid prompt")
+    for key, (case, workflow, _) in catalog().items():
         result = {"task_id": key, "user_request": case["user_request"], "track": track}
-        if methods:
-            check(isinstance(methods[key]["given_method"], str), "invalid method")
-            result["given_method"] = methods[key]["given_method"]
+        if track == "parameter":
+            result["given_method"] = workflow["routes"][0]["method"]
         yield result
 
 

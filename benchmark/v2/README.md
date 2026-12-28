@@ -4,7 +4,7 @@
 
 ## English
 
-Use Python 3.12 with `jsonschema` from the repository root. The [24 development tasks](../../datasets/v2/README.md) cover three planning dimensions. No server, model credentials or simulation engine are needed. [Review the checks and limits](REPORT.md).
+Use Python 3.12 with `jsonschema` from the repository root. The [24 development tasks](data/README.md) cover three planning dimensions. No server, model credentials or simulation engine are needed. [Review the checks and limits](REPORT.md).
 
 ```bash
 python -m benchmark.v2 --check
@@ -24,7 +24,7 @@ Each JSONL line contains `task_id` and `response`. Supply only the requested sec
 
 - `intent` contains `intent` (property, ordered components and material_class), `expected_outputs`, `fixed_conditions` and `ask`.
 - `workflow` contains `method`, `inputs` and an ordered list of `steps`. The scorer checks the selected route's dependency graph. It ignores input order.
-- `parameter` contains `fixed_conditions`, `ask`, `choices` and `settings`. Each choice has `option` and `reason` codes. Use numeric values for settings. Empty questions, choices and settings may be omitted. See the [data dictionary](../../datasets/v2/README.md).
+- `parameter` contains `fixed_conditions`, `ask`, `choices` and `settings`. Each choice has `option` and `reason` codes. Use numeric values for settings. Empty questions, choices and settings may be omitted. See the [data dictionary](data/README.md).
 - Quantities pair `value` with `unit`. Supported units include Pa, kPa, MPa, bar, atm, K, °C, nm, pm and Å. Pressure basis and uptake basis must match. Conversion uses relative tolerance 1e-12. Each unknown belongs in `ask` and must be absent from fixed values.
 
 The report counts missing rows as failures across all requested tracks. Duplicate or unknown IDs invalidate the submission. `first_failure` follows the scoring order. Unassessed dimensions are listed separately. No weighted score is calculated.
@@ -38,16 +38,14 @@ The report counts missing rows as failures across all requested tracks. Duplicat
 - `parameter` 额外给定方法，填写工况、追问项、选项及理由代码和数值设置。物理量可用等价单位。空列表和空设置可省略。上面的样例将绝压改成表压会被拒绝。
 - 默认 `all` 一次检查三个维度，不提供方法提示。分项测试应独立提交。缺题计入该维失败，重复或未知题号会拒绝整份提交。报告列出首个失败位置、逐题错误和各维分母。工具、分析与恢复本轮不计分。
 
-给模型导出的题面和全体题目共用的[作答词表](vocabulary.json)。开发参考、示范生成器和判分反馈不得回灌到评测中。字段定义见[数据字典](../../datasets/v2/README.md#中文)。
+给模型导出的题面和全体题目共用的[作答词表](vocabulary.json)。开发参考、示范生成器和判分反馈不得回灌到评测中。字段定义见[数据字典](data/README.md#中文)。
 
 ## File guide
 
 | File | Purpose |
 | --- | --- |
-| [`cases.jsonl`](cases.jsonl) | Supply natural-language requests and case IDs only. |
+| [`data/`](data/README.md) | Define planning tasks, parameter choices and valid workflow routes. |
 | [`vocabulary.json`](vocabulary.json) | List response labels without case mappings, pairings or step order. |
-| [`method_context.jsonl`](method_context.jsonl) | Provide a method hint for the parameter control only. |
-| [`references.jsonl`](references.jsonl) | Link case IDs to scoring fields in the development catalog. |
 | [`split_manifest.json`](split_manifest.json) | Track group membership and reserve empty training and test splits. |
 | [`legacy.sha256`](legacy.sha256) | Record the pre-change hashes of legacy data, source modules and schemas. |
 | [`catalog.py`](catalog.py) | Check schemas, references, scientific constraints and split isolation. |

@@ -8,7 +8,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE.parents[1] / "datasets/v2"
+DATA = HERE / "data"
 
 # An explicitly missing field is part of the task, never a default.
 REQUIRED = {
@@ -117,11 +117,7 @@ def catalog(data=DATA, suite=HERE):
     structures = load_rows(data / "provenance.jsonl", "structure_ref", "structure")
     params = load_rows(data / "parameters.jsonl", "parameter_ref", "parameter")
     workflows = load_rows(data / "workflows.jsonl", "workflow_ref", "workflow")
-    cases = load_rows(suite / "cases.jsonl")
-    refs = load_rows(suite / "references.jsonl")
-    contexts = load_rows(suite / "method_context.jsonl")
-    check(tasks.keys() == cases.keys() == refs.keys() == contexts.keys() and tasks, "case/reference mismatch")
-    check(len({c["user_request"] for c in cases.values()}) == len(cases), "duplicate request")
+    check(tasks and len({t["user_request"] for t in tasks.values()}) == len(tasks), "empty or duplicate request")
     for objects, field in ((structures, "structure_ref"), (params, "parameter_ref"), (workflows, "workflow_ref")):
         check({t[field] for t in tasks.values()} == objects.keys(), f"broken or unused {field}")
     validate_splits(tasks, structures, parse((suite / "split_manifest.json").read_text("utf8")))
@@ -136,16 +132,11 @@ def catalog(data=DATA, suite=HERE):
             methods.add(method)
     joined = {}
     for key, task in tasks.items():
-        check(cases[key] == {k: task[k] for k in ("task_id", "user_request")}, "prompt mismatch or key leakage")
-        check(refs[key] == {k: task[k] for k in ("task_id", "structure_ref", "workflow_ref", "parameter_ref")},
-              "incorrect reference")
         structure = structures[task["structure_ref"]]
         check(all(task[k] == structure[k] for k in ("source", "license", "group_id"))
               and structure["material_class"] == task["intent"]["material_class"], "provenance mismatch")
         param = params[task["parameter_ref"]]
         validate_conditions(task, param)
         workflow = workflows[task["workflow_ref"]]
-        check(contexts[key] in [{"task_id": key, "given_method": r["method"]} for r in workflow["routes"]],
-              "invalid method context")
         joined[key] = task, workflow, param
     return joined

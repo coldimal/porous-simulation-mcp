@@ -4,7 +4,7 @@
 
 ## P0 · Baseline
 
-The [snapshot](legacy.sha256) records 80 files from commit `722f1f3`. From the source root run `sha256sum -c benchmark/v2/legacy.sha256` to compare with that snapshot. Treat it as a historical audit, not a permanent restriction on future source changes.
+The [snapshot](legacy.sha256) records 80 files from commit `722f1f3`. Verify it against that revision. The former two-file inventory in `datasets/dataset.json` has since been replaced by simulation examples. The original structures and hashes remain in [references](../../references/README.md).
 
 | Evidence | Verified scope | Limitation |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ The local blind audit joined 64/64 responses to 16 prompts, the original masked 
 
 ## P1 · Task dataset
 
-Four Draft 2020-12 schemas cover scenario provenance, tasks, workflows and parameters. The [data dictionary](../../datasets/v2/README.md) describes all fields. There are 24 distinct development requests in six template groups. Each group includes MOF and COF contexts. Neither the 24 requests nor their template variants constitute independent confirmation data. All structure identifiers refer to hypothetical cases. All scientific result references are null.
+Four Draft 2020-12 schemas cover scenario provenance, tasks, workflows and parameters. The [data dictionary](data/README.md) describes all fields. There are 24 distinct development requests in six template groups. Each group includes MOF and COF contexts. Neither the 24 requests nor their template variants constitute independent confirmation data. All structure identifiers refer to hypothetical cases. All scientific result references are null.
 
 ## P2 · Acceptance
 

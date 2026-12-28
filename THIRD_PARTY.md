@@ -4,7 +4,7 @@
 | --- | --- |
 | Original software and software documentation | [MIT](LICENSE) |
 | Original PorousBench questions, v2 planning scenarios, annotations and keys | [CC BY 4.0 and scope](benchmark/LICENSE.md) |
-| Force fields and molecule definitions | [RASPA3 MIT](src/porous/data/LICENSE.md) and [versioned sources](src/porous/data/manifest.json) |
+| RASPA3 simulation inputs, framework CIFs, force fields and molecule definitions | [RASPA3 MIT](src/porous/data/LICENSE.md) and [versioned sources](src/porous/data/manifest.json) |
 | Reference structures | [Provenance](references/README.md), [MOFid GPL v2](references/MOFid-LICENSE.txt), [CURATED-COFs MIT](references/CURATED-COFs-LICENSE.txt) |
 | MCP protocol schema for testing | [Upstream notice](tests/fixtures/MCP-LICENSE) and [version](tests/integrate_test/README.md) |
 
