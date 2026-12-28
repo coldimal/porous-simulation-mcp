@@ -17,6 +17,12 @@ def review(p, origins=None):
     risks = [card.get("risk", "未经逐位点验证的新结构，不能仅凭名称迁移参数。")]
     conditions = p.get("conditions", {})
     fractions = {g["name"]: g["mole_fraction"] for g in conditions.get("adsorbates", [])}
+    if isinstance(p.get("force_field"), str):
+        from porous.modules.catalog import guest_sites
+
+        for gas, site in guest_sites().items():
+            if gas in fractions:
+                risks.append(site["scope"])
     level = "exploratory"
     warning = card.get("warning")
     if (

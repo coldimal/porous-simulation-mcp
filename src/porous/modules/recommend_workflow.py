@@ -1,17 +1,29 @@
 """Read-only entry point. No calls to preparation, validation or job dispatch."""
 
-from porous.contracts import BOOLEAN, SID, arr, num, text
+from porous.contracts import BOOLEAN, SID, arr, num, obj, text
 
 
 def fields(params):
     def strings(desc):
         return dict(arr(dict(text(desc), maxLength=48)), maxItems=8, minItems=1)
 
+    key = dict(text("State ID"), pattern="^[A-Za-z][A-Za-z0-9_-]{0,31}$")
+    state = obj(dict(
+        id=key, temperature_k=num("K", 1e-6, 10000),
+        pressure=params["pressures"]["items"],
+        role=text("Working capacity endpoint", "adsorption", "desorption"),
+        depends_on=dict(arr(key), uniqueItems=True, maxItems=15),
+    ), ["id", "temperature_k", "pressure"])
     return dict(
+        states=dict(arr(state, "Independent or dependent state points. Replace top-level T and pressure. Working capacity requires both roles."), minItems=1, maxItems=16),
         goal=text(
-            "Research objective. Unspecified adsorption preference -> separation. Mixed equilibrium -> equilibrium_selectivity. Working capacity -> working_capacity with capacity endpoints. Infinite dilution -> affinity. Static pore aperture, largest cavity and channels -> pore_geometry. Area and volume plus histogram -> pore_profile.",
+            "Research objective. Unspecified adsorption preference -> separation. Mixed equilibrium -> equilibrium_selectivity. Working capacity -> working_capacity with capacity endpoints or two states. adsorption_heat is zero-coverage only. Infinite dilution -> affinity. Static pore aperture, largest cavity and channels -> pore_geometry. Area and volume plus histogram -> pore_profile.",
             "separation",
             "adsorption",
+            "single_point",
+            "isotherm",
+            "mixture_adsorption",
+            "adsorption_heat",
             "working_capacity",
             "equilibrium_selectivity",
             "affinity",

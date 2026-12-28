@@ -9,33 +9,33 @@ from porous.modules.engines import Fault, require
 from porous.modules.util.common import ensure_finite
 
 
-def read_model(app, spec, gas):
+def read_model(app, spec, gas, guests=(), probe=False):
+    helium = probe and gas == "He"
     require(
         re.fullmatch(r"[A-Za-z][A-Za-z0-9_+-]{0,47}", gas)
-        and gas.lower() not in {"simulation", "force_field", "previous", "he"},
+        and (helium or gas.lower() not in {"simulation", "force_field", "previous", "he", "guest_sites"}),
         "Use a safe molecule file stem. He is reserved for the probe.",
     )
     if isinstance(spec, str):
-        from .catalog import packaged
+        from .catalog import guest_sites, packaged
 
-        ff, molecule = packaged(spec, "force_field.json"), packaged(spec, gas + ".json")
-        require(
-            molecule.is_file() and ff.is_file(),
-            "Model not installed for " + gas,
-            "CAPABILITY_UNAVAILABLE",
-            "See catalog or import a compatible definition.",
-        )
+        ff = packaged(spec, "force_field.json")
+        if not helium:
+            molecule = packaged(spec, gas + ".json")
     else:
         require(spec["units"] == "K,angstrom,e,amu,Pa", "Declare RASPA3 units.")
         ff = workspace_file(app, spec["force_field_file"])
-        filename = (
-            spec.get("molecule_files", {}).get(gas)
-            if "molecule_files" in spec
-            else spec["molecule_file"]
-        )
-        require(filename, "Missing definition for " + gas)
-        molecule = workspace_file(app, filename)
-    force, mol = json.loads(ff.read_text()), json.loads(molecule.read_text())
+        if not helium:
+            filename = spec.get("molecule_files", {}).get(gas, spec.get("molecule_file"))
+            require(filename, "Missing definition for " + gas)
+            molecule = workspace_file(app, filename)
+    force = json.loads(ff.read_text())
+    if isinstance(spec, str):
+        for name, extension in guest_sites(spec).items():
+            if name == gas or name in guests:
+                for key in ("PseudoAtoms", "SelfInteractions"):
+                    force[key].extend(extension[key])
+    mol = add_helium(force) if helium else json.loads(molecule.read_text())
     require(
         isinstance(force, dict) and isinstance(mol, dict), "Model files must contain JSON objects."
     )
@@ -66,25 +66,33 @@ def read_model(app, spec, gas):
 
 
 def add_helium(force):
-    require(
-        not any(row["name"] == "He" for row in force["PseudoAtoms"]),
-        "The selected field already defines He. Resolve the probe definition explicitly.",
-    )
-    force["PseudoAtoms"].append(
-        dict(
-            name="He",
-            framework=False,
-            print_to_output=True,
-            element="He",
-            print_as="He",
-            mass=4.002602,
-            charge=0.0,
-            oxidationState=0,
+    atoms = [a for a in force["PseudoAtoms"] if a["name"] == "He"]
+    pairs = [a for a in force["SelfInteractions"] if a["name"] == "He"]
+    if atoms or pairs:
+        require(
+            len(atoms) == len(pairs) == 1
+            and atoms[0]["framework"] is False and atoms[0]["element"] == "He"
+            and abs(atoms[0]["mass"] - 4.002602) < 0.001 and atoms[0]["charge"] == 0
+            and pairs[0]["type"].lower() == "lennard-jones"
+            and pairs[0]["parameters"] == [10.9, 2.64],
+            "Incompatible He definition for He-10.9-2.64.",
         )
-    )
-    force["SelfInteractions"].append(
-        dict(name="He", type="lennard-jones", parameters=[10.9, 2.64], source=HE_SOURCE)
-    )
+    else:
+        force["PseudoAtoms"].append(
+            dict(
+                name="He",
+                framework=False,
+                print_to_output=True,
+                element="He",
+                print_as="He",
+                mass=4.002602,
+                charge=0.0,
+                oxidationState=0,
+            )
+        )
+        force["SelfInteractions"].append(
+            dict(name="He", type="lennard-jones", parameters=[10.9, 2.64], source=HE_SOURCE)
+        )
     return dict(
         Type="rigid",
         CriticalTemperature=5.1953,
@@ -114,12 +122,17 @@ def validate(force, mol, scheme, report):
     )
     for name, a in atoms.items():
         lj = pairs[name]
+        virtual = (
+            name == "N_com" and a["framework"] is False and a["element"] == "N"
+            and a["mass"] == 0 and a["charge"] == 0.81
+            and lj["type"].lower() == "none" and lj["parameters"] == [0, 1]
+        )
         require(
-            lj["type"].lower() == "lennard-jones"
+            (virtual or lj["type"].lower() == "lennard-jones")
             and len(lj["parameters"]) == 2
             and all(number(v) and v >= 0 for v in lj["parameters"])
             and number(a["mass"])
-            and a["mass"] > 0
+            and (virtual or a["mass"] > 0)
             and number(a["charge"])
             and type(a["framework"]) is bool,
             "Invalid LJ parameters, mass or charge for " + name,
@@ -133,7 +146,7 @@ def validate(force, mol, scheme, report):
         and number(mol["AcentricFactor"]),
         "Supply a rigid molecule and its EOS constants.",
     )
-    guest_charge = 0
+    guest_charge = guest_mass = 0
     for name, xyz in mol["pseudoAtoms"]:
         require(
             name in atoms
@@ -143,6 +156,8 @@ def validate(force, mol, scheme, report):
             "Unknown or invalid guest site: " + name,
         )
         guest_charge += atoms[name]["charge"]
+        guest_mass += atoms[name]["mass"]
+    require(guest_mass > 0, "Guest must have positive molecular mass.")
     require(abs(guest_charge) < 1e-6, "Guest must be neutral.")
     total = 0
     for row in report["sites"]:
@@ -167,9 +182,10 @@ def validate(force, mol, scheme, report):
     )
 
 
-def load(app, params, gas, report):
+def load(app, params, gas, report, probe=False):
     try:
-        ff, molecule = read_model(app, params["force_field"], gas)
+        guests = {g["name"] for g in params.get("conditions", {}).get("adsorbates", [])}
+        ff, molecule = read_model(app, params["force_field"], gas, guests | {gas}, probe)
         validate(ff, molecule, params["charge_scheme"], report)
         cutoff = float(params["cutoff_angstrom"])
         ff.update(CutOffVDW=cutoff, CutOffCoulomb=cutoff)

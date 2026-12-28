@@ -4,6 +4,8 @@
   "title": "isotherm_dataset",
   "type": "object",
   "properties": {
+    "status": {"enum": ["ok", "partial"]},
+    "resource_uri": {"type": "string", "pattern": "^pore://isotherms/iso_[A-Za-z0-9]+$"},
     "isotherm_dataset_id": {
       "type": "string",
       "pattern": "^iso_[A-Za-z0-9]{8,}$"

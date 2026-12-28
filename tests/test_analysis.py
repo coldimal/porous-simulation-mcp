@@ -17,7 +17,7 @@ def test_profiles(tmp_path):
     assert len(App(tmp_path).tools) == 10
     a = App(tmp_path, analysis=True)
     assert len(a.tools) == 14
-    assert len(App(tmp_path, analysis=True, adsorption=True).tools) == 32
+    assert len(App(tmp_path, analysis=True, adsorption=True).tools) == 34
     assert a.call("health_check", {})["structuredContent"]["profiles_enabled"] == [
         "core",
         "analysis",

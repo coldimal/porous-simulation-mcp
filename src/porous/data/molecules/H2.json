@@ -1,0 +1,16 @@
+{
+  "CriticalTemperature": 33.1443326883113,
+  "CriticalPressure": 1296357.6060553084,
+  "AcentricFactor": -0.219,
+  "Type": "rigid",
+  "pseudoAtoms": [
+    [
+      "H2_ua",
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  ]
+}

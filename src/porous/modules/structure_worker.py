@@ -303,10 +303,77 @@ def cof(s):
     return evidence
 
 
+def convert(q, path, s, state):
+    """Export one periodic structure and verify it with the registration reader."""
+    from ase.io import write
+    from scipy.spatial import cKDTree
+
+    source, dest, target = q["format"], q["output_format"], Path(q["target"])
+    if not s.is_ordered:
+        raise ValueError("Resolve disorder and partial occupancies before conversion.")
+    losses = []
+    if source == dest:
+        target.write_bytes(path.read_bytes())
+    else:
+        raw = path.read_text(encoding="utf-8-sig")
+        if state != "missing" or any(site.species_string != site.specie.symbol for site in s):
+            losses.append("charges or oxidation states")
+        if source == "lammps_data":
+            if re.search(r"(?im)^\s*(Bonds|Angles|Dihedrals|Impropers|Velocities|\w+ Coeffs)\b|Atoms\s*#\s*full", raw):
+                losses.append("LAMMPS topology, molecule IDs, velocities or coefficients")
+        if source == "poscar" and (re.search(r"(?im)^\s*selective", raw)
+                                   or "velocities" in s.site_properties):
+            losses.append("constraints or velocities")
+        if source == "xyz":
+            frames = read(io.StringIO(raw), format="extxyz", index=":")
+            if len(frames) != 1:
+                raise ValueError("Provide exactly one periodic XYZ frame.")
+            if set(frames[0].arrays) - {"numbers", "positions"} or frames[0].calc or frames[0].constraints:
+                losses.append("extended XYZ properties")
+        if source == "cif" and re.search(r"(?im)^\s*_(geom_bond|atom_site_forcefield|atom_type_oxidation)", raw):
+            losses.append("CIF bonding or site metadata")
+        if losses and not q["allow_lossy"]:
+            raise ValueError("Explicit allow_lossy required to discard " + ", ".join(losses))
+        losses.append("Geometry only. Recheck site labels, symmetry, atom types and file metadata.")
+        atoms = Atoms([site.specie.symbol for site in s], scaled_positions=s.frac_coords,
+                      cell=s.lattice.matrix, pbc=True)
+        if dest == "cif":
+            clean = Structure(s.lattice, atoms.get_chemical_symbols(), s.frac_coords)
+            target.write_text(str(CifWriter(clean, significant_figures=12)))
+        elif dest == "poscar":
+            write(str(target), atoms, format="vasp", direct=True, sort=True, vasp5=True)
+        elif dest == "xyz":
+            write(str(target), atoms, format="extxyz")
+        else:
+            write(str(target), atoms, format="lammps-data", atom_style="atomic", masses=True, units="metal")
+
+    check, _ = parse(target, dest)
+    if s.composition.element_composition != check.composition.element_composition:
+        raise ValueError("Composition changed on read-back.")
+    if not np.allclose(s.lattice.metric_tensor, check.lattice.metric_tensor, rtol=1e-8, atol=1e-6):
+        raise ValueError("Cell metric changed on read-back.")
+    # Match by element on a fractional torus. POSCAR groups atoms by species.
+    worst = 0.0
+    for element in s.composition.element_composition.elements:
+        before = np.array([x.frac_coords for x in s if x.specie.symbol == element.symbol])
+        after = np.array([x.frac_coords for x in check if x.specie.symbol == element.symbol])
+        _, ids = cKDTree((after + 0.5) % 1, boxsize=1).query((before + 0.5) % 1)
+        if len(set(ids)) != len(after):
+            raise ValueError("Cannot verify a one-to-one site mapping.")
+        delta = before - after[ids]
+        worst = max(worst, float(np.max(np.linalg.norm((delta - np.rint(delta)) @ s.lattice.matrix, axis=1))))
+    if worst > 1e-5:
+        raise ValueError("Periodic site displacement exceeds 1e-5 angstrom.")
+    return dict(source_format=source, target_format=dest, atom_count=len(s),
+                max_displacement_angstrom=worst, cell_metric_verified=True, losses=losses)
+
+
 def run(q):
     path = Path(q["input"])
     s, state = parse(path, q["format"])
     kind = q["action"]
+    if kind == "convert":
+        return convert(q, path, s, state)
     if kind == "curate":
         s = curate(s, q["operations"])
         state = "missing"

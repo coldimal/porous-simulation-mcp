@@ -58,9 +58,14 @@ class Client:
             if not t["annotations"]["readOnlyHint"]:
                 raise RuntimeError("Unexpected mutable tool")
             schema = t["inputSchema"]
+            # Keep the published paired experiment on its original restricted surface.
             if name == "recommend_workflow":
-                # Limit context to the goal only. Do not allow object lookup.
-                schema = dict(schema, properties={"goal": schema["properties"]["goal"]})
+                frozen = json.loads((DATA / "tools.json").read_text(encoding="utf8"))
+                schema = next(t["function"]["parameters"] for t in frozen
+                              if t["function"]["name"] == name)
+                self.goals = schema["properties"]["goal"]["enum"]
+            if name == "binary_selectivity":
+                schema = dict(schema, required=list(schema["properties"]))
             self.tools.append(
                 {
                     "type": "function",
@@ -92,13 +97,20 @@ class Client:
             or (name == "recommend_workflow" and set(args) != {"goal"})
         ):
             return {"error": "Unknown tool or invalid arguments"}
+        if (name == "recommend_workflow" and args["goal"] not in self.goals) or (
+            name == "binary_selectivity" and "halfwidths" not in args
+        ):
+            return {"error": "INVALID_ARGUMENT"}
         result = self.rpc("tools/call", {"name": name, "arguments": args})
         data = result["structuredContent"]
         if result["isError"]:
             return {"error": data["code"]}
         if name == "recommend_workflow":
             return {"steps": [s["tool"] for s in data["recommendation"]["steps"]]}
-        return data["analysis"]
+        analysis = data["analysis"]
+        if name == "binary_selectivity":
+            analysis.pop("status", None)  # Not part of the frozen measurement.
+        return analysis
 
 
 @contextlib.contextmanager

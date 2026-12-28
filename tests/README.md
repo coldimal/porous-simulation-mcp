@@ -21,6 +21,7 @@ Run `python -m pytest -q tests/test_analysis.py` from the repository root for nu
 | [`test_planning.py`](test_planning.py) | Exercise offline scoring, alternative workflows and invalid scientific inputs. |
 | [`test_dataset.py`](test_dataset.py) | Round-trip simulation inputs, descriptions and CIF records. |
 | [`test_recommendations.py`](test_recommendations.py) | Verify that recommendations are read-only and flag conflicting evidence or cutoffs. |
+| [`test_research.py`](test_research.py) | Check tutorial inputs, model preparation, state dependencies, postprocessing and conversion fidelity. |
 | [`test_analysis.py`](test_analysis.py) | Test numerical tools, paired scoring and real stdio replay. |
 | [`test_grounding.py`](test_grounding.py) | Check input binding, field extraction, transcription errors and single-request routing. |
 | [`budget.json`](budget.json) | Set tool-list byte and ADK token thresholds independently of API spending. |

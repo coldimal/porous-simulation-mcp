@@ -36,6 +36,10 @@ Register a relative path or upload Base64 data up to 8 MiB. Never expose your wh
 
 The adsorption adapter targets RASPA3 3.0.28 with rigid frameworks, Lennard-Jones interactions and Lorentz–Berthelot mixing. Set `RASPA3_BIN` and `RASPA3_DATA` for the executable and data directory. Check site compatibility before selecting a [model](../data/README.md). Native RASPA3 charge assignment failed site verification in this version. Use explicit EQeq only on ordered neutral P1 inputs with unique labels. Report absolute and excess loadings separately. Excess loading requires a matching helium void fraction.
 
+With `--adsorption`, `convert_structure` exports registered geometry as `cif`, `poscar`, periodic extended `xyz` or `lammps_data` (atomic style, metal units). Read `conversion.resource_uri` to obtain `content`. Each export is parsed again and checked for composition, lattice metric and periodic site displacement ≤ 10⁻⁵ Å. Inspect `losses` and recheck labels before assigning a force field. Stripping detected charges, constraints or topology requires `allow_lossy=true`. Keep the original for non-geometric metadata.
+
+Use `get_job_result(job_id, direction)` to evaluate an existing mixture point without resubmission. For external absolute loadings, `binary_selectivity` accepts omitted `halfwidths`. A zero denominator or an interval spanning zero prevents a ratio. Marginal widths alone do not determine the ratio uncertainty.
+
 ## 中文
 
 已有测量值时用 [analysis.py](analysis.py)。从结构出发时，先做 [结构核查](structure_check.py)，再查 [工作流建议](recommend_workflow.py)。准备模拟会生成可复核的输入，实际执行还需确认。
@@ -66,6 +70,10 @@ The adsorption adapter targets RASPA3 3.0.28 with rigid frameworks, Lennard-Jone
 7. 先看 `isError` 与 `structuredContent`，按错误提示决定后续操作。遇到 `truncated` 按游标翻页或用 `resources/read` 读取 `resource_uri`。原文件用 `pore://structures/{structure_model_id}/file`，性质、计算与手册分别用 `pore://properties/{property_id}`、`pore://calculations/{calculation_id}`、`pore://manuals/{tool}`。
 
 吸附适配器以 RASPA3 3.0.28 为目标，使用刚性框架、Lennard-Jones 相互作用及 Lorentz–Berthelot 混合规则。可通过 `RASPA3_BIN` 和 `RASPA3_DATA` 指定程序和数据目录。使用[内置模型](../data/README.md#中文)前核对位点。此版本原生赋电荷未通过位点核验，显式 EQeq 仅适用于标签唯一、有序、中性的 P1 输入。分别报告绝对和过量吸附量，后者需匹配的氦空隙率。
+
+启用 `--adsorption` 后，`convert_structure` 可在 CIF、POSCAR、周期扩展 XYZ 及 LAMMPS data 之间转换。LAMMPS 导出使用 atomic 形式与 metal 单位。读取 `conversion.resource_uri` 的 `content` 获取文件内容。工具回读校验元素组成、晶胞度量与周期位移（≤10⁻⁵ Å）。检查 `losses`，重新核对标签。检测到要丢弃电荷、约束或拓扑时需明确设置 `allow_lossy=true`。非几何信息以原件为准。
+
+已有混合气结果可向 `get_job_result` 传入 `job_id` 和 `direction` 直接求选择性。外部绝对吸附量用 `binary_selectivity`，允许省略 `halfwidths`。分母为零或已知区间覆盖零时不报比值。仅有各组分误差不能确定比值的误差。
 
 ## File guide
 

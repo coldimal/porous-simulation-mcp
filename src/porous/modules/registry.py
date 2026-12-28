@@ -177,14 +177,14 @@ add(
     ["job", "plan", "confirmation_token"],
     True,
 )
+PROBE_FIELD = {k: v for k, v in CUSTOM.items() if k != "molecule_file"}
 add(
     "void_fraction",
-    "Prepare a Widom He probe with the same framework and model as the target gas. No execution.",
+    "Prepare Widom void fraction. Use He as sole adsorbate for a standalone probe or the target gas for compatible reuse.",
     {
-        k: v
-        for k, v in PREP.items()
-        if k
-        not in ("pressures", "capacity", "cycles", "mode", "loading_kind", "initialization_cycles")
+        **{k: v for k, v in PREP.items()
+           if k not in ("pressures", "capacity", "cycles", "mode", "loading_kind", "initialization_cycles")},
+        "force_field": {"anyOf": [*PARAMS["force_field"]["anyOf"], obj(PROBE_FIELD, PROBE_FIELD)]},
     },
     [],
     PREPARED,
@@ -212,6 +212,8 @@ add(
     ["job", "already_submitted"],
     True,
 )
+TOOLS_DIRECTION = dict(arr(STRING, "Optional mixture selectivity numerator then denominator"),
+                       minItems=2, maxItems=2, uniqueItems=True)
 for name, desc in [
     ("get_job_status", "Read state and per-point progress."),
     ("get_job_result", "Read verified results, errors, units and raw data links."),
@@ -220,7 +222,7 @@ for name, desc in [
     add(
         name,
         desc,
-        JOB,
+        dict(JOB, direction=TOOLS_DIRECTION) if name == "get_job_result" else JOB,
         ["job_id"],
         RESULT if name == "get_job_result" else STATUS,
         ["job"],
@@ -283,7 +285,30 @@ add(
 )
 
 
+ENDPOINT = obj(dict(dataset_id=text("Stored isotherm_dataset_id"), pressure=PRESSURE),
+               ["dataset_id", "pressure"])
+add(
+    "working_capacity",
+    "Subtract desorption from adsorption using two compatible stored points, including temperature swings.",
+    dict(adsorption=ENDPOINT, desorption=ENDPOINT),
+    ["adsorption", "desorption"], dict(analysis=OBJECT), ["analysis"],
+)
+add(
+    "convert_structure",
+    "Convert a registered periodic geometry. Read the converted text from resource_uri. Review metadata losses.",
+    dict(structure_model_id=SID, target_format=text("Output format", "cif", "poscar", "xyz", "lammps_data"),
+         allow_lossy=dict(BOOLEAN, description="Explicitly allow stripping charges, constraints or topology.")),
+    ["structure_model_id", "target_format"], dict(conversion=OBJECT), ["conversion"], True,
+)
+
+
 def dispatch(app, name, args):
+    if name == "working_capacity":
+        from porous.workflows.isotherm import working_capacity
+
+        return dict(analysis=working_capacity(app, **args))
+    if name == "convert_structure":
+        return dict(conversion=app.convert(**args))
     if name == "recommend_workflow":
         return dict(recommendation=recommend(app, args))
     if name == "visualize":
@@ -318,7 +343,7 @@ def dispatch(app, name, args):
                 dict(args, direction=[g["name"] for g in guests[:2]], loading_kind="absolute")
             )
         for gas in guests:
-            load(app, args, gas["name"], report)
+            load(app, args, gas["name"], report, probe=len(guests) == 1 and gas["name"] == "He")
         report.pop("sites")
         return dict(report=report)
     if name == "gcmc":

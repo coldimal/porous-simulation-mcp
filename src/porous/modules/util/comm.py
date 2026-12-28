@@ -168,6 +168,19 @@ def manage(app, name, args):
                 steps=[{k: v for k, v in s.items() if k != "result"} for s in result["steps"]],
             )
         if name == "get_job_result":
+            if "direction" in args:
+                from ..mixture import selectivity
+
+                steps = [step for step in result["steps"]
+                         if "components" in step.get("result", {}) and step.get("state") in ("succeeded", "partial")]
+                require(len(steps) == 1, "Need one verified mixture point.", "VALIDATION_FAILED")
+                step = steps[0]
+                values = step["result"]["components"]
+                require(set(args["direction"]) <= values.keys(), "Unknown gas in requested direction.")
+                # Recompute only in the response. Preserve the original job and its requested ratio.
+                step["result"]["selectivity"] = dict(
+                    selectivity(values, args["direction"]), source_job_id=jid, resource_uri=step["raw_uri"]
+                )
             return dict(job=j, **result)
         if name == "cancel_job":
             require(

@@ -7,14 +7,14 @@ from .engines import require
 from .import_raspa3_output import NUM, loading, metadata, must
 
 TASK = "mixture_gcmc"
-DESCRIPTION = "Prepare one mixture GCMC point. Specify direction [numerator,denominator]. Absolute loadings determine selectivity."
+DESCRIPTION = "Prepare one mixture GCMC point. For equilibrium selectivity include direction [numerator,denominator]. Absolute loadings determine selectivity."
 
 
 def validate(a):
     gases = a["conditions"]["adsorbates"]
     names = {g["name"] for g in gases}
     require(
-        len(names) == len(gases) and set(a["direction"]) <= names,
+        len(names) == len(gases) and set(a.get("direction", [])) <= names,
         "Use unique molecules and a matching selectivity pair.",
     )
     require(
@@ -53,9 +53,10 @@ def selectivity(values, direction):
         unit="1",
         uncertainty="Unavailable without paired block statistics",
     )
-    if r["value"] <= r["uncertainty"]["value"]:
-        return dict(meta, unavailable="Denominator not resolved above zero.")
-    return dict(meta, value=q["value"] / r["value"] * b["fraction"] / a["fraction"])
+    width = (r.get("uncertainty") or {}).get("value")
+    if r["value"] <= 0 or (width is not None and r["value"] <= width):
+        return dict(meta, status="unavailable", unavailable="Denominator not resolved above zero.")
+    return dict(meta, status="ok", value=q["value"] / r["value"] * b["fraction"] / a["fraction"])
 
 
 def parse(raw, sim, path, options, app):
@@ -85,7 +86,9 @@ def parse(raw, sim, path, options, app):
     must(rows.keys() == y.keys(), "Missing gas loading")
     out["conditions"].pop("adsorbate")
     out["conditions"]["adsorbates"] = y
-    return dict(out, components=rows, selectivity=selectivity(rows, options["direction"]))
+    if "direction" in options:
+        out["selectivity"] = selectivity(rows, options["direction"])
+    return dict(out, components=rows)
 
 
 def inputs(base):
@@ -96,4 +99,4 @@ def inputs(base):
         conditions=multi_conditions(),
         direction=dict(type="array", items=STRING, minItems=2, maxItems=2, uniqueItems=True),
     )
-    return fields, [*base, "pressure", "loading_kind", "direction"]
+    return fields, [*base, "pressure", "loading_kind"]

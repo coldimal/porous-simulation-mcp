@@ -49,11 +49,27 @@ def example(name):
 
 
 def catalog(count):
+    from porous.workflows.recommendation import DEFAULTS
+
     models = manifest()
     for model in models.values():
         model["molecules"] = [Path(k).stem for k in model["files"] if k != "force_field.json"]
     return dict(
         models=models,
+        guest_sites=guest_sites(),
+        probes=dict(
+            helium=dict(probe="He-10.9-2.64", epsilon_over_k=10.9, sigma_angstrom=2.64, source=HE_SOURCE),
+            geometry="Specify a spherical probe radius in angstrom for the target accessibility test. LJ sigma is not a radius.",
+        ),
+        templates=dict(
+            sampling=dict(DEFAULTS),
+            isotherm=dict(mode="independent", loading_kind="absolute"),
+            mixture=dict(loading_kind="absolute", direction="Only for equilibrium selectivity"),
+            heat="Use Henry at T and T ± delta_k for zero coverage only. Require 0 < delta_k < T.",
+            helium=dict(cycles=5000, probe="He-10.9-2.64"),
+            scope="Starting settings for rigid RASPA3 plans. Set gas, T, pressure and charge model explicitly. Test cutoff and sampling convergence.",
+            basis="Project exploratory defaults. Minimum perpendicular supercell width is twice the interaction cutoff.",
+        ),
         backends=dict(
             raspa3=dict(supported=True, backend="local_cpu", requires="RASPA3 3.0.28"),
             graspa=dict(supported=False, backend="local_gpu", reason="GPU adapter not verified"),
@@ -62,6 +78,7 @@ def catalog(count):
         supported=[
             "gcmc",
             "isotherm",
+            "working_capacity",
             "void_fraction",
             "mixture",
             "henry",
@@ -137,7 +154,8 @@ def manifest():
 def packaged(model, filename):
     from .util.common import digest
 
-    record = manifest().get(model, {}).get("files", {}).get(filename)
+    entry = manifest().get(model, {})
+    record = entry.get("extensions") if filename == "guest_sites.json" else entry.get("files", {}).get(filename)
     require(record, "Model or molecule unavailable: " + filename, "CAPABILITY_UNAVAILABLE")
     path = DATA / record["file"]
     require(
@@ -146,3 +164,9 @@ def packaged(model, filename):
         "VALIDATION_FAILED",
     )
     return path
+
+
+def guest_sites(model="IRMOF-1"):
+    import json
+
+    return json.loads(packaged(model, "guest_sites.json").read_text())

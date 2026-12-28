@@ -15,6 +15,22 @@ from porous.modules.util.common import digest
 
 
 class Structures:
+    def convert(self, structure_model_id, target_format, allow_lossy=False):
+        from tempfile import TemporaryDirectory
+
+        model = self.get(structure_model_id, "structure_model")
+        source = self.base / structure_model_id / "original"
+        with TemporaryDirectory(dir=self.base) as folder:
+            target = Path(folder) / "converted"
+            result = eng.worker(Path(folder), "convert", source, format=model["format"],
+                                output_format=target_format, target=str(target),
+                                allow_lossy=allow_lossy)
+            require(target.stat().st_size <= 8 * 1024**2, "Converted file too large", "RESOURCE_EXHAUSTED")
+            artifact = dict(structure_model_id=structure_model_id, format=target_format,
+                            content=target.read_text(encoding="utf-8-sig"))
+            return dict(result["result"], status="ok", resource_uri=self.save(artifact),
+                        structure_model_id=structure_model_id, warnings=result["warnings"])
+
     def register(self, a, wd):
         src = a["source"]
         name = a.get("name", "")

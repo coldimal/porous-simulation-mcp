@@ -1,0 +1,77 @@
+{
+  "N2": {
+    "source": "https://github.com/iRASPA/RASPA3/tree/v3.0.28/examples/basic/12_mc_henry_coefficient_of_co2_n2_methane_in_mfi",
+    "license": "MIT",
+    "scope": "Rigid three-site N2. Virtual charge center. Transfer from MFI to another host requires validation.",
+    "PseudoAtoms": [
+      {
+        "name": "N_n2",
+        "framework": false,
+        "print_to_output": true,
+        "element": "N",
+        "print_as": "N",
+        "mass": 14.00674,
+        "charge": -0.405,
+        "source": "A. Martin-Calvo et al. , Phys. Chem. Chem. Phys. 2011, 13, 11165-11174"
+      },
+      {
+        "name": "N_com",
+        "framework": false,
+        "print_to_output": false,
+        "element": "N",
+        "print_as": "-",
+        "mass": 0.0,
+        "charge": 0.81,
+        "source": "A. Martin-Calvo et al. , Phys. Chem. Chem. Phys. 2011, 13, 11165-11174"
+      }
+    ],
+    "SelfInteractions": [
+      {
+        "name": "N_n2",
+        "type": "lennard-jones",
+        "parameters": [
+          38.298,
+          3.306
+        ],
+        "source": "A. Martin-Calvo et al. , Phys. Chem. Chem. Phys. 2011, 13, 11165-11174"
+      },
+      {
+        "name": "N_com",
+        "type": "none",
+        "parameters": [
+          0.0,
+          1.0
+        ],
+        "source": "A. Martin-Calvo et al. , Phys. Chem. Chem. Phys. 2011, 13, 11165-11174"
+      }
+    ]
+  },
+  "H2": {
+    "source": "https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review16/st122_siegel_2016_o.pdf#page=9",
+    "eos": "https://coolprop.org/fluid_properties/fluids/Hydrogen.html",
+    "scope": "Exploratory classical spherical H2. No quantum correction or quadrupole. Validate cryogenic, high-pressure and strong-site predictions independently.",
+    "PseudoAtoms": [
+      {
+        "name": "H2_ua",
+        "framework": false,
+        "print_to_output": true,
+        "element": "H",
+        "print_as": "H",
+        "mass": 2.01588,
+        "charge": 0.0,
+        "source": "https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review16/st122_siegel_2016_o.pdf#page=9"
+      }
+    ],
+    "SelfInteractions": [
+      {
+        "name": "H2_ua",
+        "type": "lennard-jones",
+        "parameters": [
+          36.7,
+          2.958
+        ],
+        "source": "https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review16/st122_siegel_2016_o.pdf#page=9"
+      }
+    ]
+  }
+}

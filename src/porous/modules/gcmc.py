@@ -45,6 +45,9 @@ def expand(args, probe, adapter=None):
         "Supply explicit values or a versioned template.",
         missing=missing,
     )
+    if "helium" in params:
+        require(params["helium"]["temperature_k"] == params["conditions"]["temperature_k"],
+                "He and target temperatures must match.")
     if probe:
         params = {k: params[k] for k in required}
     require(
@@ -156,7 +159,7 @@ def build(app, args, probe=False, adapter=None, options=None):
         "Supercell too large for the local adapter.",
         "RESOURCE_EXHAUSTED",
     )
-    ff, mol = load(app, p, gas, report)
+    ff, mol = load(app, p, gas, report, probe=probe)
     files = {"framework.cif": raw.rstrip() + "\n", "force_field.json": ff, gas + ".json": mol}
     for guest in p["conditions"]["adsorbates"][1:]:
         other, definition = load(app, p, guest["name"], report)
@@ -234,9 +237,13 @@ def build(app, args, probe=False, adapter=None, options=None):
         "Sequential points require previous coordinates, never previous statistics.",
     )
     if isinstance(p["force_field"], str):
-        from .catalog import manifest
+        from .catalog import guest_sites, manifest
 
         meta["model"] = manifest()[p["force_field"]]
+        meta["guest_sources"] = {
+            name: {key: data[key] for key in ("source", "scope", "eos") if key in data}
+            for name, data in guest_sites(p["force_field"]).items() if name + ".json" in files
+        }
     if adapter:
         meta["budget"]["cycles"] += sum(
             s["simulation"].get("NumberOfEquilibrationCycles", 0) for s in steps

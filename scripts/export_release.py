@@ -17,7 +17,11 @@ COMMON = [
     "src/porous/**/*.py",
     "src/porous/**/*.json",
     "src/porous/data/LICENSE.md",
-    "benchmark/*.py",
+    # A local runtime may also contain unpublished trials and model bridges.
+    *(f"benchmark/{name}.py" for name in (
+        "__init__", "audit", "compare", "ground", "provider", "reference",
+        "run", "score", "submission", "verify_ground",
+    )),
     "benchmark/*.md",
     "benchmark/*.cff",
     "benchmark/data/*.jsonl",
@@ -80,9 +84,13 @@ REPO = [
     "quick_start/*.py",
     "quick_start/*.sh",
     "quick_start/README.md",
+    "quick_start/cases.jsonl",
     "scripts/*.sh",
     "scripts/*.py",
-    "tests/test_*.py",
+    *(f"tests/test_{name}.py" for name in (
+        "adsorption", "analysis", "contract", "dataset", "grounding", "planning",
+        "recommendations", "research", "science", "tasks",
+    )),
     "tests/budget.json",
     "tests/fixtures/MCP-LICENSE",
     "tests/fixtures/mcp-schema.json",

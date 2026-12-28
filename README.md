@@ -35,8 +35,8 @@ Configure your client with absolute paths. Keep private files outside the dedica
 | --- | ---: | --- |
 | Default | 10 | Structure checks, identification, pores and diffraction |
 | `--analysis` | 14 | Adds cell metrics, selectivity, adsorption heat and MSD fitting |
-| `--adsorption` | 28 | Adds workflow recommendations, job preparation and execution |
-| Both flags | 32 | All production tools |
+| `--adsorption` | 30 | Adds conversion, workflow planning, jobs and working capacity |
+| Both flags | 34 | All production tools |
 
 ### First calculation
 
@@ -50,6 +50,8 @@ Zeo++ and RASPA3 are separate installations. See [environment setup](scripts/REA
 
 Run `python -m benchmark.score` for offline replay or `python -m benchmark.v2 --check` for [planning checks](benchmark/v2/README.md). See [DeepSeek results](benchmark/RESULTS.md), [direct field delivery](benchmark/grounded/README.md) and [engine comparisons](benchmark/engineering/README.md) for separate evaluation conditions. Live model requests may incur charges.
 
+See the [tested examples](quick_start/README.md) for all 34 tools, [workflow inputs](src/porous/workflows/README.md) for temperature swings and [model limits](src/porous/data/README.md) for H₂ and N₂.
+
 ## 中文
 
 这是面向 MOF 和 COF 研究的本地 MCP 服务。可从 Google ADK 或其他 stdio 客户端检查 CIF、分析孔结构、模拟粉末衍射，并准备吸附与扩散计算。服务本身无需模型密钥。
@@ -58,7 +60,7 @@ Run `python -m benchmark.score` for offline replay or `python -m benchmark.v2 --
 
 在 Linux 或 Ubuntu WSL 下使用 Python 3.12 及以上版本，按上方命令安装，并将客户端配置中的路径替换为本地绝对路径。请单独建立工作区，避免放入无关的私有文件。
 
-默认提供 10 个结构工具。启用 `--analysis` 后可计算晶胞参数、选择性、吸附热和自扩散系数。`--adsorption` 提供工作流推荐、计算准备和作业管理。同时启用两个选项可使用全部 32 个生产工具。
+默认提供 10 个结构工具。启用 `--analysis` 后可计算晶胞参数、选择性、吸附热和自扩散系数。`--adsorption` 提供工作流推荐、计算准备和作业管理。同时启用两个选项可使用全部 34 个生产工具，含结构转换和跨温压工作容量。
 
 1. 调用 `health_check` 核对引擎，将[示例 CIF](references/README.md#中文) 复制到工作区。
 2. 按上方示例调用 `register_structure`，将返回的 `structure_model_id` 传给 `inspect_structure`。
@@ -71,6 +73,8 @@ Zeo++ 和 RASPA3 需独立安装。参见[环境配置](scripts/README.md#中文
 `python -m benchmark.score` 离线复算原有成绩。`python -m benchmark.v2 --check` 检查[科研规划评分器](benchmark/v2/README.md#中文)。[DeepSeek 对照](benchmark/RESULTS.md)、[字段读取](benchmark/grounded/README.md#中文)和[引擎复算](benchmark/engineering/README.md#中文)的条件不同，请分别解读。在线调用模型可能产生费用。
 
 **Licensing · 授权** &nbsp; [Software MIT](LICENSE) · [Benchmark CC BY 4.0](benchmark/LICENSE.md) · [Third-party notices](THIRD_PARTY.md) · [Cite the software](CITATION.cff) · [Cite PorousBench](benchmark/CITATION.cff)
+
+[教学样例](quick_start/README.md#中文)覆盖 34 个工具。跨温压任务见[工作流输入](src/porous/workflows/README.md#中文)，H₂ 和 N₂ 的适用范围见[模型说明](src/porous/data/README.md#中文)。
 
 ## File guide
 

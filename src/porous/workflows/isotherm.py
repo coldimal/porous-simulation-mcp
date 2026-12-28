@@ -117,6 +117,8 @@ def collect(app, job, result):
             key = newid("iso")
             dataset = dict(
                 isotherm_dataset_id=key,
+                status="ok" if len(points) == len(p["pressures"]) else "partial",
+                resource_uri="pore://isotherms/" + key,
                 material_id=material,
                 structure_model_id=sid,
                 source="simulation",
@@ -149,3 +151,44 @@ def points(p, cells, gas, void):
             )
         )
     return steps
+
+
+def working_capacity(app, adsorption, desorption):
+    """Join measured points by role, including temperature-swing cycles."""
+    from math import isclose, isfinite
+
+    from porous.modules.engines import require
+
+    def endpoint(spec):
+        key = spec["dataset_id"]
+        data = app.get(key, "isotherm_dataset")
+        pressure = pascal(spec["pressure"])
+        require(data.get("source") == "simulation" and "provenance" in data,
+                "Only simulation datasets with model provenance can be matched.")
+        require(data["pressure_unit"] == "Pa" and data["loading_unit"] == "mmol/g"
+                and data["loading_kind"] in ("absolute", "excess"), "Unsupported loading basis.")
+        points = [pt for pt in data["points"] if isclose(pt["pressure"], pressure, rel_tol=1e-12)]
+        require(len(points) == 1 and isfinite(points[0]["loading"]),
+                "Need one matching simulated point. No interpolation.", "VALIDATION_FAILED")
+        plan = data["provenance"]["parameters"]
+        p = plan["parameters"]
+        files = dict(plan["execution_settings"]["files"])
+        if data["loading_kind"] == "absolute":
+            files.pop("He.json", None)
+        signature = (data["structure_model_id"], data["adsorbate"], data["loading_kind"],
+                     p["charge_scheme"], p["cutoff_angstrom"],
+                     plan["engine"], files)
+        return signature, dict(resource_uri="pore://isotherms/" + key,
+                               temperature_k=data["temperature_k"], pressure_pa=pressure,
+                               loading=points[0]["loading"])
+
+    signature, a = endpoint(adsorption)
+    other, b = endpoint(desorption)
+    require(signature == other, "Different structures, gases, loading bases or simulation models.")
+    require((a["temperature_k"], a["pressure_pa"]) != (b["temperature_k"], b["pressure_pa"]),
+            "Select distinct states.")
+    return dict(status="ok", quantity="working_capacity", unit="mmol/g",
+                value=a["loading"] - b["loading"], method="adsorption minus desorption",
+                structure_model_id=signature[0], adsorbate=signature[1], loading_kind=signature[2],
+                adsorption=a, desorption=b,
+                uncertainty=dict(type="unknown", reason="No joint endpoint statistics."))

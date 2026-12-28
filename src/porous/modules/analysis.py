@@ -72,6 +72,7 @@ register(
         "loadings": vector("Absolute in mmol/g", 0, 1e8),
         "halfwidths": vector("Absolute loading interval half widths in mmol/g", 0, 1e8),
     },
+    ("halfwidths",),
 )
 register(
     "heat_from_henry",
@@ -125,7 +126,7 @@ def cell_metrics(lengths, angles, hkl=None, wavelength=None, cutoff=None):
     return result
 
 
-def binary_selectivity(fractions, loadings, halfwidths, species, direction):
+def binary_selectivity(fractions, loadings, halfwidths=None, species=None, direction=None):
     require(set(species) == set(direction), "Direction must use both input species")
     require(
         math.isclose(sum(fractions), 1, rel_tol=0, abs_tol=1e-9),
@@ -135,9 +136,9 @@ def binary_selectivity(fractions, loadings, halfwidths, species, direction):
         {
             g: {
                 "fraction": y,
-                "absolute": {"mmol/g": {"value": q, "uncertainty": {"value": u}}},
+                "absolute": {"mmol/g": {"value": q, **({"uncertainty": {"value": u}} if u is not None else {})}},
             }
-            for g, y, q, u in zip(species, fractions, loadings, halfwidths, strict=True)
+            for g, y, q, u in zip(species, fractions, loadings, halfwidths if halfwidths is not None else [None, None], strict=True)
         },
         direction,
     )

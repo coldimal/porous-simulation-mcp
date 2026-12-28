@@ -14,7 +14,23 @@
       "CO2.json": {
         "file": "molecules/CO2.json",
         "sha256": "638a0b931b9d4dcaa3b776f4fcb322a379e2f52f0ed4133afa760e02d2820f68"
+      },
+      "H2.json": {
+        "file": "molecules/H2.json",
+        "sha256": "38e3ee5bed8f797b4fd32175c71d98a35ce291360f8d086b24ba365bec37eafc",
+        "source": "https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review16/st122_siegel_2016_o.pdf#page=9",
+        "scope": "Exploratory classical spherical H2. No quantum correction or quadrupole. Validate cryogenic, high-pressure and strong-site predictions independently."
+      },
+      "N2.json": {
+        "file": "molecules/N2.json",
+        "sha256": "7f7d54f9fe6d849aca9bf95b481835d08426ef3e5e17d1a933c55d0778a9fddf",
+        "source": "https://github.com/iRASPA/RASPA3/tree/v3.0.28/examples/basic/12_mc_henry_coefficient_of_co2_n2_methane_in_mfi",
+        "scope": "Rigid three-site N2. Virtual charge center. Transfer from MFI to another host requires validation."
       }
+    },
+    "extensions": {
+      "file": "guest_sites.json",
+      "sha256": "4e5478a446b87010e087a728da93951360b428c5c5fbaeaa8c9c1f12fdf8e80e"
     }
   },
   "IRMOF-1": {
@@ -36,7 +52,23 @@
       "methane.json": {
         "file": "molecules/methane.json",
         "sha256": "3d15c750c71032a23977f607486eb93679485b66e3af286993efd5760fd17188"
+      },
+      "H2.json": {
+        "file": "molecules/H2.json",
+        "sha256": "38e3ee5bed8f797b4fd32175c71d98a35ce291360f8d086b24ba365bec37eafc",
+        "source": "https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review16/st122_siegel_2016_o.pdf#page=9",
+        "scope": "Exploratory classical spherical H2. No quantum correction or quadrupole. Validate cryogenic, high-pressure and strong-site predictions independently."
+      },
+      "N2.json": {
+        "file": "molecules/N2.json",
+        "sha256": "7f7d54f9fe6d849aca9bf95b481835d08426ef3e5e17d1a933c55d0778a9fddf",
+        "source": "https://github.com/iRASPA/RASPA3/tree/v3.0.28/examples/basic/12_mc_henry_coefficient_of_co2_n2_methane_in_mfi",
+        "scope": "Rigid three-site N2. Virtual charge center. Transfer from MFI to another host requires validation."
       }
+    },
+    "extensions": {
+      "file": "guest_sites.json",
+      "sha256": "4e5478a446b87010e087a728da93951360b428c5c5fbaeaa8c9c1f12fdf8e80e"
     }
   }
 }
