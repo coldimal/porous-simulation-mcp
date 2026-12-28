@@ -1,4 +1,7 @@
-"""Run the Google ADK integration check through its original script path."""
+"""Run the Google ADK integration check through its original script path.
+
+Pass an output JSON path to forward the check to examples/google-adk/checkresult.py.
+"""
 
 from pathlib import Path
 import runpy

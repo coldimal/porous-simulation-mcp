@@ -1,31 +1,39 @@
-# 启动、验证与发布脚本
+# Service and verification scripts · 启动、验证与发布脚本
+
+[English](#english) · [中文](#中文) · [File guide](#file-guide)
+
+## English
+
+Run commands from the repository root. Start a service with `bash scripts/serve.sh`. Check recorded results with [offline scoring](../benchmark/README.md) without running a simulation.
+
+## 中文
 
 在仓库根目录运行。接入客户端时选 `serve.sh`。只想核对模型成绩时，参见 [PorousBench 离线评分](../benchmark/README.md)，无需启动模拟。
 
-## 启动与环境
+## File guide
 
-| 文件或目录 | 用途 |
+### Setup
+
+| File or directory | Purpose |
 | --- | --- |
-| [`serve.sh`](serve.sh) | 选择 Python 解释器与数据目录，转发功能开关并启动 stdio 服务。 |
-| [`build_mofid.sh`](build_mofid.sh) | 下载和构建 MOFid 及所需依赖。需要网络与本地编译环境。 |
+| [`serve.sh`](serve.sh) | Select Python and the workspace, forward profile flags and start the stdio server. |
+| [`build_mofid.sh`](build_mofid.sh) | Download and build MOFid and its dependencies with a local compiler. |
 
+### Service verification
 
-## 服务与结构验证
-
-| 文件或目录 | 用途 |
+| File or directory | Purpose |
 | --- | --- |
-| [`verify.sh`](verify.sh) | 串联隔离测试、参考结构、ADK 调用和 pytest，把本次运行记录放入独立目录。 |
-| [`guards.py`](guards.py) | 在隔离服务验证重复提交、确认、过期和重新连接行为。 |
-| [`reference_run.py`](reference_run.py) | 将参考 CIF 复制到临时工作区，通过真实 stdio 子进程执行结构链并记录耗时。 |
-| [`adk_check.py`](adk_check.py) | 兼容入口，转交给 [ADK 核对程序](../examples/google-adk/checkresult.py)。 |
-| [`index_run.py`](index_run.py) | 索引已有验证记录，汇总环境、结果、输入文件与哈希。 |
+| [`verify.sh`](verify.sh) | Run the isolated service, reference structures, ADK checks and pytest in a fresh evidence directory. |
+| [`guards.py`](guards.py) | Exercise confirmation, duplicate submission, expiration and reconnection on the isolated service. |
+| [`reference_run.py`](reference_run.py) | Copy reference CIFs to a test workspace and record real stdio responses and timings. |
+| [`adk_check.py`](adk_check.py) | Forward the original verification command to the Google ADK example. |
+| [`index_run.py`](index_run.py) | Index an existing run, including its environment, results, inputs and hashes. |
 
+### Simulation and release
 
-## 实算与发布
-
-| 文件或目录 | 用途 |
+| File or directory | Purpose |
 | --- | --- |
-| [`verify_simulations.py`](verify_simulations.py) | 显式确认后启动真实 CPU 模拟，包括吸附和分子动力学。先阅读 [资源和前提](../tests/integrate_test/README.md)。 |
-| [`check_simulations.py`](check_simulations.py) | 读取已有模拟的原始输出与 MSD 表，独立复核数值，不会重跑引擎。 |
-| [`export_release.py`](export_release.py) | 按允许的文件清单生成项目和独立基准压缩包，检查敏感内容并写入 SHA-256。 |
-| [`file_guide.py`](file_guide.py) | 根据各目录的说明生成 [文件索引](../FILES.md)，检查缺项、重复项或失效路径。 |
+| [`verify_simulations.py`](verify_simulations.py) | Run real CPU simulations, including adsorption and MD, after explicit confirmation. |
+| [`check_simulations.py`](check_simulations.py) | Check raw engine output and MSD tables without launching the engine again. |
+| [`export_release.py`](export_release.py) | Export reviewed project and benchmark archives with secret checks and SHA-256 manifests. |
+| [`file_guide.py`](file_guide.py) | Generate the file index from README tables and detect missing, duplicate or broken entries. |
