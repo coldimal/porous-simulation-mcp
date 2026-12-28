@@ -1,3 +1,5 @@
+"""Report enabled profiles, detected engines and setup guidance through health_check."""
+
 from porous import __version__
 from porous.modules import engines as eng
 from porous.modules.util.common import LIMIT, SPEC, VERSION

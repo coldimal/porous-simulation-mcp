@@ -1,3 +1,5 @@
+"""Discover scientific executables and run isolated structure, identity and pore analyses."""
+
 import json
 import math
 import os
