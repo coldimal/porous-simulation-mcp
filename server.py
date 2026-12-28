@@ -1,8 +1,4 @@
-"""Run the local MCP server from a checkout without installing the package.
-
-Use python server.py --workspace PATH. Profile selection lives in porous.main.
-The caller supplies a dedicated workspace and exchanges JSON-RPC messages over stdio.
-"""
+"""Start the stdio server from source with python server.py --workspace PATH."""
 from pathlib import Path
 import sys
 
