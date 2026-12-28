@@ -1,3 +1,5 @@
+"""Check structural transformations, material identity and saved integration results."""
+
 import json, math, base64, sys
 import pytest
 from porous.service import App, Fault, eng

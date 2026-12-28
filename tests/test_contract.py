@@ -1,3 +1,5 @@
+"""Verify MCP message contracts, tool discovery, payload limits and isolated job behavior."""
+
 import os, json
 from concurrent.futures import ThreadPoolExecutor
 import pytest
