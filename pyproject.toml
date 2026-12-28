@@ -1,4 +1,5 @@
 # Package the MCP server and scientific data. The DeepSeek client uses the benchmark extra.
+# Install the server with pip install . or include the optional client with pip install ".[benchmark]".
 [build-system]
 requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
