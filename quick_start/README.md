@@ -1,11 +1,22 @@
-# 快速启动
+# Quick start · 快速启动
+
+[English](#english) · [中文](#中文) · [File guide](#file-guide)
+
+## English
+
+Run this in PowerShell at the repository root with the `verify` extra installed in Ubuntu WSL.
+
+```powershell
+wsl.exe -d Ubuntu -- bash quick_start/quick_start.sh
+```
+
+ADK starts a temporary service, lists ten tools, checks health and disconnects without a model key. For persistent connections see the [main guide](../README.md).
+
+Pass an existing directory to `toolset(workspace)` and call `await client.close()` when finished. Configure models and install external engines separately.
+
+## 中文
 
 快速验证客户端能否列出工具并读取健康状态。
-
-| 文件或目录 | 用途 |
-| --- | --- |
-| [`quick_start.sh`](quick_start.sh) | 选择可用的 Python 环境，运行下方 ADK 连接检查。 |
-| [`agent.py`](agent.py) | 创建临时工作区和 `McpToolset`，列出核心工具并调用 `health_check`。 |
 
 在仓库根目录的 PowerShell 中执行以下命令。
 
@@ -16,3 +27,10 @@ wsl.exe -d Ubuntu -- bash quick_start/quick_start.sh
 脚本使用本机已有的 WSL 环境，创建临时工作区，通过 Google ADK 列出 10 个工具并调用健康检查，随后关闭服务。无需填写模型密钥。需要持续连接时按[主说明](../README.md)配置 stdio 客户端。
 
 [agent.py](agent.py) 提供可复用的 `toolset(workspace)`。传入已存在的数据目录，使用结束后调用 `await client.close()`。尚未绑定聊天模型或自动准备所有外部引擎，环境步骤见主说明。
+
+## File guide
+
+| File or directory | Purpose |
+| --- | --- |
+| [`quick_start.sh`](quick_start.sh) | Select a Python environment and run the ADK connection check. |
+| [`agent.py`](agent.py) | Create a temporary workspace and an MCP toolset, list core tools and call `health_check`. |
