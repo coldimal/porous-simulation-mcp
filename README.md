@@ -15,6 +15,7 @@ Porous Simulation MCP connects Google ADK and other stdio clients to local MOF a
 | Assess a recommendation | [Workflow selection](src/porous/workflows/recommendation.py) | [Evidence and risk](src/porous/data/recommendations.json) |
 | Verify an answer | [Paired results](benchmark/grounded/README.md) | [Replay](benchmark/verify_ground.py) |
 | Evaluate a research plan | [24 development tasks](datasets/v2/README.md) | [Offline checks](benchmark/v2/README.md) · [Report](benchmark/v2/REPORT.md) |
+| Prepare data | [Build or import](datasets/README.md) | [Validate a snapshot](datasets/validate_data.py) |
 | Add a calculation | [Scientific modules](src/porous/modules/README.md) | [Registration](src/porous/modules/registry.py) and [tests](tests/README.md) |
 
 ### Installation
@@ -212,6 +213,7 @@ bash scripts/verify.sh
 | 理解推荐依据 | [目标如何匹配工作流](src/porous/workflows/recommendation.py) | [材料适用性与风险](src/porous/data/recommendations.json) |
 | 核查模型有没有说错 | [DeepSeek 逐题记录](benchmark/grounded/README.md) | [离线重放](benchmark/verify_ground.py) |
 | 检查科研方案 | [24 道开发题](datasets/v2/README.md#中文) | [离线评分](benchmark/v2/README.md#中文) · [验收报告](benchmark/v2/REPORT.md) |
+| 构建数据集 | [采集算例与重建题库](datasets/README.md#中文) | [校验数据](datasets/validate_data.py) |
 | 添加新计算工具 | [计算实现](src/porous/modules/README.md) | [工具注册](src/porous/modules/registry.py) 与 [测试选取](tests/README.md) |
 
 ### 快速安装
