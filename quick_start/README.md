@@ -4,7 +4,7 @@
 
 ## English
 
-Run this in PowerShell at the repository root with the `verify` extra installed in Ubuntu WSL.
+Install the `verify` extra in Ubuntu WSL, then run this from the repository root in PowerShell.
 
 ```powershell
 wsl.exe -d Ubuntu -- bash quick_start/quick_start.sh
@@ -16,9 +16,7 @@ Pass an existing directory to `toolset(workspace)` and call `await client.close(
 
 ## 中文
 
-快速验证客户端能否列出工具并读取健康状态。
-
-在仓库根目录的 PowerShell 中执行以下命令。
+在 Ubuntu WSL 中安装 `verify` 依赖后，在仓库根目录的 PowerShell 中检查工具列表和服务状态。
 
 ```powershell
 wsl.exe -d Ubuntu -- bash quick_start/quick_start.sh
