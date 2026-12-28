@@ -2,9 +2,49 @@
 
 A local stdio MCP server for MOF and COF structures, pore geometry, adsorption, diffusion and numerical analysis. Includes [PorousBench 1.0](benchmark/README.md), an open paired evaluation with [model predictions, costs and failure analysis](benchmark/RESULTS.md).
 
+## 项目导航
+
+**[按文件名查用途](FILES.md)** · [快速安装](#快速安装) · [DeepSeek 单题调用](#deepseek-flash-快速体验) · [科学计算模块](src/porous/modules/README.md) · [运行测试](tests/README.md)
+
+| 你要做什么 | 从哪里开始 | 接着看什么 |
+| --- | --- | --- |
+| 第一次接入 Agent | [启动示例](quick_start/README.md) | [Google ADK 接入](examples/google-adk/README.md) |
+| 计算混合气选择性 | [给定吸附量直接算](src/porous/modules/analysis.py) | [从结构准备混合气模拟](src/porous/modules/mixture.py) |
+| 理解推荐依据 | [目标如何匹配工作流](src/porous/workflows/recommendation.py) | [材料适用性与风险](src/porous/data/recommendations.json) |
+| 核查模型有没有说错 | [DeepSeek 逐题记录](benchmark/grounded/README.md) | [离线重放](benchmark/verify_ground.py) |
+| 添加新计算工具 | [计算实现](src/porous/modules/README.md) | [工具注册](src/porous/modules/registry.py) 与 [测试选取](tests/README.md) |
+
+<details>
+<summary><strong>展开根目录说明</strong> · 源码、示例、评测与配置</summary>
+
+| 文件或目录 | 用途 |
+| --- | --- |
+| [`src/`](src/README.md) | Python 源码入口。按协议、科学计算、任务执行和推荐流程查找实现。 |
+| [`quick_start/`](quick_start/README.md) | 用临时工作区验证 ADK 能否连接 MCP，无需模型密钥。 |
+| [`examples/`](examples/README.md) | 查看从登记结构到准备吸附计算的示例。 |
+| [`datasets/`](datasets/README.md) | 查找样本文件路径和 SHA-256。 |
+| [`references/`](references/README.md) | 获取两份原始 CIF、材料身份依据和上游许可。 |
+| [`benchmark/`](benchmark/README.md) | 复算 DeepSeek 成绩，按题查看工具请求、结果与失败。 |
+| [`scripts/`](scripts/README.md) | 启动服务、构建依赖、执行验证或导出发布包。 |
+| [`tests/`](tests/README.md) | 按改动类型选择单测和集成测试。 |
+| [`server.py`](server.py) | 从源码启动 stdio 服务，转交给 [Python 主入口](src/porous/main.py)。 |
+| [`start.ps1`](start.ps1) | 在 Windows 通过 Ubuntu WSL 启动服务，转发标准输入和可选开关。 |
+| [`pyproject.toml`](pyproject.toml) | 声明 Python 版本、可选依赖、包数据和 `porous-mcp` 命令。 |
+| [`requirements.lock`](requirements.lock) | 记录验证环境的 Python 依赖版本，外部模拟程序需单独安装。 |
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | 推送和提交 PR 后构建安装包、重放离线成绩、运行测试并检查导出。 |
+| [`.gitattributes`](.gitattributes) | 固定文本换行，保留 CIF、JSON、JSONL 和 CSV 数据的原始字节。 |
+| [`.gitignore`](.gitignore) | 排除密钥、计算工作区、账本、测试记录和本地构建产物。 |
+| [`README.md`](README.md) | 服务安装、客户端配置、DeepSeek 示例、评测范围与项目授权。 |
+| [`FILES.md`](FILES.md) | 全仓文件索引，可在 GitHub 页内搜索文件名和科学术语。 |
+| [`CITATION.cff`](CITATION.cff) | 为 GitHub 的引用功能提供软件名称、版本和署名。 |
+| [`LICENSE`](LICENSE) | 原创软件的 MIT 许可。 |
+| [`THIRD_PARTY.md`](THIRD_PARTY.md) | 区分原创代码、基准数据、结构、力场与协议样本的授权。 |
+
+</details>
+
 本地服务可接入 Google ADK 及其他支持 stdio 的 MCP 客户端。协议版本 v0.3。默认启用 10 个结构工具，按需开启吸附和数值分析。
 
-## 快速安装 · Quick start
+## 快速安装
 
 Linux / Ubuntu WSL，Python 3.12+。从项目根目录运行下列命令。离线复算评测分数只需最后一行。
 
@@ -96,17 +136,6 @@ python scripts/export_release.py --output dist/release
 ```
 
 发布脚本生成独立项目和基准包，各有 SHA-256 清单。它只收集列出的源文件、参考数据和公开结果。请勿提交个人工作区、API 配置或运行日志。
-
-## 从这里开始
-
-| 目标 | 入口 |
-| --- | --- |
-| 本机试用 | [快速启动](quick_start/README.md)，安装 verify 可选依赖后运行 `bash quick_start/quick_start.sh` |
-| 从科研目标选择方法 | [工作流与参数推荐](examples/google-adk/README.md#先查询工作流) |
-| 计算气体吸附量 | [输入、确认和结果示例](examples/google-adk/README.md)，可先生成输入预览 |
-| 接入 Agent | [ADK 示例](examples/google-adk/README.md) 和 [根服务入口](server.py) |
-| 查看工具实现 | [源码目录](src/porous/README.md) |
-| 复查样本和测试 | [数据清单](datasets/README_dataset.md) 和 [集成验证](tests/integrate_test/README.md) |
 
 ## 启用吸附计算
 
