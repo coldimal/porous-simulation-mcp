@@ -7,6 +7,15 @@
 | [mof.cif](mof.cif) | MOFid v1.1.0 的 [P1-IRMOF-1](https://github.com/snurr-group/mofid/blob/f94d0f96a1a3ff2e7b278b58c76d5a39b3e43806/Resources/TestCIFs/P1-IRMOF-1.cif)，与本机构建源逐字节相同 | `2181500ed093c4ae507b359fb464c63ac42c5c601fe62eba1201f27baa08ff00` |
 | [cof.cif](cof.cif) | CURATED-COFs 的 [05001N2](https://github.com/danieleongari/CURATED-COFs/blob/fddfde12e43787755e99be9238058fba475ca048/cifs/05001N2.cif)，[条目表](https://github.com/danieleongari/CURATED-COFs/blob/fddfde12e43787755e99be9238058fba475ca048/cof-frameworks.csv) 对应 COF-5 | `09413dae70e1afbfea561cd68ca95e05bca403bd2e58affa3d2005573e2e7cce` |
 
+## 文件用途
+
+| 文件 | 用途 |
+| --- | --- |
+| [`mof.cif`](mof.cif) | P1-IRMOF-1 的原始结构，用于 MOF 注册、几何和身份回归检查。 |
+| [`cof.cif`](cof.cif) | COF-5 的原始结构，用于层内拓扑、堆积与层距检查。 |
+| [`MOFid-LICENSE.txt`](MOFid-LICENSE.txt) | 随 MOFid 参考结构保留的 GPL v2 许可。 |
+| [`CURATED-COFs-LICENSE.txt`](CURATED-COFs-LICENSE.txt) | 随 COF-5 结构保留的 CURATED-COFs MIT 许可。 |
+
 ## 如何核对
 
 - MOF 的 [上游记录](https://github.com/snurr-group/mofid/blob/f94d0f96a1a3ff2e7b278b58c76d5a39b3e43806/Resources/known_mof_info.json) 按 `P1-IRMOF-1` 查找。比较 MOFid 分号前的片段和拓扑，分号后随输入文件名变化。MOFkey 的固定值来自本地初跑，用作回归检查。
