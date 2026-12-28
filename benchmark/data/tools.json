@@ -1,0 +1,266 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "cell_metrics",
+      "description": "Cell volume, perpendicular heights, optional minimum repeats for a spherical cutoff and Bragg position (no intensity or extinction test).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "lengths": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 1e-05,
+              "maximum": 100000.0,
+              "description": "Element"
+            },
+            "description": "a,b,c in angstrom",
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "angles": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 1e-05,
+              "maximum": 179.99999,
+              "description": "Element"
+            },
+            "description": "alpha,beta,gamma in degrees",
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "hkl": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": -1000,
+              "maximum": 1000,
+              "description": "Element"
+            },
+            "description": "Miller indices",
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "wavelength": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 1000.0,
+            "description": "Wavelength in angstrom, requires hkl"
+          },
+          "cutoff": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 10000.0,
+            "description": "Interaction radius in angstrom"
+          }
+        },
+        "required": [
+          "lengths",
+          "angles"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "binary_selectivity",
+      "description": "Calculate equilibrium selectivity of the first component over the second from binary absolute molar loadings. Pass both arrays in the same order.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "fractions": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 1e-12,
+              "maximum": 1,
+              "description": "Element"
+            },
+            "description": "Gas mole fractions",
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "loadings": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000.0,
+              "description": "Element"
+            },
+            "description": "Absolute in mmol/g",
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "halfwidths": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000.0,
+              "description": "Element"
+            },
+            "description": "Absolute loading interval half widths in mmol/g",
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "fractions",
+          "loadings",
+          "halfwidths"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "heat_from_henry",
+      "description": "Estimate zero-coverage heat from a pressure-based Henry coefficient pair. Use cold then hot order.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "temperatures": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 1e-06,
+              "maximum": 100000.0,
+              "description": "Element"
+            },
+            "description": "K",
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "coefficients": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1e+30,
+              "description": "Element"
+            },
+            "description": "Kp, same units",
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "halfwidths": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1e+30,
+              "description": "Element"
+            },
+            "description": "Independent 95% half widths, same units",
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "temperatures",
+          "coefficients",
+          "halfwidths"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "msd_fit",
+      "description": "Fit 3D self-diffusion from total MSD with a free intercept and diffusive-regime checks. Supply the selected fit interval only.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 1e-12,
+              "maximum": 1000000000000.0,
+              "description": "Element"
+            },
+            "description": "Lag times in ps",
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "msd": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1e+20,
+              "description": "Element"
+            },
+            "description": "Total MSD in square angstrom",
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "counts": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000000000,
+              "description": "Element"
+            },
+            "description": "Time origin counts per lag",
+            "minItems": 1,
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "times",
+          "msd",
+          "counts"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "recommend_workflow",
+      "description": "Read-only. Map a research goal and known inputs to methods, dependencies, missing data, candidates and scientific risks. Never prepares or authorizes jobs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "goal": {
+            "type": "string",
+            "description": "Research objective. Unspecified adsorption preference -> separation. Mixed equilibrium -> equilibrium_selectivity. Working capacity -> working_capacity with capacity endpoints. Infinite dilution -> affinity. Static pore aperture, largest cavity and channels -> pore_geometry. Area and volume plus histogram -> pore_profile.",
+            "enum": [
+              "separation",
+              "adsorption",
+              "working_capacity",
+              "equilibrium_selectivity",
+              "affinity",
+              "heat",
+              "self_diffusion",
+              "pore_geometry",
+              "surface_volume",
+              "pore_distribution",
+              "pore_profile",
+              "diffraction",
+              "framework_charges",
+              "helium_void",
+              "process"
+            ]
+          }
+        },
+        "required": [
+          "goal"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]

@@ -1,0 +1,231 @@
+{
+  "counts": {
+    "one_option_plus_clarify": 12,
+    "abstentions": 12
+  },
+  "wrong_delivered": [],
+  "delivered": {
+    "all": {
+      "n": 12,
+      "plain": 3,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 3,
+      "neither": 9,
+      "delta_pp": -25.0,
+      "exact_p": 0.25
+    },
+    "diagnostic": {
+      "n": 12,
+      "plain": 3,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 3,
+      "neither": 9,
+      "delta_pp": -25.0,
+      "exact_p": 0.25
+    },
+    "MOF": {
+      "n": 6,
+      "plain": 2,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 2,
+      "neither": 4,
+      "delta_pp": -33.3333,
+      "exact_p": 0.5
+    },
+    "selectivity": {
+      "n": 6,
+      "plain": 3,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 3,
+      "neither": 3,
+      "delta_pp": -50.0,
+      "exact_p": 0.25
+    },
+    "diagnostic/MOF": {
+      "n": 6,
+      "plain": 2,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 2,
+      "neither": 4,
+      "delta_pp": -33.3333,
+      "exact_p": 0.5
+    },
+    "diagnostic/selectivity": {
+      "n": 6,
+      "plain": 3,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 3,
+      "neither": 3,
+      "delta_pp": -50.0,
+      "exact_p": 0.25
+    },
+    "COF": {
+      "n": 6,
+      "plain": 1,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 1,
+      "neither": 5,
+      "delta_pp": -16.6667,
+      "exact_p": 1
+    },
+    "diagnostic/COF": {
+      "n": 6,
+      "plain": 1,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 1,
+      "neither": 5,
+      "delta_pp": -16.6667,
+      "exact_p": 1
+    },
+    "heat": {
+      "n": 6,
+      "plain": 0,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 0,
+      "neither": 6,
+      "delta_pp": 0.0,
+      "exact_p": 1
+    },
+    "diagnostic/heat": {
+      "n": 6,
+      "plain": 0,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 0,
+      "neither": 6,
+      "delta_pp": 0.0,
+      "exact_p": 1
+    }
+  },
+  "draft": {
+    "all": {
+      "n": 12,
+      "plain": 3,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 3,
+      "neither": 9,
+      "delta_pp": -25.0,
+      "exact_p": 0.25
+    },
+    "diagnostic": {
+      "n": 12,
+      "plain": 3,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 3,
+      "neither": 9,
+      "delta_pp": -25.0,
+      "exact_p": 0.25
+    },
+    "MOF": {
+      "n": 6,
+      "plain": 2,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 2,
+      "neither": 4,
+      "delta_pp": -33.3333,
+      "exact_p": 0.5
+    },
+    "selectivity": {
+      "n": 6,
+      "plain": 3,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 3,
+      "neither": 3,
+      "delta_pp": -50.0,
+      "exact_p": 0.25
+    },
+    "diagnostic/MOF": {
+      "n": 6,
+      "plain": 2,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 2,
+      "neither": 4,
+      "delta_pp": -33.3333,
+      "exact_p": 0.5
+    },
+    "diagnostic/selectivity": {
+      "n": 6,
+      "plain": 3,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 3,
+      "neither": 3,
+      "delta_pp": -50.0,
+      "exact_p": 0.25
+    },
+    "COF": {
+      "n": 6,
+      "plain": 1,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 1,
+      "neither": 5,
+      "delta_pp": -16.6667,
+      "exact_p": 1
+    },
+    "diagnostic/COF": {
+      "n": 6,
+      "plain": 1,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 1,
+      "neither": 5,
+      "delta_pp": -16.6667,
+      "exact_p": 1
+    },
+    "heat": {
+      "n": 6,
+      "plain": 0,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 0,
+      "neither": 6,
+      "delta_pp": 0.0,
+      "exact_p": 1
+    },
+    "diagnostic/heat": {
+      "n": 6,
+      "plain": 0,
+      "mcp": 0,
+      "both": 0,
+      "mcp_only": 0,
+      "plain_only": 0,
+      "neither": 6,
+      "delta_pp": 0.0,
+      "exact_p": 1
+    }
+  }
+}

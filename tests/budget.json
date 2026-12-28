@@ -1,0 +1,6 @@
+{
+  "core_list_utf8_bytes": 65536,
+  "adk_declaration_token_warning": 14000,
+  "tokenizer": "o200k_base",
+  "reason": "45,641 bytes and 10,723 ADK declaration tokens in the pre-acceptance capture. Fixed 64 KiB full-list cap gives room for metadata; separate from 262,144 bytes per tool structuredContent."
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "material_class": "mof",
+    "path": "../references/mof.cif",
+    "sha256": "2181500ed093c4ae507b359fb464c63ac42c5c601fe62eba1201f27baa08ff00"
+  },
+  {
+    "material_class": "cof",
+    "path": "../references/cof.cif",
+    "sha256": "09413dae70e1afbfea561cd68ca95e05bca403bd2e58affa3d2005573e2e7cce"
+  }
+]

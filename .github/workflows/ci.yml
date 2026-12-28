@@ -1,0 +1,36 @@
+name: Portable checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and install the wheel
+        run: |
+          python -m pip wheel . --no-deps -w dist
+          python -m pip install dist/*.whl pytest
+          porous-mcp --help
+      - name: Offline paired scores
+        run: |
+          sha256sum -c benchmark/results/frozen.sha256
+          sha256sum -c benchmark/followup/frozen.sha256
+          python -m benchmark.score
+          python -m benchmark.score benchmark/followup/predictions.jsonl
+          for suite in main followup; do
+            python -m benchmark.score benchmark/grounded/deepseek-$suite.jsonl
+            python -m benchmark.verify_ground benchmark/grounded/deepseek-$suite.jsonl --baseline-source benchmark/grounded/pilot-$suite.jsonl > /tmp/verified-$suite.json
+            cmp /tmp/verified-$suite.json benchmark/grounded/deepseek-$suite.json
+          done
+      - name: Contracts, guarded jobs and real stdio replay
+        run: python -m pytest -q tests --ignore=tests/test_science.py
+      - name: Check distribution contents
+        run: python scripts/export_release.py --output dist/check

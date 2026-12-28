@@ -1,0 +1,88 @@
+{
+  "tool": "bet_surface_area",
+  "note": "可选扩展示例（experimental-analysis profile，非重点、实现排在模拟闭环之后，2026-12-18 决策）；数值均为示意，非文献值",
+  "request": {
+    "isotherm_dataset_id": "iso_Example01",
+    "selection": "rouquerol_auto"
+  },
+  "response": {
+    "isotherm_dataset": {
+      "isotherm_dataset_id": "iso_Example01",
+      "source": "experiment",
+      "material_id": "mat_Example01",
+      "adsorbate": "N2",
+      "temperature_k": 77.0,
+      "pressure_unit": "relative",
+      "loading_unit": "mmol/g",
+      "loading_kind": "excess",
+      "points": [
+        {
+          "pressure": 0.01,
+          "loading": 1.0,
+          "branch": "adsorption"
+        },
+        {
+          "pressure": 0.05,
+          "loading": 2.0,
+          "branch": "adsorption"
+        },
+        {
+          "pressure": 0.1,
+          "loading": 2.5,
+          "branch": "adsorption"
+        }
+      ],
+      "created_at": "2026-12-18T21:40:00+08:00"
+    },
+    "property": {
+      "property_id": "prp_Example03",
+      "name": "bet_surface_area",
+      "value": 1000.0,
+      "unit": "m2/g",
+      "method": "bet_rouquerol",
+      "conditions": {
+        "temperature_k": 77.0,
+        "adsorbates": [
+          {
+            "name": "N2"
+          }
+        ]
+      },
+      "uncertainty": {
+        "type": "ci95",
+        "low": 980.0,
+        "high": 1020.0
+      },
+      "material_id": "mat_Example01",
+      "calculation_id": "cal_Example02",
+      "provenance": {
+        "engine": {
+          "name": "pygaps",
+          "version": "example"
+        },
+        "parameters": {
+          "selection": "rouquerol_auto",
+          "pressure_range_relative": [
+            0.01,
+            0.1
+          ]
+        },
+        "input_hashes": [
+          "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "profile": "experimental-analysis",
+        "created_at": "2026-12-18T21:40:00+08:00",
+        "server_version": "0.1.0-draft",
+        "protocol_version": "0.2"
+      }
+    },
+    "diagnostics": {
+      "rouquerol_passed": true,
+      "pressure_range_relative": [
+        0.01,
+        0.1
+      ]
+    }
+  },
+  "profile": "experimental-analysis"
+}

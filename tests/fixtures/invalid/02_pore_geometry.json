@@ -1,0 +1,86 @@
+{
+  "tool": "pore_geometry",
+  "note": "数值均为示意，非文献值",
+  "request": {
+    "structure_model_id": "stm_Example01",
+    "probe": {
+      "name": "N2",
+      "radius_angstrom": 1.82
+    },
+    "engine": "zeopp"
+  },
+  "response": {
+    "properties": [
+      {
+        "property_id": "prp_Example01",
+        "name": "pore_limiting_diameter",
+        "value": 3.4,
+        "unit": "angstrom",
+        "method": "voronoi_geometry",
+        "conditions": {
+          "probe": {
+            "name": "N2",
+            "radius_angstrom": 1.82
+          }
+        },
+        "uncertainty": {
+          "type": "not_applicable"
+        },
+        "material_id": "mat_Example01",
+        "structure_model_id": "stm_Example01",
+        "calculation_id": "cal_Example01",
+        "provenance": {
+          "engine": {
+            "name": "zeopp",
+            "version": "0.4.7"
+          },
+          "parameters": {
+            "probe_radius_angstrom": 1.2
+          },
+          "input_hashes": [
+            "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "profile": "geometry_default",
+          "created_at": "2026-12-18T21:40:00+08:00",
+          "server_version": "0.1.0-draft",
+          "protocol_version": "0.2"
+        }
+      },
+      {
+        "property_id": "prp_Example02",
+        "name": "largest_cavity_diameter",
+        "value": 11.0,
+        "unit": "angstrom",
+        "method": "voronoi_geometry",
+        "conditions": {
+          "probe": {
+            "name": "N2",
+            "radius_angstrom": 1.82
+          }
+        },
+        "uncertainty": {
+          "type": "not_applicable"
+        },
+        "material_id": "mat_Example01",
+        "structure_model_id": "stm_Example01",
+        "calculation_id": "cal_Example01",
+        "provenance": {
+          "engine": {
+            "name": "zeopp",
+            "version": "0.4.7"
+          },
+          "parameters": {
+            "probe_radius_angstrom": 1.2
+          },
+          "input_hashes": [
+            "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "profile": "geometry_default",
+          "created_at": "2026-12-18T21:40:00+08:00",
+          "server_version": "0.1.0-draft",
+          "protocol_version": "0.2"
+        }
+      }
+    ]
+  }
+}

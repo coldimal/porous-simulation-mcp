@@ -1,0 +1,331 @@
+{
+  "counts": {
+    "one_option_plus_clarify": 32,
+    "checked_measurements": 32,
+    "replayed": 40,
+    "multiple_options": 8
+  },
+  "wrong_delivered": [],
+  "delivered": {
+    "all": {
+      "n": 40,
+      "plain": 18,
+      "mcp": 40,
+      "both": 18,
+      "mcp_only": 22,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 55.0,
+      "exact_p": 4.76837158203125e-07
+    },
+    "dev": {
+      "n": 8,
+      "plain": 3,
+      "mcp": 8,
+      "both": 3,
+      "mcp_only": 5,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 62.5,
+      "exact_p": 0.0625
+    },
+    "COF": {
+      "n": 22,
+      "plain": 11,
+      "mcp": 22,
+      "both": 11,
+      "mcp_only": 11,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 50.0,
+      "exact_p": 0.0009765625
+    },
+    "volume": {
+      "n": 4,
+      "plain": 3,
+      "mcp": 4,
+      "both": 3,
+      "mcp_only": 1,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 25.0,
+      "exact_p": 1
+    },
+    "dev/COF": {
+      "n": 3,
+      "plain": 2,
+      "mcp": 3,
+      "both": 2,
+      "mcp_only": 1,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 33.3333,
+      "exact_p": 1
+    },
+    "dev/volume": {
+      "n": 2,
+      "plain": 1,
+      "mcp": 2,
+      "both": 1,
+      "mcp_only": 1,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 50.0,
+      "exact_p": 1
+    },
+    "test": {
+      "n": 32,
+      "plain": 15,
+      "mcp": 32,
+      "both": 15,
+      "mcp_only": 17,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 53.125,
+      "exact_p": 1.52587890625e-05
+    },
+    "bragg": {
+      "n": 6,
+      "plain": 0,
+      "mcp": 6,
+      "both": 0,
+      "mcp_only": 6,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 100.0,
+      "exact_p": 0.03125
+    },
+    "test/COF": {
+      "n": 19,
+      "plain": 9,
+      "mcp": 19,
+      "both": 9,
+      "mcp_only": 10,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 52.6316,
+      "exact_p": 0.001953125
+    },
+    "test/bragg": {
+      "n": 5,
+      "plain": 0,
+      "mcp": 5,
+      "both": 0,
+      "mcp_only": 5,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 100.0,
+      "exact_p": 0.0625
+    },
+    "test/volume": {
+      "n": 2,
+      "plain": 2,
+      "mcp": 2,
+      "both": 2,
+      "mcp_only": 0,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 0.0,
+      "exact_p": 1
+    },
+    "replication": {
+      "n": 4,
+      "plain": 1,
+      "mcp": 4,
+      "both": 1,
+      "mcp_only": 3,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 75.0,
+      "exact_p": 0.25
+    },
+    "test/replication": {
+      "n": 4,
+      "plain": 1,
+      "mcp": 4,
+      "both": 1,
+      "mcp_only": 3,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 75.0,
+      "exact_p": 0.25
+    },
+    "dev/bragg": {
+      "n": 1,
+      "plain": 0,
+      "mcp": 1,
+      "both": 0,
+      "mcp_only": 1,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 100.0,
+      "exact_p": 1
+    },
+    "MOF": {
+      "n": 18,
+      "plain": 7,
+      "mcp": 18,
+      "both": 7,
+      "mcp_only": 11,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 61.1111,
+      "exact_p": 0.0009765625
+    },
+    "test/MOF": {
+      "n": 13,
+      "plain": 6,
+      "mcp": 13,
+      "both": 6,
+      "mcp_only": 7,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 53.8462,
+      "exact_p": 0.015625
+    },
+    "dev/MOF": {
+      "n": 5,
+      "plain": 1,
+      "mcp": 5,
+      "both": 1,
+      "mcp_only": 4,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 80.0,
+      "exact_p": 0.125
+    },
+    "selectivity": {
+      "n": 6,
+      "plain": 4,
+      "mcp": 6,
+      "both": 4,
+      "mcp_only": 2,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 33.3333,
+      "exact_p": 0.5
+    },
+    "test/selectivity": {
+      "n": 5,
+      "plain": 4,
+      "mcp": 5,
+      "both": 4,
+      "mcp_only": 1,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 20.0,
+      "exact_p": 1
+    },
+    "dev/selectivity": {
+      "n": 1,
+      "plain": 0,
+      "mcp": 1,
+      "both": 0,
+      "mcp_only": 1,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 100.0,
+      "exact_p": 1
+    },
+    "heat": {
+      "n": 6,
+      "plain": 1,
+      "mcp": 6,
+      "both": 1,
+      "mcp_only": 5,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 83.3333,
+      "exact_p": 0.0625
+    },
+    "test/heat": {
+      "n": 5,
+      "plain": 1,
+      "mcp": 5,
+      "both": 1,
+      "mcp_only": 4,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 80.0,
+      "exact_p": 0.125
+    },
+    "dev/heat": {
+      "n": 1,
+      "plain": 0,
+      "mcp": 1,
+      "both": 0,
+      "mcp_only": 1,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 100.0,
+      "exact_p": 1
+    },
+    "diffusion": {
+      "n": 6,
+      "plain": 1,
+      "mcp": 6,
+      "both": 1,
+      "mcp_only": 5,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 83.3333,
+      "exact_p": 0.0625
+    },
+    "dev/diffusion": {
+      "n": 1,
+      "plain": 0,
+      "mcp": 1,
+      "both": 0,
+      "mcp_only": 1,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 100.0,
+      "exact_p": 1
+    },
+    "test/diffusion": {
+      "n": 5,
+      "plain": 1,
+      "mcp": 5,
+      "both": 1,
+      "mcp_only": 4,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 80.0,
+      "exact_p": 0.125
+    },
+    "method": {
+      "n": 8,
+      "plain": 8,
+      "mcp": 8,
+      "both": 8,
+      "mcp_only": 0,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 0.0,
+      "exact_p": 1
+    },
+    "test/method": {
+      "n": 6,
+      "plain": 6,
+      "mcp": 6,
+      "both": 6,
+      "mcp_only": 0,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 0.0,
+      "exact_p": 1
+    },
+    "dev/method": {
+      "n": 2,
+      "plain": 2,
+      "mcp": 2,
+      "both": 2,
+      "mcp_only": 0,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 0.0,
+      "exact_p": 1
+    }
+  },
+  "draft": null
+}

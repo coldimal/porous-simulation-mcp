@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "conditions.json",
+  "title": "conditions",
+  "type": "object",
+  "properties": {
+    "temperature_k": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "温度 K，由任务显式给出或模板展开；无协议默认值"
+    },
+    "pressure": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "Pa",
+            "kPa",
+            "bar",
+            "atm",
+            "Torr"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "relative_pressure": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1.5
+    },
+    "adsorbates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "mole_fraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "description": "吸附质种类与组成，由任务显式给出或模板展开；无协议预设气体"
+    },
+    "probe": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "radius_angstrom": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "name",
+        "radius_angstrom"
+      ],
+      "additionalProperties": false
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [],
+  "additionalProperties": false,
+  "description": "通用条件对象。模拟类工具在工具层强制必填吸附质、温度、压力/压力点等关键字段；缺失时结构化报错要求澄清，不静默套用任何预设气体/温度条件（协议不预设首批模拟 profile）"
+}

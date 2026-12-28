@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "job.json",
+  "title": "job",
+  "type": "object",
+  "properties": {
+    "job_id": {
+      "type": "string",
+      "pattern": "^job_[A-Za-z0-9]{8,}$"
+    },
+    "calculation_id": {
+      "type": "string",
+      "pattern": "^cal_[A-Za-z0-9]{8,}$"
+    },
+    "engine": {
+      "type": "string",
+      "enum": [
+        "graspa",
+        "raspa3"
+      ],
+      "description": "吸附模拟作业的实际引擎（graspa=GPU 轨，raspa3=CPU 轨）；模拟类 job 必填，非模拟 job 省略。prepare 时由显式参数或 server 选择规则确定，确认摘要须注明。"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "prepared",
+        "awaiting_confirmation",
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "expired"
+      ]
+    },
+    "confirmation": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "confirmed": {
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "required",
+        "confirmed"
+      ],
+      "additionalProperties": false
+    },
+    "resources": {
+      "type": "object",
+      "properties": {
+        "backend": {
+          "type": "string",
+          "enum": [
+            "local_cpu",
+            "local_gpu",
+            "hpc_pbs",
+            "hpc_slurm",
+            "remote"
+          ]
+        },
+        "estimated_wall_time_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "gpu_required": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "progress": {
+      "type": "object",
+      "properties": {
+        "fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "idempotency_key": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "prepared_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "prepare 完成时刻；prepared 过期计时起点。prepared/awaiting_confirmation 状态必填。"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "prepared 作业过期时刻 = prepared_at + prepared_job_ttl_hours（协议默认 24 h，2026-12-20 拍板）；prepared/awaiting_confirmation 状态必填，成功 submit 后不再适用。"
+    }
+  },
+  "required": [
+    "job_id",
+    "calculation_id",
+    "state",
+    "confirmation",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "prepared",
+              "awaiting_confirmation"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "required": [
+          "prepared_at",
+          "expires_at"
+        ]
+      }
+    }
+  ]
+}

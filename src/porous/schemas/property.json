@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "property.json",
+  "title": "property",
+  "type": "object",
+  "properties": {
+    "property_id": {
+      "type": "string",
+      "pattern": "^prp_[A-Za-z0-9]{8,}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "value": {
+      "type": [
+        "number",
+        "array"
+      ],
+      "items": {
+        "type": "number"
+      }
+    },
+    "unit": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "conditions": {
+      "$ref": "conditions.json"
+    },
+    "uncertainty": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "standard_error",
+            "ci95",
+            "range",
+            "ensemble_std",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "low": {
+          "type": "number"
+        },
+        "high": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "material_id": {
+      "type": "string",
+      "pattern": "^mat_[A-Za-z0-9]{8,}$"
+    },
+    "structure_model_id": {
+      "type": "string",
+      "pattern": "^stm_[A-Za-z0-9]{8,}$"
+    },
+    "calculation_id": {
+      "type": "string",
+      "pattern": "^cal_[A-Za-z0-9]{8,}$"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provenance": {
+      "$ref": "provenance.json"
+    }
+  },
+  "required": [
+    "property_id",
+    "name",
+    "value",
+    "unit",
+    "method",
+    "conditions",
+    "uncertainty",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

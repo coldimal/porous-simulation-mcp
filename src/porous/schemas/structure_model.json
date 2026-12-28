@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "structure_model.json",
+  "title": "structure_model",
+  "type": "object",
+  "properties": {
+    "structure_model_id": {
+      "type": "string",
+      "pattern": "^stm_[A-Za-z0-9]{8,}$"
+    },
+    "material_id": {
+      "type": "string",
+      "pattern": "^mat_[A-Za-z0-9]{8,}$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "crystalline",
+        "layered",
+        "amorphous_ensemble"
+      ],
+      "description": "结构模型类型。当前支持 crystalline（MOF/COF）与 layered（COF 层状堆积）；amorphous_ensemble 为无定形扩展预留，当前工具调用返回 CAPABILITY_UNAVAILABLE。"
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "cif",
+        "poscar",
+        "xyz",
+        "lammps_data",
+        "pdb",
+        "other"
+      ]
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "composition": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "cell": {
+      "type": "object",
+      "properties": {
+        "a_angstrom": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "b_angstrom": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "c_angstrom": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "alpha_deg": {
+          "type": "number"
+        },
+        "beta_deg": {
+          "type": "number"
+        },
+        "gamma_deg": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "density_g_cm3": {
+      "type": "number",
+      "minimum": 0
+    },
+    "atom_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "charge_state": {
+      "type": "string",
+      "enum": [
+        "none",
+        "eqeq",
+        "ddec",
+        "force_field",
+        "unknown"
+      ]
+    },
+    "parent_structure_model_id": {
+      "type": "string",
+      "pattern": "^stm_[A-Za-z0-9]{8,}$"
+    },
+    "transformations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string"
+          },
+          "parameters": {
+            "type": "object"
+          },
+          "engine": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ensemble": {
+      "type": "object",
+      "properties": {
+        "member_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "member_hashes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "member_count"
+      ],
+      "additionalProperties": false
+    },
+    "resource_uri": {
+      "type": "string",
+      "pattern": "^pore://"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "structure_model_id",
+    "material_id",
+    "kind",
+    "format",
+    "content_hash",
+    "created_at"
+  ],
+  "additionalProperties": false
+}

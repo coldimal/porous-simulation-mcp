@@ -1,0 +1,32 @@
+{
+  "tool": "identify_material",
+  "note": "标识符为示意占位",
+  "request": {
+    "structure_model_id": "stm_Example01"
+  },
+  "response": {
+    "material": {
+      "material_id": "mat_Example01",
+      "name": "示例材料（示意）",
+      "material_class": "mof",
+      "aliases": [],
+      "identifiers": {
+        "topology_rcsr": "pcu"
+      },
+      "source": {
+        "kind": "user_upload",
+        "ref": "example.cif"
+      },
+      "created_at": "2026-12-18T21:40:00+08:00"
+    },
+    "identification": {
+      "method": "rcsr_topology_match",
+      "confidence": "high",
+      "engine": {
+        "name": "mofstructure",
+        "version": "example"
+      }
+    },
+    "warnings": []
+  }
+}

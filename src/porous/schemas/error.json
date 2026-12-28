@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "error.json",
+  "title": "error",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "INVALID_ARGUMENT",
+        "NOT_FOUND",
+        "NOT_APPLICABLE",
+        "CAPABILITY_UNAVAILABLE",
+        "CONFIRMATION_REQUIRED",
+        "PERMISSION_DENIED",
+        "PATH_NOT_ALLOWED",
+        "VALIDATION_FAILED",
+        "ENGINE_FAILED",
+        "ENGINE_TIMEOUT",
+        "RESOURCE_EXHAUSTED",
+        "CONFLICT",
+        "JOB_EXPIRED",
+        "INTERNAL"
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "retryable": {
+      "type": "boolean"
+    },
+    "details": {
+      "type": "object"
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "hint": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "code",
+    "message",
+    "retryable"
+  ],
+  "additionalProperties": false
+}

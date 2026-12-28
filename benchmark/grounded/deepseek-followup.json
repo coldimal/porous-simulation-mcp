@@ -1,0 +1,121 @@
+{
+  "counts": {
+    "one_option_plus_clarify": 12,
+    "checked_measurements": 12,
+    "replayed": 12
+  },
+  "wrong_delivered": [],
+  "delivered": {
+    "all": {
+      "n": 12,
+      "plain": 3,
+      "mcp": 12,
+      "both": 3,
+      "mcp_only": 9,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 75.0,
+      "exact_p": 0.00390625
+    },
+    "diagnostic": {
+      "n": 12,
+      "plain": 3,
+      "mcp": 12,
+      "both": 3,
+      "mcp_only": 9,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 75.0,
+      "exact_p": 0.00390625
+    },
+    "MOF": {
+      "n": 6,
+      "plain": 2,
+      "mcp": 6,
+      "both": 2,
+      "mcp_only": 4,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 66.6667,
+      "exact_p": 0.125
+    },
+    "selectivity": {
+      "n": 6,
+      "plain": 3,
+      "mcp": 6,
+      "both": 3,
+      "mcp_only": 3,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 50.0,
+      "exact_p": 0.25
+    },
+    "diagnostic/MOF": {
+      "n": 6,
+      "plain": 2,
+      "mcp": 6,
+      "both": 2,
+      "mcp_only": 4,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 66.6667,
+      "exact_p": 0.125
+    },
+    "diagnostic/selectivity": {
+      "n": 6,
+      "plain": 3,
+      "mcp": 6,
+      "both": 3,
+      "mcp_only": 3,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 50.0,
+      "exact_p": 0.25
+    },
+    "COF": {
+      "n": 6,
+      "plain": 1,
+      "mcp": 6,
+      "both": 1,
+      "mcp_only": 5,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 83.3333,
+      "exact_p": 0.0625
+    },
+    "diagnostic/COF": {
+      "n": 6,
+      "plain": 1,
+      "mcp": 6,
+      "both": 1,
+      "mcp_only": 5,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 83.3333,
+      "exact_p": 0.0625
+    },
+    "heat": {
+      "n": 6,
+      "plain": 0,
+      "mcp": 6,
+      "both": 0,
+      "mcp_only": 6,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 100.0,
+      "exact_p": 0.03125
+    },
+    "diagnostic/heat": {
+      "n": 6,
+      "plain": 0,
+      "mcp": 6,
+      "both": 0,
+      "mcp_only": 6,
+      "plain_only": 0,
+      "neither": 0,
+      "delta_pp": 100.0,
+      "exact_p": 0.03125
+    }
+  },
+  "draft": null
+}

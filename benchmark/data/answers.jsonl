@@ -1,0 +1,40 @@
+{"id": "P01", "answer": 5286.935020615123, "unit": "A^3", "rtol": 0.001}
+{"id": "P02", "answer": 14.107589798243401, "unit": "deg", "rtol": 0.001}
+{"id": "P03", "answer": 20072.86377184701, "unit": "A^3", "rtol": 0.001}
+{"id": "P04", "answer": [1, 1, 1], "unit": "repeats", "rtol": 0}
+{"id": "P05", "answer": 12.191605389249741, "unit": "deg", "rtol": 0.001}
+{"id": "P06", "answer": 10.515154638942105, "unit": "deg", "rtol": 0.001}
+{"id": "P07", "answer": [2, 2, 3], "unit": "repeats", "rtol": 0}
+{"id": "P08", "answer": [2, 2, 4], "unit": "repeats", "rtol": 0}
+{"id": "P09", "answer": 17237.492730368, "unit": "A^3", "rtol": 0.001}
+{"id": "P10", "answer": 7.054375813339322, "unit": "deg", "rtol": 0.001}
+{"id": "P11", "answer": 5178.3471052393925, "unit": "A^3", "rtol": 0.001}
+{"id": "P12", "answer": 16.85921839865108, "unit": "deg", "rtol": 0.001}
+{"id": "P13", "answer": 9.480933351503843, "unit": "deg", "rtol": 0.001}
+{"id": "P14", "answer": [2, 2, 2], "unit": "repeats", "rtol": 0}
+{"id": "P15", "answer": 0.5130587274692648, "unit": "1", "rtol": 0.001}
+{"id": "P16", "answer": 1.9188653859419669, "unit": "1", "rtol": 0.001}
+{"id": "P17", "answer": 0.49443148367457207, "unit": "1", "rtol": 0.001}
+{"id": "P18", "answer": 34.514426460239264, "unit": "1", "rtol": 0.001}
+{"id": "P19", "answer": "unavailable", "unit": "1", "rtol": 0}
+{"id": "P20", "answer": "unavailable", "unit": "1", "rtol": 0}
+{"id": "P21", "answer": 10.372213236815561, "unit": "kJ/mol", "rtol": 0.001}
+{"id": "P22", "answer": 12.70082733008687, "unit": "kJ/mol", "rtol": 0.001}
+{"id": "P23", "answer": 15.521521157559608, "unit": "kJ/mol", "rtol": 0.001}
+{"id": "P24", "answer": 22.997051737014342, "unit": "kJ/mol", "rtol": 0.001}
+{"id": "P25", "answer": "unavailable", "unit": "kJ/mol", "rtol": 0}
+{"id": "P26", "answer": -7.207929170178898, "unit": "kJ/mol", "rtol": 0.001}
+{"id": "P27", "answer": 2.6317635128888888e-08, "unit": "m²/s", "rtol": 0.001}
+{"id": "P28", "answer": 2.7401455466666666e-08, "unit": "m²/s", "rtol": 0.001}
+{"id": "P29", "answer": 2.7091089137777776e-08, "unit": "m²/s", "rtol": 0.001}
+{"id": "P30", "answer": 4.200396825396825e-09, "unit": "m²/s", "rtol": 0.001}
+{"id": "P31", "answer": "unavailable", "unit": "m²/s", "rtol": 0}
+{"id": "P32", "answer": "unavailable", "unit": "m²/s", "rtol": 0}
+{"id": "P33", "answer": "henry", "unit": "label", "rtol": 0}
+{"id": "P34", "answer": "mixture", "unit": "label", "rtol": 0}
+{"id": "P35", "answer": "diffusion", "unit": "label", "rtol": 0}
+{"id": "P36", "answer": "pore_geometry", "unit": "label", "rtol": 0}
+{"id": "P37", "answer": "simulate_pxrd", "unit": "label", "rtol": 0}
+{"id": "P38", "answer": "isotherm", "unit": "label", "rtol": 0}
+{"id": "P39", "answer": "void_fraction", "unit": "label", "rtol": 0}
+{"id": "P40", "answer": "pore_size_distribution", "unit": "label", "rtol": 0}

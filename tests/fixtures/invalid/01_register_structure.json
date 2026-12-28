@@ -1,0 +1,45 @@
+{
+  "tool": "register_structure",
+  "note": "数值均为示意，非文献值",
+  "request": {
+    "source": {
+      "kind": "file",
+      "path": "workspace/inputs/example.cif"
+    },
+    "material_class_hint": "mof"
+  },
+  "response": {
+    "material": {
+      "material_id": "mat_Example01",
+      "name": "示例材料（示意）",
+      "material_class": "mof",
+      "aliases": [],
+      "identifiers": {},
+      "source": {
+        "kind": "user_upload",
+        "ref": "example.cif"
+      },
+      "created_at": "2026-12-18T21:40:00+08:00"
+    },
+    "structure_model": {
+      "structure_model_id": "stm_Example01",
+      "material_id": "mat_Example01",
+      "kind": "crystalline",
+      "format": "cif",
+      "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "composition": {
+        "Zn": 4,
+        "O": 13,
+        "C": 24,
+        "H": 12
+      },
+      "density_g_cm3": 0.59,
+      "atom_count": 53,
+      "charge_state": "none",
+      "transformations": [],
+      "resource_uri": "pore://structures/stm_Example01",
+      "created_at": "2026-12-18T21:40:00+08:00"
+    },
+    "warnings": []
+  }
+}

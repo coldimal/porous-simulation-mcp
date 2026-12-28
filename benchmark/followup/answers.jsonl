@@ -1,0 +1,12 @@
+{"id": "F01", "answer": 0.07590634441087614, "unit": "1", "rtol": 0.001}
+{"id": "F02", "answer": 10.161752531363435, "unit": "1", "rtol": 0.001}
+{"id": "F03", "answer": "unavailable", "unit": "1", "rtol": 0}
+{"id": "F04", "answer": "unavailable", "unit": "1", "rtol": 0}
+{"id": "F05", "answer": 11.079136690647482, "unit": "1", "rtol": 0.001}
+{"id": "F06", "answer": "unavailable", "unit": "1", "rtol": 0}
+{"id": "F07", "answer": -14.630242488829154, "unit": "kJ/mol", "rtol": 0.001}
+{"id": "F08", "answer": -3.8327685850609727, "unit": "kJ/mol", "rtol": 0.001}
+{"id": "F09", "answer": -9.217886170156481, "unit": "kJ/mol", "rtol": 0.001}
+{"id": "F10", "answer": -1.1512189738520122, "unit": "kJ/mol", "rtol": 0.001}
+{"id": "F11", "answer": 15.879811019766546, "unit": "kJ/mol", "rtol": 0.001}
+{"id": "F12", "answer": 21.1726509843935, "unit": "kJ/mol", "rtol": 0.001}

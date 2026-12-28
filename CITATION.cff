@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Cite the software version and the PorousBench suite used, including the split and tool profile."
+title: "Porous Simulation MCP"
+type: software
+version: "1.0.0a3"
+date-released: 2026-12-27
+authors:
+  - name: "Porous Simulation MCP contributors"
+license: MIT
+keywords:
+  - MOF
+  - COF
+  - adsorption
+  - Model Context Protocol
+  - benchmark

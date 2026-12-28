@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.cif -text
+*.json -text
+*.jsonl -text
+*.csv -text

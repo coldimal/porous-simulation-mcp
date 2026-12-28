@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "calculation.json",
+  "title": "calculation",
+  "type": "object",
+  "properties": {
+    "calculation_id": {
+      "type": "string",
+      "pattern": "^cal_[A-Za-z0-9]{8,}$"
+    },
+    "calculation_type": {
+      "type": "string",
+      "enum": [
+        "structure_inspection",
+        "identification",
+        "pore_geometry",
+        "pore_surface_volume",
+        "pore_size_distribution",
+        "gcmc_isotherm",
+        "widom_henry",
+        "mixture_gcmc",
+        "isotherm_analysis",
+        "pxrd_simulation",
+        "diffusivity",
+        "structure_generation",
+        "relaxation",
+        "ml_prediction",
+        "screening",
+        "gcmc",
+        "void_fraction",
+        "assign_charges"
+      ]
+    },
+    "structure_model_id": {
+      "type": "string",
+      "pattern": "^stm_[A-Za-z0-9]{8,}$"
+    },
+    "isotherm_dataset_id": {
+      "type": "string",
+      "pattern": "^iso_[A-Za-z0-9]{8,}$"
+    },
+    "conditions": {
+      "$ref": "conditions.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "prepared",
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "provenance": {
+      "$ref": "provenance.json"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "calculation_id",
+    "calculation_type",
+    "status",
+    "provenance",
+    "created_at"
+  ],
+  "additionalProperties": false
+}

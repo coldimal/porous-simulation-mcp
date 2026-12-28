@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite the exact question hashes, split, model and tool profile."
+title: "PorousBench: MOF and COF numerical analysis and method selection"
+type: dataset
+version: "1.0"
+date-released: 2026-12-27
+authors:
+  - name: "Porous Simulation MCP contributors"
+license: CC-BY-4.0

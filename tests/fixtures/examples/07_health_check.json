@@ -1,0 +1,43 @@
+{
+  "tool": "health_check",
+  "request": {},
+  "response": {
+    "server_version": "0.1.0-draft",
+    "protocol_version": "0.2",
+    "mcp_spec_version": "2026-07-28",
+    "profiles_enabled": [
+      "core"
+    ],
+    "engines": [
+      {
+        "name": "zeopp",
+        "available": true,
+        "version": "0.4.7",
+        "backend": "local_cpu"
+      },
+      {
+        "name": "graspa",
+        "available": false,
+        "reason": "profile adsorption 未启用（示意）",
+        "backend": "local_gpu"
+      },
+      {
+        "name": "raspa3",
+        "available": false,
+        "reason": "profile adsorption 未启用（示意）；启用后本地 CPU 可用",
+        "backend": "local_cpu"
+      }
+    ],
+    "capabilities": {
+      "material_classes": [
+        "mof",
+        "cof"
+      ],
+      "async_jobs": false,
+      "prepared_job_ttl_hours": 24,
+      "structured_content_max_bytes": 262144,
+      "lazy_discovery": false
+    }
+  },
+  "protocol_version": "0.2"
+}

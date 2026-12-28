@@ -1,0 +1,120 @@
+{
+  "version": "1.4.1",
+  "structures": {
+    "stm_9efabebad348c9b80fe38155b2a403f0af324a6c99020820a6e609b57bbaae63": {
+      "material": "MOF-5",
+      "alias": "IRMOF-1",
+      "structure_source": "https://github.com/iRASPA/RASPA3/tree/v3.0.28/examples/non_basic/1_mc_adsorption_binary_mixture_co2_ch4_in_irmof_1",
+      "sha256": "e5d0b3d72445c15cd2ed02a36fa2fdf3d5d13f6c21441984475449d48d3f0ad2",
+      "formula": "Zn32 H96 C192 O104",
+      "sites": 424,
+      "coordination_within_2_55_A": [],
+      "identity": "source + expanded cell",
+      "model": "IRMOF-1",
+      "charge_scheme": "pseudo_atoms",
+      "risk": "该 CIF 的电荷列均为零。须单独核查有效位点电荷、活化、质量基准及采样。",
+      "reference": "https://depot-e.uqtr.ca/id/eprint/7974/1/031471868.pdf#page=101",
+      "scope": "static model only; no validated adsorption range",
+      "gases": [
+        "CO2",
+        "methane"
+      ],
+      "warning": {
+        "temperature_k": 294,
+        "pressure_pa": 690000,
+        "fractions": {
+          "CO2": 0.25,
+          "methane": 0.75
+        },
+        "observable": "excess mmol/g",
+        "risk": "仅供诊断或复现。12 Å、初始化 2000 和生产 5000 周期的三种子过量吸附排序与实验相反，不能定量预测。变更参数也须重新验证。依次核对样品、质量基准、He 空隙、力场、电荷及采样，原因未隔离。"
+      }
+    },
+    "stm_340db109a256f18fc5a9c387f4ef9c79e26e132f257ffe4e05e79996c3e93ff8": {
+      "material": "MOF-5",
+      "alias": "IRMOF-1",
+      "structure_source": "references/mof.cif",
+      "sha256": "2181500ed093c4ae507b359fb464c63ac42c5c601fe62eba1201f27baa08ff00",
+      "formula": "Zn32 H96 C192 O104",
+      "sites": 424,
+      "coordination_within_2_55_A": [],
+      "identity": "source + expanded cell",
+      "model": null,
+      "charge_scheme": null,
+      "risk": "同名结构的标签和电荷来源不同，需逐位点重新映射。",
+      "reference": null,
+      "scope": "static model only; no validated adsorption range",
+      "gases": []
+    },
+    "stm_0e354ca034f2b017a3f87e6872790717657c30d195272c1719315db320636850": {
+      "material": "HKUST-1",
+      "alias": "Cu-BTC",
+      "structure_source": "https://github.com/iRASPA/RASPA3/tree/v3.0.28/examples/basic/11_mc_adsorption_of_co2_in_cu_btc",
+      "sha256": "9d10fe490d6e1cebe384edaf10e9b493096d03cc38427776e57f8db11bb735ac",
+      "formula": "Cu48 H96 C288 O192",
+      "sites": 624,
+      "coordination_within_2_55_A": [],
+      "identity": "source + expanded cell",
+      "model": "Cu-BTC",
+      "charge_scheme": "cif",
+      "risk": "核实活化和开放铜位点。Cu-BTC 示例仅包含 CO2。其他气体须另配相容定义。",
+      "reference": null,
+      "scope": "static model only; no validated adsorption range",
+      "gases": [
+        "CO2"
+      ]
+    },
+    "stm_6023c4ddedfe1e0e47a5e29172ca040c748ee84684c79238e65905438c9480bc": {
+      "material": "ZIF-8",
+      "alias": "sod Zn(mIm)2",
+      "structure_source": "https://zenodo.org/api/records/15055758/files/CoREMOF2024DB_SI_20250204.zip/content#SI/CR/ASR/2011[Zn][sod]3[ASR]3.cif",
+      "sha256": "bdfc8b7cd79bd637d58e8a02b7f0a2478fa696380623f782af546f13d54cff69",
+      "formula": "Zn6 H60 C48 N24",
+      "sites": 138,
+      "coordination_within_2_55_A": [
+        "NNNN"
+      ],
+      "identity": "source topology + composition + coordination",
+      "model": null,
+      "charge_scheme": null,
+      "risk": "刚性孔口无法排除配体摆动和框架柔性。核查柔性或扩散实验证据，不能断言零扩散。",
+      "reference": "https://pubmed.ncbi.nlm.nih.gov/21553843/",
+      "scope": "static model only; no validated adsorption range",
+      "gases": []
+    },
+    "stm_d59f75396a987254e174274fd61ff9bce61b2ea6e26027f4e2c352c81fcb6a4e": {
+      "material": "UiO-66",
+      "alias": "Zr-fcu",
+      "structure_source": "https://zenodo.org/api/records/15055758/files/CoREMOF2024DB_SI_20250204.zip/content#SI/CR/ASR/2015[Zr][fcu]3[ASR]1.cif",
+      "sha256": "9414a51fbb116a53044ff90d6a81e1ead88c90b539624111413098f30aa5f741",
+      "formula": "Zr6 H28 C48 O32",
+      "sites": 114,
+      "coordination_within_2_55_A": [
+        "OOOOOOOO"
+      ],
+      "identity": "source topology + composition + coordination",
+      "model": null,
+      "charge_scheme": null,
+      "risk": "核实节点、缺失配体及电荷补偿，未知缺陷不能套用理想晶体参数。缺少同工况对照时，偏差方向和幅度均未知，不能断言系统性高估或低估。",
+      "reference": "https://doi.org/10.1039/C7TA11155J",
+      "scope": "static model only; no validated adsorption range",
+      "gases": []
+    },
+    "stm_4e661932acf5d15018cf32739e7e5c87c115d8ca3f0a9281812c5d83760d393e": {
+      "material": "COF-5",
+      "alias": "COF5",
+      "structure_source": "references/cof.cif",
+      "sha256": "09413dae70e1afbfea561cd68ca95e05bca403bd2e58affa3d2005573e2e7cce",
+      "formula": "B12 H48 C108 O24",
+      "sites": 192,
+      "coordination_within_2_55_A": [],
+      "identity": "source + expanded cell",
+      "model": null,
+      "charge_scheme": null,
+      "risk": "重复标签影响位点映射。核实堆积和双层晶胞，层间峰查 (002)，不能仅按最近角度匹配。",
+      "reference": null,
+      "scope": "static model only; no validated adsorption range",
+      "gases": []
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "tool": "adsorption_isotherm + submit_job",
+  "note": "数值与条件均为示意：CH4/298 K 只是本例任务显式给出的条件，不是协议预设的首批 profile（协议不预设任何气体/温度组合，见规范 §4.2/§9 第 10 项）。submit 必须经用户确认。engine 可选 graspa（GPU）|raspa3（CPU），省略时 server 按规范 §4.2 选择规则决定并写入 job；本例显式选 graspa，CPU 环境可改 raspa3 走同一流程。prepared 作业 24 h 过期（2026-12-20 拍板）：expires_at = prepared_at + 24 h，过期后 submit 返回 JOB_EXPIRED 并提示重新 prepare。重复 submit 幂等（2026-12-20 拍板）：同一 job 重复 submit 不重复执行、返回原 job 当前状态并标注 already_submitted: true；终态返回原 job 标注终态、重跑须重新 prepare，expired 仍 JOB_EXPIRED。示意模板仅补充截断半径 12 Å，不是默认参数。",
+  "prepare_request": {
+    "structure_model_id": "stm_Example01",
+    "conditions": {
+      "temperature_k": 298.0,
+      "adsorbates": [
+        {
+          "name": "CH4"
+        }
+      ]
+    },
+    "engine": "graspa",
+    "pressures": [
+      {
+        "value": 1000,
+        "unit": "Pa"
+      },
+      {
+        "value": 10000,
+        "unit": "Pa"
+      },
+      {
+        "value": 100000,
+        "unit": "Pa"
+      }
+    ],
+    "force_field": "example_force_field（示意，任务显式给出）",
+    "charge_scheme": "example_charge_scheme（示意，任务显式给出）",
+    "cycles": {
+      "equilibration": 10000,
+      "production": 20000
+    },
+    "template": {
+      "name": "example_user_template",
+      "version": "0.1.0"
+    }
+  },
+  "prepare_response": {
+    "job": {
+      "job_id": "job_Example01",
+      "calculation_id": "cal_Example03",
+      "engine": "graspa",
+      "state": "prepared",
+      "confirmation": {
+        "required": true,
+        "confirmed": false,
+        "summary": "示意任务，已展开模板 example_user_template 0.1.0。{\"structure_model_id\": \"stm_Example01\", \"conditions\": {\"temperature_k\": 298.0, \"adsorbates\": [{\"name\": \"CH4\"}]}, \"engine\": \"graspa\", \"pressures\": [{\"value\": 1000, \"unit\": \"Pa\"}, {\"value\": 10000, \"unit\": \"Pa\"}, {\"value\": 100000, \"unit\": \"Pa\"}], \"force_field\": \"example_force_field（示意，任务显式给出）\", \"charge_scheme\": \"example_charge_scheme（示意，任务显式给出）\", \"cycles\": {\"equilibration\": 10000, \"production\": 20000}, \"template\": {\"name\": \"example_user_template\", \"version\": \"0.1.0\"}, \"cutoff_angstrom\": 12}。本地 GPU，预计 3600 秒，确认期限 2026-12-19T21:40:00+08:00。"
+      },
+      "resources": {
+        "backend": "local_gpu",
+        "estimated_wall_time_s": 3600,
+        "gpu_required": true
+      },
+      "idempotency_key": "example-key-001",
+      "created_at": "2026-12-18T21:40:00+08:00",
+      "updated_at": "2026-12-18T21:40:00+08:00",
+      "prepared_at": "2026-12-18T21:40:00+08:00",
+      "expires_at": "2026-12-19T21:40:00+08:00"
+    }
+  },
+  "submit_request": {
+    "job_id": "job_Example01",
+    "confirmed": true
+  },
+  "submit_response": {
+    "job": {
+      "job_id": "job_Example01",
+      "calculation_id": "cal_Example03",
+      "engine": "graspa",
+      "state": "queued",
+      "confirmation": {
+        "required": true,
+        "confirmed": true,
+        "summary": "示意任务，已展开模板 example_user_template 0.1.0。{\"structure_model_id\": \"stm_Example01\", \"conditions\": {\"temperature_k\": 298.0, \"adsorbates\": [{\"name\": \"CH4\"}]}, \"engine\": \"graspa\", \"pressures\": [{\"value\": 1000, \"unit\": \"Pa\"}, {\"value\": 10000, \"unit\": \"Pa\"}, {\"value\": 100000, \"unit\": \"Pa\"}], \"force_field\": \"example_force_field（示意，任务显式给出）\", \"charge_scheme\": \"example_charge_scheme（示意，任务显式给出）\", \"cycles\": {\"equilibration\": 10000, \"production\": 20000}, \"template\": {\"name\": \"example_user_template\", \"version\": \"0.1.0\"}, \"cutoff_angstrom\": 12}。本地 GPU，预计 3600 秒，确认期限 2026-12-19T21:40:00+08:00。"
+      },
+      "resources": {
+        "backend": "local_gpu",
+        "estimated_wall_time_s": 3600,
+        "gpu_required": true
+      },
+      "idempotency_key": "example-key-001",
+      "created_at": "2026-12-18T21:40:00+08:00",
+      "updated_at": "2026-12-18T21:40:00+08:00",
+      "prepared_at": "2026-12-18T21:40:00+08:00"
+    },
+    "already_submitted": false
+  },
+  "duplicate_submit_response": {
+    "job": {
+      "job_id": "job_Example01",
+      "calculation_id": "cal_Example03",
+      "engine": "graspa",
+      "state": "queued",
+      "confirmation": {
+        "required": true,
+        "confirmed": true,
+        "summary": "示意任务，已展开模板 example_user_template 0.1.0。{\"structure_model_id\": \"stm_Example01\", \"conditions\": {\"temperature_k\": 298.0, \"adsorbates\": [{\"name\": \"CH4\"}]}, \"engine\": \"graspa\", \"pressures\": [{\"value\": 1000, \"unit\": \"Pa\"}, {\"value\": 10000, \"unit\": \"Pa\"}, {\"value\": 100000, \"unit\": \"Pa\"}], \"force_field\": \"example_force_field（示意，任务显式给出）\", \"charge_scheme\": \"example_charge_scheme（示意，任务显式给出）\", \"cycles\": {\"equilibration\": 10000, \"production\": 20000}, \"template\": {\"name\": \"example_user_template\", \"version\": \"0.1.0\"}, \"cutoff_angstrom\": 12}。本地 GPU，预计 3600 秒，确认期限 2026-12-19T21:40:00+08:00。"
+      },
+      "resources": {
+        "backend": "local_gpu",
+        "estimated_wall_time_s": 3600,
+        "gpu_required": true
+      },
+      "idempotency_key": "example-key-001",
+      "created_at": "2026-12-18T21:40:00+08:00",
+      "updated_at": "2026-12-18T21:40:00+08:00",
+      "prepared_at": "2026-12-18T21:40:00+08:00"
+    },
+    "already_submitted": true
+  }
+}

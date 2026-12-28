@@ -1,0 +1,26 @@
+{
+  "05001N2": {
+    "url": "https://github.com/danieleongari/CURATED-COFs/blob/fddfde12e43787755e99be9238058fba475ca048/cifs/05001N2.cif",
+    "sha256": "09413dae70e1afbfea561cd68ca95e05bca403bd2e58affa3d2005573e2e7cce"
+  },
+  "07010N3": {
+    "url": "https://github.com/danieleongari/CURATED-COFs/blob/fddfde12e43787755e99be9238058fba475ca048/cifs/07010N3.cif",
+    "sha256": "37808a6898666ad921c5888c01a8ea902cd95c037a529ac8a16da16188ec8deb"
+  },
+  "09000N3": {
+    "url": "https://github.com/danieleongari/CURATED-COFs/blob/fddfde12e43787755e99be9238058fba475ca048/cifs/09000N3.cif",
+    "sha256": "78f0d95d4f71acb93970193371b744b53caa17524ee81ec79fa6d8f0fe688167"
+  },
+  "11030N2": {
+    "url": "https://github.com/danieleongari/CURATED-COFs/blob/fddfde12e43787755e99be9238058fba475ca048/cifs/11030N2.cif",
+    "sha256": "4912f3d75596359c12a3d270ca313e1eef77b6f9a07990e358a1e8d0af685a95"
+  },
+  "12000N2": {
+    "url": "https://github.com/danieleongari/CURATED-COFs/blob/fddfde12e43787755e99be9238058fba475ca048/cifs/12000N2.cif",
+    "sha256": "b25249cfe67f8fad7ef590b95fb2bb3e3bde25e1091f55740d78a071601c24c8"
+  },
+  "P1-IRMOF-1": {
+    "url": "https://github.com/snurr-group/mofid/blob/f94d0f96a1a3ff2e7b278b58c76d5a39b3e43806/Resources/TestCIFs/P1-IRMOF-1.cif",
+    "sha256": "2181500ed093c4ae507b359fb464c63ac42c5c601fe62eba1201f27baa08ff00"
+  }
+}
