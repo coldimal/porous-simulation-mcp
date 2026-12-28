@@ -1,3 +1,4 @@
+# Launch the stdio service in Ubuntu WSL and forward the requested profiles.
 param([switch]$ValidationOnly, [switch]$Lazy, [switch]$Adsorption, [switch]$Analysis)
 $ErrorActionPreference = 'Stop'
 $serverOptions = @()
