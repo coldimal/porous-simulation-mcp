@@ -14,13 +14,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check bilingual READMEs, English file descriptions and repository links
+      - name: Check documentation
         run: python scripts/file_guide.py --check
       - name: Build and install the wheel
         run: |
           python -m pip wheel . --no-deps -w dist
           python -m pip install dist/*.whl pytest
           porous-mcp --help
+      - name: Check planning tasks
+        run: python -m benchmark.v2 --check
       - name: Offline paired scores
         run: |
           sha256sum -c benchmark/results/frozen.sha256
