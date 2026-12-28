@@ -1,6 +1,6 @@
 # Repository file guide
 
-Browse all 173 tracked files. Use Ctrl+F or ⌘F to find a filename, tool or physical quantity.
+Browse all 195 tracked files. Use Ctrl+F or ⌘F to find a filename, tool or physical quantity.
 
 To update this index, edit the English file descriptions in the relevant README, stage new files and run `python scripts/file_guide.py` from the repository root.
 
@@ -32,7 +32,7 @@ To update this index, edit the English file descriptions in the relevant README,
 | --- | --- |
 | [`CITATION.cff`](benchmark/CITATION.cff) | Provide the benchmark version and authorship for citation. |
 | [`LICENSE.md`](benchmark/LICENSE.md) | Define the attribution and reuse terms for original tasks, labels and records. |
-| [`README.md`](benchmark/README.md) | Reproduce DeepSeek scores and inspect individual tool calls and failures. |
+| [`README.md`](benchmark/README.md) | Replay DeepSeek results and inspect tool failures. |
 | [`RESULTS.md`](benchmark/RESULTS.md) | Review the original paired results, regressions, statistical conditions and costs. |
 | [`__init__.py`](benchmark/__init__.py) | Expose the benchmark commands through `python -m benchmark.<module>`. |
 | [`audit.py`](benchmark/audit.py) | Replay tool calls offline and check arguments, responses and final answers. |
@@ -98,12 +98,48 @@ To update this index, edit the English file descriptions in the relevant README,
 | [`predictions.jsonl`](benchmark/results/predictions.jsonl) | Keep both arms of the original evaluation, including tool calls and token usage. |
 | [`summary.json`](benchmark/results/summary.json) | Summarize accuracy by split and task, including paired gains and losses. |
 
+## benchmark/v2
+
+| File | Purpose |
+| --- | --- |
+| [`README.md`](benchmark/v2/README.md) | Grade task understanding, workflow order and parameter choices offline. |
+| [`REPORT.md`](benchmark/v2/REPORT.md) | Summarize the baseline, acceptance checks and deferred work. |
+| [`__main__.py`](benchmark/v2/__main__.py) | Export prompts, validate the catalog and grade JSONL submissions. |
+| [`cases.jsonl`](benchmark/v2/cases.jsonl) | Supply natural-language requests and case IDs only. |
+| [`catalog.py`](benchmark/v2/catalog.py) | Check schemas, references, scientific constraints and split isolation. |
+| [`legacy.sha256`](benchmark/v2/legacy.sha256) | Record the pre-change hashes of legacy data, source modules and schemas. |
+| [`method_context.jsonl`](benchmark/v2/method_context.jsonl) | Provide a method hint for the parameter control only. |
+| [`references.jsonl`](benchmark/v2/references.jsonl) | Link case IDs to scoring fields in the development catalog. |
+| [`scorers.py`](benchmark/v2/scorers.py) | Diagnose intent, workflow and parameter errors independently. |
+| [`selfcheck.py`](benchmark/v2/selfcheck.py) | Probe the scorers with synthetic valid and invalid plans. |
+| [`split_manifest.json`](benchmark/v2/split_manifest.json) | Track group membership and reserve empty training and test splits. |
+| [`vocabulary.json`](benchmark/v2/vocabulary.json) | List response labels without case mappings, pairings or step order. |
+
 ## datasets
 
 | File | Purpose |
 | --- | --- |
-| [`README.md`](datasets/README.md) | Look up sample paths, material classes and SHA-256 checksums. |
+| [`README.md`](datasets/README.md) | Browse reference structures and planning tasks. |
 | [`dataset.json`](datasets/dataset.json) | Map each reference sample to its material class, relative path and SHA-256 checksum. |
+
+## datasets/v2
+
+| File | Purpose |
+| --- | --- |
+| [`README.md`](datasets/v2/README.md) | Define planning tasks, workflow dependencies and parameter constraints. |
+| [`parameters.jsonl`](datasets/v2/parameters.jsonl) | Specify physical conditions, model choices, reasons and numerical bounds. |
+| [`provenance.jsonl`](datasets/v2/provenance.jsonl) | Identify each hypothetical material, original case, license and split group. |
+| [`tasks.jsonl`](datasets/v2/tasks.jsonl) | Map requests to intent, missing fields, outputs and scoring references. |
+| [`workflows.jsonl`](datasets/v2/workflows.jsonl) | Define acceptable methods, prerequisite edges, inputs and forbidden shortcuts. |
+
+## datasets/v2/schema
+
+| File | Purpose |
+| --- | --- |
+| [`parameter.json`](datasets/v2/schema/parameter.json) | Validate canonical units, physical domains and decision rules. |
+| [`structure.json`](datasets/v2/schema/structure.json) | Validate the provenance of a hypothetical material. |
+| [`task.json`](datasets/v2/schema/task.json) | Validate task metadata, goals and planning scope. |
+| [`workflow.json`](datasets/v2/schema/workflow.json) | Validate method routes and dependency pairs. |
 
 ## examples
 
@@ -303,6 +339,7 @@ To update this index, edit the English file descriptions in the relevant README,
 | [`test_analysis.py`](tests/test_analysis.py) | Test numerical tools, paired scoring and real stdio replay. |
 | [`test_contract.py`](tests/test_contract.py) | Check MCP negotiation, tool contracts, payload limits and validation-only jobs. |
 | [`test_grounding.py`](tests/test_grounding.py) | Check input binding, field extraction, transcription errors and single-request routing. |
+| [`test_planning.py`](tests/test_planning.py) | Exercise offline scoring, alternative workflows and invalid scientific inputs. |
 | [`test_recommendations.py`](tests/test_recommendations.py) | Verify that recommendations are read-only and flag conflicting evidence or cutoffs. |
 | [`test_science.py`](tests/test_science.py) | Test structure formats, occupancies, guests, stacking and reference structures. |
 | [`test_tasks.py`](tests/test_tasks.py) | Check model data, selectivity direction, heat signs, MSD fits and unresolved results. |
