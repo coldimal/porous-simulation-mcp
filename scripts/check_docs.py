@@ -1,13 +1,11 @@
-"""Compile GitHub's per-directory README tables into a searchable file guide."""
+"""Check local links and one English description per tracked file."""
 
-import argparse
 import re
 import subprocess
 from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDE = ROOT / "FILES.md"
 ROW = re.compile(r"^\| \[`[^`]+`\]\(([^)]+)\) \| (.+) \|$", re.MULTILINE)
 LINK = re.compile(r"\]\(([^)]+)\)")
 
@@ -27,10 +25,10 @@ def resolve(source, href):
     return path.relative_to(ROOT)
 
 
-def build(files):
-    entries = {}
+def check(files):
+    entries = set()
     for source in sorted(files):
-        if source.suffix != ".md" or source == Path(GUIDE.name):
+        if source.suffix != ".md":
             continue
         text = (ROOT / source).read_text(encoding="utf8")
         for href in LINK.findall(text):
@@ -53,46 +51,15 @@ def build(files):
             dest = resolve(source, href)
             if dest in entries or dest not in files:
                 raise ValueError(f"{source}: duplicate or missing file {href}")
-            # Keep descriptions readable without carrying relative links into the index.
-            entries[dest] = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", description)
-    missing = files - entries.keys()
+            entries.add(dest)
+    missing = files - entries
     if missing:
         raise ValueError(
             "Add README table rows for " + ", ".join(map(str, sorted(missing)))
         )
-    lines = [
-        "# Repository file guide",
-        "",
-        f"Browse all {len(entries)} tracked files. Use Ctrl+F or ⌘F to find a filename, tool or physical quantity.",
-        "",
-        "To update this index, edit the English file descriptions in the relevant README, stage new files and run `python scripts/file_guide.py` from the repository root.",
-    ]
-    parents = sorted(
-        {f.parent for f in files}, key=lambda p: (p != Path("."), p.as_posix())
-    )
-    for folder in parents:
-        title = "Repository root" if folder == Path(".") else folder.as_posix()
-        lines.extend(["", "## " + title, "", "| File | Purpose |", "| --- | --- |"])
-        for f in sorted(p for p in entries if p.parent == folder):
-            lines.append(f"| [`{f.name}`]({f.as_posix()}) | {entries[f]} |")
-    return "\n".join(lines) + "\n"
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--check", action="store_true", help="Fail if FILES.md is stale"
-    )
-    args = parser.parse_args()
-    files = inventory()
-    text = build(files)
-    if args.check:
-        if not GUIDE.exists() or GUIDE.read_text(encoding="utf8") != text:
-            raise SystemExit("Update FILES.md with python scripts/file_guide.py")
-    else:
-        GUIDE.write_text(text, encoding="utf8")
-    print(f"Indexed {len(files)} files")
 
 
 if __name__ == "__main__":
-    main()
+    files = inventory()
+    check(files)
+    print(f"Checked {len(files)} files")

@@ -5,7 +5,7 @@ import os, sys, hashlib, json, sqlite3, platform, subprocess, datetime
 from xml.etree import ElementTree
 from importlib.metadata import version, PackageNotFoundError
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(root / "src"))
 from porous.modules import engines as eng
 from porous.contracts import wrap, ref

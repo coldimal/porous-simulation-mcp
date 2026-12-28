@@ -3,7 +3,7 @@
 import json, subprocess, sys, shutil, time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 out = ROOT / "evidence" / sys.argv[1]
 out.mkdir(parents=True, exist_ok=True)
 if (out / ".porous").exists():

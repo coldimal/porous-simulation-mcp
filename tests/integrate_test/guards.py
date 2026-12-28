@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[2]
 out = Path(sys.argv[1])
 events = []
 prep = dict(

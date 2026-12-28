@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check documentation
-        run: python scripts/file_guide.py --check
+        run: python scripts/check_docs.py
       - name: Build and install the wheel
         run: |
           python -m pip wheel . --no-deps -w dist
