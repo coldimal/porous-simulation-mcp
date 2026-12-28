@@ -2,6 +2,14 @@
 
 在 WSL 项目根使用已安装依赖的 Python 3.12+。示例通过 ADK 的 `McpToolset` 连接标准 stdio 服务，无需模型密钥。原有核心工具用 `python examples/google-adk/checkresult.py evidence/core-adk.json` 复验，输出文件已存在时会被覆盖。
 
+## 示例文件
+
+| 文件或目录 | 用途 |
+| --- | --- |
+| [`checkresult.py`](checkresult.py) | 用 ADK 连接服务并检查核心工具调用、可见工具和声明大小，输出核对记录。 |
+| [`adsorption.py`](adsorption.py) | 使用本地 RASPA3 示例检查吸附计划。真实执行需显式给出 `--confirm-example`。 |
+| [`strus/`](strus/README.md) | 说明示例从哪里读取 MOF 和 COF，以及如何保留原始输入。 |
+
 ## 先查询工作流
 
 启用 `--adsorption` 后，向 `recommend_workflow` 发送已知条件。仅有目标时也可查询。例如用户只说比较两种气体吸附偏好，先传 `{"goal":"separation","gases":["CO2","CH4"]}`。待用户明确是无限稀释、混合平衡或扩散后再查对应路线。
