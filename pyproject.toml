@@ -1,5 +1,4 @@
-# Package the MCP server and scientific data. The DeepSeek client uses the benchmark extra.
-# Install the server with pip install . or include the optional client with pip install ".[benchmark]".
+# Use .[benchmark] for the live client. Offline planning needs only jsonschema.
 [build-system]
 requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
