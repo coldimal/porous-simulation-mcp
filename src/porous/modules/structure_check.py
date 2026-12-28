@@ -1,3 +1,5 @@
+"""Register, inspect and identify structures while retaining the original input and derived models."""
+
 import base64
 import binascii
 import re

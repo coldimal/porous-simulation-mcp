@@ -1,3 +1,5 @@
+"""Simulate powder diffraction for a specified wavelength and angular range and retain peak provenance."""
+
 from porous.modules import engines as eng
 from porous.modules.engines import require
 from porous.modules.util.common import LIMIT, size

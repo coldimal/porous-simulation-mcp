@@ -1,3 +1,5 @@
+"""Store pore metrics and distributions with their probe settings and structure policy."""
+
 from porous.modules import engines as eng
 from porous.modules.util.common import LIMIT, size
 
