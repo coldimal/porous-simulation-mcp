@@ -1,3 +1,4 @@
+# Keep local structures, credentials, model billing records and build artifacts out of Git.
 /.local-archive/
 /evidence/
 /workspace/
