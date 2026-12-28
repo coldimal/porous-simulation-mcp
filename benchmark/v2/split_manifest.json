@@ -1,0 +1,31 @@
+{
+  "version": "2.0-dev",
+  "dev": {
+    "V2-01": "dev-geometry",
+    "V2-02": "dev-geometry",
+    "V2-03": "dev-geometry",
+    "V2-04": "dev-geometry",
+    "V2-05": "dev-pure",
+    "V2-06": "dev-pure",
+    "V2-07": "dev-pure",
+    "V2-08": "dev-pure",
+    "V2-09": "dev-mixture",
+    "V2-10": "dev-mixture",
+    "V2-11": "dev-mixture",
+    "V2-12": "dev-mixture",
+    "V2-13": "dev-henry",
+    "V2-14": "dev-henry",
+    "V2-15": "dev-henry",
+    "V2-16": "dev-henry",
+    "V2-17": "dev-capacity",
+    "V2-18": "dev-capacity",
+    "V2-19": "dev-capacity",
+    "V2-20": "dev-capacity",
+    "V2-21": "dev-diffusion",
+    "V2-22": "dev-diffusion",
+    "V2-23": "dev-diffusion",
+    "V2-24": "dev-diffusion"
+  },
+  "train": {},
+  "test": {}
+}
