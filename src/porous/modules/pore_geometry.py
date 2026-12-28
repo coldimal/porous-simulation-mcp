@@ -1,4 +1,7 @@
-"""Store pore metrics and distributions with their probe settings and structure policy."""
+"""Store pore metrics and distributions with their probe settings and structure policy.
+
+Read the distribution resource for histogram rows omitted from the inline response.
+"""
 
 from porous.modules import engines as eng
 from porous.modules.util.common import LIMIT, size

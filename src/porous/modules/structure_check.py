@@ -1,4 +1,7 @@
-"""Register, inspect and identify structures while retaining the original input and derived models."""
+"""Register, inspect and identify structures while retaining the original input and derived models.
+
+Use the derived structure ID for subsequent checks after curation.
+"""
 
 import base64
 import binascii

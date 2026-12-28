@@ -1,4 +1,7 @@
-"""Simulate powder diffraction for a specified wavelength and angular range and retain peak provenance."""
+"""Simulate powder diffraction for a specified wavelength and angular range and retain peak provenance.
+
+Supply a wavelength in angstroms and an increasing two-theta range in degrees.
+"""
 
 from porous.modules import engines as eng
 from porous.modules.engines import require
