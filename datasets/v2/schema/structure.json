@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "structure",
+  "type": "object",
+  "properties": {
+    "structure_ref": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "license": {
+      "enum": [
+        "CC-BY-4.0"
+      ]
+    },
+    "group_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "kind": {
+      "enum": [
+        "hypothetical"
+      ]
+    },
+    "version": {
+      "enum": [
+        "2.0-dev"
+      ]
+    },
+    "material_class": {
+      "enum": [
+        "MOF",
+        "COF"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "structure_ref",
+    "source",
+    "license",
+    "group_id",
+    "kind",
+    "version",
+    "material_class"
+  ]
+}

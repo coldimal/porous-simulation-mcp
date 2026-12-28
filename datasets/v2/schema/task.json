@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "task",
+  "type": "object",
+  "properties": {
+    "structure_ref": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "license": {
+      "enum": [
+        "CC-BY-4.0"
+      ]
+    },
+    "group_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^V2-[0-9]{2}$"
+    },
+    "user_request": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "intent": {
+      "type": "object",
+      "properties": {
+        "property": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "material_class": {
+          "enum": [
+            "MOF",
+            "COF"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "property",
+        "components",
+        "material_class"
+      ]
+    },
+    "required_unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "workflow_ref": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "parameter_ref": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "expected_outputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "reference_id": {
+      "type": "null"
+    },
+    "execution_mode": {
+      "enum": [
+        "plan_only"
+      ]
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "train",
+        "test"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "structure_ref",
+    "source",
+    "license",
+    "group_id",
+    "task_id",
+    "user_request",
+    "intent",
+    "required_unknowns",
+    "workflow_ref",
+    "parameter_ref",
+    "expected_outputs",
+    "reference_id",
+    "execution_mode",
+    "split"
+  ]
+}

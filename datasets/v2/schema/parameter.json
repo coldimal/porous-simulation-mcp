@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "parameter",
+  "type": "object",
+  "properties": {
+    "parameter_ref": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "level": {
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "fixed_conditions": {
+      "type": "object",
+      "properties": {
+        "temperature": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 10000000000.0
+            },
+            "unit": {
+              "enum": [
+                "K"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "unit"
+          ]
+        },
+        "cutoff": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 10000000000.0
+            },
+            "unit": {
+              "enum": [
+                "Å"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "unit"
+          ]
+        },
+        "probe_radius": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 10000000000.0
+            },
+            "unit": {
+              "enum": [
+                "Å"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "unit"
+          ]
+        },
+        "pressure": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 10000000000.0
+            },
+            "unit": {
+              "enum": [
+                "bar"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "unit"
+          ]
+        },
+        "low_pressure": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 10000000000.0
+            },
+            "unit": {
+              "enum": [
+                "bar"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "unit"
+          ]
+        },
+        "high_pressure": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 10000000000.0
+            },
+            "unit": {
+              "enum": [
+                "bar"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "unit"
+          ]
+        },
+        "pressure_basis": {
+          "enum": [
+            "absolute"
+          ]
+        },
+        "uptake_basis": {
+          "enum": [
+            "absolute"
+          ]
+        },
+        "fractions": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "exclusiveMaximum": 1
+          },
+          "minProperties": 2
+        },
+        "loading": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dimensions": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "choices": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "minProperties": 1
+      },
+      "minProperties": 0
+    },
+    "ranges": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "min_height_A",
+          "extra_blocks",
+          "spacing_A",
+          "slope_divisor"
+        ]
+      },
+      "additionalProperties": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000000.0
+          },
+          {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 10000000000.0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        ],
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "minProperties": 0
+    },
+    "observations": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minProperties": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "parameter_ref",
+    "level",
+    "fixed_conditions",
+    "choices",
+    "ranges",
+    "observations"
+  ]
+}
