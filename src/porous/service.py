@@ -1,3 +1,5 @@
+"""Assemble the enabled tools and validate requests and structured results for one workspace."""
+
 import sqlite3
 import sys
 import time

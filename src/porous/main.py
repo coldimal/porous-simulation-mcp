@@ -1,3 +1,5 @@
+"""Parse service profiles and stream JSON-RPC requests between stdin and the MCP dispatcher."""
+
 import argparse
 import json
 import sys

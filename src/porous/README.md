@@ -1,20 +1,31 @@
-# 源码导航
+# porous 服务包
 
-根入口 `server.py` → [stdio](main.py) → [JSON-RPC](init_mcp.py) → [服务组装](service.py)。默认核心接口与验证服务使用 [contracts.py](contracts.py)，吸附接口单独加载，避免占用默认工具列表。项目协议 v0.3 的领域 Schema 位于 [schemas](schemas)。
+## 服务如何响应请求
 
-| 模块 | 主要职责与入口 |
+[启动](main.py) → [接收 JSON-RPC](init_mcp.py) → [选择实现](service.py) → [计算](modules/README.md) → [生成结果摘要](modules/util/summary.py)。
+
+| 文件或目录 | 用途 |
 | --- | --- |
-| 决策与知识 | [引擎与模型发现](modules/catalog.py)、[健康检查](modules/health.py) |
-| 工作流推荐 | [只读入口](modules/recommend_workflow.py)、[目标与分支](workflows/recommendation.py)、[证据索引](data/recommendations.json)、[准备与提交复核](workflows/scientific_review.py) |
-| 结构准备 | [注册、核查与身份](modules/structure_check.py)、[PXRD](modules/pxrd.py)、[电荷与超胞](modules/charges.py)、[独立结构进程](modules/structure_worker.py) |
-| 孔几何 | [三项孔分析](modules/pore_geometry.py)，复用 [外部程序适配器](modules/engines.py) |
-| 力场与分子 | [刚性分子、LJ 模型及氦探针](modules/forcefield.py) |
-| 输入生成与校验 | [吸附工具契约](modules/registry.py)、[模板展开与输入快照](modules/gcmc.py) |
-| 执行 | [准备、确认和取消](modules/util/comm.py)、[独立进程](modules/util/worker.py)、[隔离计数器](modules/util/validation.py) |
-| 数值后处理 | [四项只读计算](modules/analysis.py)，由 --analysis 开启，无需第三方引擎 |
-| 结果分析 | [文本解析和交叉核对](modules/import_raspa3_output.py)、[等温线与工作容量](workflows/isotherm.py)、[文本摘要](modules/util/summary.py) |
-| 服务与对象 | [SQLite 和资源](modules/util/store.py)、[公共校验与序列化](modules/util/common.py)、[环境探测](env.py) |
+| [`main.py`](main.py) | 解析工作区与功能开关，启动逐行读取请求的 stdio 循环。 |
+| [`init_mcp.py`](init_mcp.py) | 处理协议初始化、工具发现与调用、资源读取和提示词请求。 |
+| [`service.py`](service.py) | 组装 `App`，按启动配置注册工具，校验请求并返回结构化结果或错误。 |
+| [`server.py`](server.py) | 兼容 `python -m porous.server` 以及旧版 Python 导入路径。 |
+| [`contracts.py`](contracts.py) | 定义核心工具与隔离验证工具的输入、输出及公用字段。 |
+| [`env.py`](env.py) | 从环境变量和已安装程序定位 Zeo++、MOFid 与结构处理器。 |
+| [`__init__.py`](__init__.py) | 提供服务版本号，供初始化和结果溯源使用。 |
 
-运行 `python -m porous.server` 时在项目根设置 `PYTHONPATH=src`。直接运行根入口无需此步骤。
 
-[工具注册表](modules/registry.py) 组装独立任务。[混合气](modules/mixture.py)、[Henry](modules/henry.py)、[自扩散](modules/diffusion.py) 各自提供参数、校验、输入生成和解析。单点 [GCMC](modules/gcmc.py) 与 [He 空隙率](modules/void_fraction.py) 支持[等温线](workflows/isotherm.py)。[绘图](modules/visualize.py) 只读已存数据。中英文提示由 [prompt.py](prompt.py) 集中维护。
+## 模型与科学工具
+
+| 文件或目录 | 用途 |
+| --- | --- |
+| [`modules/`](modules/README.md) | 逐项查找结构、孔性质、吸附和扩散算法，以及任务执行组件。 |
+| [`workflows/`](workflows/README.md) | 组合科研步骤，审查参数风险，汇总等温线与工作容量。 |
+| [`schemas/`](schemas/README.md) | 查阅材料、计算、作业和结果等 JSON 对象的字段及约束。 |
+| [`data/`](data/README.md) | 查阅随包模型、分子定义、哈希和推荐依据。 |
+| [`prompt.py`](prompt.py) | 维护中英文 Agent 指令和 MCP 可发现的提示词。 |
+| [`adk_guard.py`](adk_guard.py) | 检查 ADK 当前轮次是否擅自改变用户指定的孔径分布分辨率。 |
+| [`grounding.py`](grounding.py) | 将带标签的测量值绑定到只读操作，挑选返回字段并保留单位。 |
+| [`manuals.json`](manuals.json) | 记录外部程序的文档来源、版本和授权线索。当前安装版本由健康检查读取。 |
+
+运行已安装的 `porous-mcp` 或仓库根目录的 `python server.py`。二者使用同一个命令行入口。
