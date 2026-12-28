@@ -79,6 +79,10 @@ For heat, evaluate R times the log ratio of cold to hot Henry coefficients divid
 
 See [license and attribution](LICENSE.md) and [citation metadata](CITATION.cff).
 
+### Open questions
+
+In a separate exploratory run, DeepSeek Flash passed 10/14 self-contained questions both without tools and with access to eight read-only operations. On two questions requiring local files the scores were 0/2 and 1/2. There was one attempt per condition. Preliminary grading checked the result, judgment and consistency. Only aggregate scores are available.
+
 ## 中文
 
 PorousBench 1.0 用于评估 MOF 和 COF 研究中的数值后处理与方法选择。每道题都提供作答所需的数据。原始配对实验的两组使用同一系统指令和题面。[结果报告](RESULTS.md) 保留退步题和独立诊断题。
@@ -155,6 +159,10 @@ python -m benchmark.score local-results/followup.jsonl
 - 按问题划分开发与测试集，两者共享结构和模板。公开来源可能进入预训练，测试标签公开可查。不能据此推断盲测泛化、自主模拟能力或力场准确性。未使用私人迁移学习数据。
 
 [授权](LICENSE.md) · [引用](CITATION.cff)
+
+### 开放题
+
+单独的探索性测试中，DeepSeek Flash 在 14 道题面充分的题上，无工具组与开放 8 个只读工具组均通过 10 题。需要本地文件的两题分别通过 0 题和 1 题。每种条件各尝试一次，按结果、判断和表述一致性初评，仅提供汇总成绩。
 
 ## File guide
 
