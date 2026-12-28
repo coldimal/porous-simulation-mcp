@@ -1,4 +1,6 @@
-"""Local stdio entry point for a source checkout."""
+"""Run the local MCP server from a checkout without installing the package.
+
+Use python server.py --workspace PATH. Profile selection lives in porous.main."""
 from pathlib import Path
 import sys
 
