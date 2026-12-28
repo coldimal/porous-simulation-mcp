@@ -4,6 +4,8 @@
 
 ## English
 
+Use these files for structure checks. The [planning tasks](../datasets/v2/README.md) use hypothetical materials.
+
 The two original CIFs were retrieved on 2026-12-20. Only the material class is visible in each filename. The server receives the structure and class hint without reference labels. No solvents, occupancies or coordinates were edited. Initial checks found no isolated components or disorder, but neither file contains complete explicit charges.
 
 | Sample | Source | Original SHA-256 |
@@ -19,6 +21,8 @@ The two original CIFs were retrieved on 2026-12-20. Only the material class is v
 - Hash original bytes for source integrity. Deduplication uses the format name, a newline and trimmed text after BOM removal and CRLF normalization. The calculation CIF has its own input hash.
 
 ## 中文
+
+本目录的 CIF 用于结构核验。[规划题](../datasets/v2/README.md#中文) 使用假设材料。
 
 2026-12-20 取得。文件名只标记材料大类。运行时传入 CIF 和类别提示，标识、拓扑、层间距及核对值均留在服务外。文件逐字节保留，未删溶剂、挑占位或做几何优化。两例核查均未报告游离组分或无序，均缺少完整显式电荷。
 
