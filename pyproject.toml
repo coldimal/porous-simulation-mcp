@@ -30,4 +30,4 @@ pythonpath = ["src"]
 testpaths = ["tests"]
 
 [tool.setuptools.package-data]
-porous = ["schemas/*.json", "manuals.json", "data/*.json", "data/*.md", "data/*/*/*.json"]
+porous = ["schemas/*.json", "manuals.json", "data/*.json", "data/*.md", "data/molecules/*.json", "data/forcefields/*/*.json"]

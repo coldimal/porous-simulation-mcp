@@ -13,6 +13,7 @@ from porous.service import App
 def test_packaged(monkeypatch, tmp_path):
     monkeypatch.setenv("RASPA3_DATA", str(tmp_path))
     models = catalog.manifest()
+    assert catalog.packaged("Cu-BTC", "CO2.json") == catalog.packaged("IRMOF-1", "CO2.json")
     for name, m in models.items():
         for f in m["files"]:
             assert catalog.packaged(name, f).is_file()

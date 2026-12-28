@@ -12,7 +12,7 @@
         "sha256": "5b05482d6ba4344ad582c610c55c7c84d28b6e86bf9410bfc026b563e72d6f86"
       },
       "CO2.json": {
-        "file": "molecules/Cu-BTC/CO2.json",
+        "file": "molecules/CO2.json",
         "sha256": "638a0b931b9d4dcaa3b776f4fcb322a379e2f52f0ed4133afa760e02d2820f68"
       }
     }
@@ -30,11 +30,11 @@
         "sha256": "434a3866cf195b0df3ef73a15a9799d5ae820eb94941ba1aa8e36d54e025ee97"
       },
       "CO2.json": {
-        "file": "molecules/IRMOF-1/CO2.json",
+        "file": "molecules/CO2.json",
         "sha256": "638a0b931b9d4dcaa3b776f4fcb322a379e2f52f0ed4133afa760e02d2820f68"
       },
       "methane.json": {
-        "file": "molecules/IRMOF-1/methane.json",
+        "file": "molecules/methane.json",
         "sha256": "3d15c750c71032a23977f607486eb93679485b66e3af286993efd5760fd17188"
       }
     }

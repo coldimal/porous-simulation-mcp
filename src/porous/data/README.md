@@ -16,6 +16,8 @@ Match the framework and molecule definitions in the manifest. Verify site types,
 | --- | --- |
 | [`manifest.json`](manifest.json) | Map each RASPA3 example to its sources, units, mixing rule, file paths and checksums. |
 | [`recommendations.json`](recommendations.json) | Link structure versions to scientific evidence, parameter choices and applicability warnings. |
-| [`forcefields/`](forcefields/README.md) | Locate framework atom types and force field parameters. |
-| [`molecules/`](molecules/README.md) | Locate gas models by framework and species. |
 | [`LICENSE.md`](LICENSE.md) | Preserve attribution and licensing for bundled RASPA3 data. |
+| [`forcefields/Cu-BTC/force_field.json`](forcefields/Cu-BTC/force_field.json) | Define interactions for the Cu-BTC CO₂ example. |
+| [`forcefields/IRMOF-1/force_field.json`](forcefields/IRMOF-1/force_field.json) | Define interactions for the IRMOF-1 mixture. |
+| [`molecules/CO2.json`](molecules/CO2.json) | Share the identical CO₂ site model across Cu-BTC and IRMOF-1. |
+| [`molecules/methane.json`](molecules/methane.json) | Supply methane sites for the IRMOF-1 mixture. |
