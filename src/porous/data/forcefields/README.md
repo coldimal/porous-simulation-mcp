@@ -1,8 +1,18 @@
-# 框架力场
+# Framework force fields · 框架力场
+
+[English](#english) · [中文](#中文) · [File guide](#file-guide)
+
+## English
+
+Match each directory to its [manifest entry](../manifest.json). Check framework and gas sites before running [validation](../../modules/forcefield.py).
+
+## 中文
 
 每个子目录对应 [模型清单](../manifest.json) 中的一个条目。先核对结构位点和分子位点，再使用 [力场检查](../../modules/forcefield.py)。
 
-| 文件或目录 | 用途 |
+## File guide
+
+| File or directory | Purpose |
 | --- | --- |
-| [`Cu-BTC/force_field.json`](Cu-BTC/force_field.json) | Cu-BTC 示例中的位点类型、非键相互作用与混合规则，配套 CO₂ 模型。 |
-| [`IRMOF-1/force_field.json`](IRMOF-1/force_field.json) | IRMOF-1 示例中的位点类型、非键相互作用与混合规则，配套 CO₂ 和甲烷模型。 |
+| [`Cu-BTC/force_field.json`](Cu-BTC/force_field.json) | Define atom types, nonbonded interactions and mixing rules for the Cu-BTC CO₂ example. |
+| [`IRMOF-1/force_field.json`](IRMOF-1/force_field.json) | Define atom types, nonbonded interactions and mixing rules for the IRMOF-1 CO₂ and methane example. |
