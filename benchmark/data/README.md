@@ -1,10 +1,20 @@
-# 主评测题面与答案
+# Main questions and keys · 主评测题面与答案
+
+[English](#english) · [中文](#中文) · [File guide](#file-guide)
+
+## English
+
+Keep the eight development questions separate from the 32 test questions. Show only the prompt to the model. Join the answer key by ID after inference.
+
+## 中文
 
 主集包括 8 道开发题和 32 道测试题。对模型只提供题面，核对答案时再按题号关联参考值。
 
-| 文件或目录 | 用途 |
+## File guide
+
+| File or directory | Purpose |
 | --- | --- |
-| [`questions.jsonl`](questions.jsonl) | 逐题保存题号、划分、研究任务、已知条件和自然语言问题。 |
-| [`answers.jsonl`](answers.jsonl) | 记录参考答案、单位和误差容限，只供评分使用。 |
-| [`cells.json`](cells.json) | 给出晶胞数据来源和文件摘要，用于追溯结构版本。 |
-| [`tools.json`](tools.json) | 保留原版实验向模型开放的工具定义，供兼容模式重放。 |
+| [`questions.jsonl`](questions.jsonl) | Store each prompt with its ID, split, task, inputs, material family, source and requested unit. |
+| [`answers.jsonl`](answers.jsonl) | Supply reference answers, units and tolerances for scoring only. |
+| [`cells.json`](cells.json) | Trace public lattice parameters to versioned structures and checksums. |
+| [`tools.json`](tools.json) | Preserve the original tool definitions for compatibility replay. |

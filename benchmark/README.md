@@ -1,45 +1,16 @@
 # PorousBench 1.0
 
+[English](#english) · [中文](#中文) · [File guide](#file-guide)
+
+## English
+
 A compact, open benchmark for numerical postprocessing and method selection in metal–organic framework (MOF) and covalent organic framework (COF) research. An item provides the numbers needed to solve it. The same system instruction and problem are used with and without MCP access. The [results report](RESULTS.md) includes regressions and an independent set of diagnostic prompts.
 
-## 按任务查文件
-
-只看结果可从 [原始配对实验](RESULTS.md) 或 [直接读取字段的复测](grounded/README.md) 开始。`run.py` 和 `ground.py` 的在线模式会向 DeepSeek 发送请求。评分和重放不需要模型密钥。
-
-### 题目与成绩
-
-| 文件或目录 | 用途 |
-| --- | --- |
-| [`data/`](data/README.md) | 主评测的输入、参考答案、晶胞来源与工具定义。 |
-| [`results/`](results/README.md) | 原接口主评测的逐题记录、汇总和校验清单。 |
-| [`followup/`](followup/README.md) | 专门检查组分方向和吸附热符号的 12 道诊断题。 |
-| [`grounded/`](grounded/README.md) | 对照路由初试与修订后按字段直接交付的结果。 |
-| [`engineering/`](engineering/README.md) | 查看实际引擎计算和直接复算的对照，单独统计。 |
-| [`RESULTS.md`](RESULTS.md) | 解释原版 DeepSeek 对照、回退题目、统计条件和费用。 |
-
-
-### 运行和复现
-
-| 文件或目录 | 用途 |
-| --- | --- |
-| [`run.py`](run.py) | 启动只读 MCP 客户端，按固定顺序比较无工具与允许模型选工具的回答。 |
-| [`ground.py`](ground.py) | 从有标签的数据绑定参数，由 DeepSeek 选择操作，直接提取结果。支持单题与成套评测。 |
-| [`provider.py`](provider.py) | 向 DeepSeek 发送请求，过滤敏感内容，预留预算并记录用量。 |
-| [`reference.py`](reference.py) | 使用标准库直接计算参考值，并给出方法题的参考标签。 |
-| [`score.py`](score.py) | 离线校验题号和答案类型，按划分与题型计算配对成绩。 |
-| [`compare.py`](compare.py) | 比较同一模型两次完整配对运行的正确性与开销。 |
-| [`audit.py`](audit.py) | 重放原始工具调用，核对参数、返回值和最终回答。 |
-| [`verify_ground.py`](verify_ground.py) | 重建操作选项，复核参数绑定、基线来源、工具结果及交付字段。 |
-| [`submission.py`](submission.py) | 导出指定划分的题面，或给外部模型提交的单组答案评分。 |
-| [`__init__.py`](__init__.py) | 使评测程序可以通过 `python -m benchmark.<模块名>` 运行。 |
-| [`CITATION.cff`](CITATION.cff) | 描述 PorousBench 的名称、版本和署名，供引用基准时使用。 |
-| [`LICENSE.md`](LICENSE.md) | 说明原创题目、标注和示例记录的授权边界。 |
-
-## Direct scientific results
+### Direct scientific results
 
 See [labelled input binding and result verification](grounded/README.md) for new paired DeepSeek Flash runs. This is a separate, more constrained workflow. Its end-to-end scores include deterministic extraction of measurements and the selected output field.
 
-## Reproduce without an account
+### Reproduce without an account
 
 Run from the distribution root with Python 3.12+. The scorer requires only the standard library. No package installation, model API, simulation engine or network is needed.
 
@@ -53,7 +24,7 @@ python -m benchmark.score benchmark/followup/predictions.jsonl
 
 The primary metric is `groups.test`, the number correct on 32 fixed problems. The eight development items are reported separately. The 12 follow-up items are diagnostics. Do not pool them. The [historical L3 archive](engineering/README.md) measures engine repeatability in a different experiment.
 
-## Evaluate another model
+### Evaluate another model
 
 ```bash
 mkdir -p local-results
@@ -65,7 +36,7 @@ python -m benchmark.submission --split test --grade local-results/answers.jsonl
 
 Feed only `prompt` to the candidate with the exact `SYSTEM` instruction in [run.py](run.py). Store the returned answer with the matching ID. File format is UTF-8 JSON Lines with keys `id` and `answer`. A format example with a dummy prediction is `{"id":"P02","answer":0.0}`. Arrays of integers and string labels are also accepted where requested. Record invalid answers as null. Missing, duplicate or additional IDs invalidate the submission. Report the model, date, system prompt, tools and schema hashes, trial count, token limits, inference cost and any interventions. Do not tune on the reported test items.
 
-## Optional live paired run
+### Optional live paired run
 
 The live client uses Linux or WSL, a separate stdio server, a temporary workspace and the DeepSeek API. Install the repository, set `DEEPSEEK_API_KEY` in your shell or secret manager and review [provider.py](provider.py). These commands incur charges. Never put keys in a submission.
 
@@ -82,7 +53,7 @@ python -m benchmark.score local-results/followup.jsonl
 
 Each output has a separate locked `.ledger` file. The example limit is per output, based on 2 CNY per million input tokens and 8 per million output tokens, treating cache hits as misses. Check provider rates before rerunning. The script reserves a conservative amount before each request and stops on a pending charge. Retain both files to resume completed pairs. A provider-side model alias can change and live reruns can differ.
 
-## Dataset card
+### Dataset card
 
 | Task | Dev | Test | Reference and output |
 | --- | ---: | ---: | --- |
@@ -99,7 +70,7 @@ Each output has a separate locked `.ledger` file. The example limit is per outpu
 
 For heat, evaluate R times the log ratio of cold to hot Henry coefficients divided by the difference of inverse temperatures. Preserve the sign. Reject unresolved intervals. For diffusion retain at least eight lags with at least 30 time origins each. Fit total MSD with a free intercept, divide the slope by six and convert Å²/ps to m²/s. The log-slope, fit and endpoint checks in each prompt are operational screening criteria. They do not establish convergence or agreement with experiment.
 
-## Origins, limitations and reuse
+### Origins, limitations and reuse
 
 - Ten problems use [six public unit cells with versioned links and checksums](data/cells.json) from [CURATED-COFs](https://doi.org/10.1021/acscentsci.9b00619) and [MOFid](https://github.com/snurr-group/mofid). Only scalar lattice parameters enter the questions.
 - Eight use IRMOF-1 RASPA3 3.0.28 simulation outputs. P15–P17 use L322–L324 at seed 12346. P21–P22 use the cold/hot points of the first L327–L328 seed group. P27–P29 use L329 replicas 12345–12347, with MSD rounded to six decimal places. See [numerical extract](engineering/values.csv). These values describe simulations, not experimental measurements.
@@ -107,3 +78,110 @@ For heat, evaluate R times the log ratio of cold to hot Henry coefficients divid
 - Development and test splits are by question, with shared structures and templates. Public sources may occur in model pretraining. Test labels are open for audit. This suite cannot establish blind generalization, autonomous simulation ability, or scientific validity of a force field. No private transfer-learning data were used.
 
 See [license and attribution](LICENSE.md) and [citation metadata](CITATION.cff).
+
+## 中文
+
+PorousBench 1.0 用于评估 MOF 和 COF 研究中的数值后处理与方法选择。每道题都提供作答所需的数据。原始配对实验的两组使用同一系统指令和题面。[结果报告](RESULTS.md) 保留退步题和独立诊断题。
+
+### 直接读取科学结果
+
+[参数绑定复测](grounded/README.md) 另行评估受约束的流程。端到端分数包含程序提取测量值和读取指定字段的贡献，不能与自由选工具的成绩混用。
+
+### 无账号复现
+
+在仓库或独立包根目录使用 Python 3.12+。离线评分只需标准库，无需安装服务、连接网络或调用模型和模拟引擎。
+
+```bash
+sha256sum -c benchmark/results/frozen.sha256
+sha256sum -c benchmark/followup/frozen.sha256
+python -m benchmark.reference
+python -m benchmark.score
+python -m benchmark.score benchmark/followup/predictions.jsonl
+```
+
+主指标 `groups.test` 统计 32 道固定测试题。8 道开发题与 12 道诊断题分别报告。[L3 引擎复算](engineering/README.md) 另行检查计算的可重复性。
+
+### 评测其他模型
+
+```bash
+mkdir -p local-results
+python -m benchmark.submission --split dev --export > local-results/dev.jsonl
+python -m benchmark.submission --split test --export > local-results/test.jsonl
+# 完成推理后，每个测试题号只提交一个答案
+python -m benchmark.submission --split test --grade local-results/answers.jsonl
+```
+
+只把 `prompt` 和 [固定的系统指令](run.py) 交给模型。按题号保存 UTF-8 JSON Lines，每行含 `id` 和 `answer`，格式示意为 `{"id":"P02","answer":0.0}`。按要求可交整数数组或字符串标签。无效回答写为 `null`，题号缺失、重复或多余会导致提交无效。报告模型、日期、系统指令、工具与接口哈希、次数、token 上限、费用和干预。请勿在计分题上调参。
+
+### 可选在线配对
+
+在 Linux 或 WSL 中安装项目，通过环境变量或密钥管理器配置 `DEEPSEEK_API_KEY`，运行前检查[请求策略](provider.py)。客户端创建临时工作区和独立 stdio 服务。以下命令会产生 API 费用。不要把密钥放进提交文件。
+
+```bash
+python -m pip install '.[benchmark]'
+mkdir -p local-results
+python -m benchmark.run --suite main --output local-results/main.jsonl --cny 2
+python -m benchmark.score local-results/main.jsonl
+python -m benchmark.run --suite followup --output local-results/followup.jsonl --cny 2
+python -m benchmark.score local-results/followup.jsonl
+```
+
+`main` 使用[原版五项工具](data/tools.json)，将隐含的前后组分比映射成明确的 A/B，去掉后加的符号提示。`current` 用当前接口重跑主集，应标为开发后复测。`followup` 用修订接口评测新题。适配器不查答案，推荐工具仅接收目标，结果只保留步骤名，不能提交作业。
+
+每份输出有独立的加锁 `.ledger` 账本。脚本按每百万输入和输出 token 分别 2 和 8 元估算，缓存命中也按未命中计。运行前核实实际费率。每次请求先预留预算，遇到待核账记录即停止。保留输出和账本以便续跑。供应商可能更新模型别名指向的版本。
+
+### 数据与评分
+
+| 任务 | 开发 | 测试 | 参考值 |
+| --- | ---: | ---: | --- |
+| 晶胞体积 | 2 | 2 | 三斜晶胞体积，Å³ |
+| Bragg 角 | 1 | 5 | 一级 2θ，单位度，不判断强度或消光 |
+| 超胞倍数 | 0 | 4 | 按垂直高度求各轴最小整数倍数 |
+| 平衡选择性 | 1 | 5 | 绝对摩尔吸附量比除以气相分数比 |
+| 零覆盖吸附热 | 1 | 5 | 两点压力型 Henry 系数估计，kJ/mol |
+| 自扩散 | 1 | 5 | 三维 Einstein 关系，m²/s，或明确无法估计 |
+| 方法选择 | 2 | 6 | 精确匹配主计算标签 |
+| 合计 | 8 | 32 | 共 18 道 MOF 和 22 道 COF 题 |
+
+[题面](data/questions.jsonl) 包含编号、划分、材料类别、任务、来源、输入、问题和输出单位，与[答案](data/answers.jsonl)分开。[独立参考计算](reference.py) 用解析几何和标准库回归，不导入服务。方法题按任务定义赋标签。每题一分，有限数值按 `math.isclose` 比较，相对容差 0.001，绝对容差 0。数组与标签必须精确匹配，包括指定的 `unavailable`。额外字段、布尔值和以字符串表示的数字均不得分。
+
+吸附热取 R 乘冷热 Henry 系数比的自然对数，除以冷热逆温差，保留正负号。区间无法分辨时拒绝估计。自扩散至少保留 8 个延迟时间，每个至少 30 个时间原点。对总 MSD 作带截距拟合，斜率除以 6 后从 Å²/ps 换至 m²/s。对数斜率、拟合和端点检查仅用于筛查，不能证明收敛或与实验一致。
+
+### 来源与限制
+
+- 10 道题使用来自 [CURATED-COFs](https://doi.org/10.1021/acscentsci.9b00619) 和 [MOFid](https://github.com/snurr-group/mofid) 的[六个公开晶胞](data/cells.json)，只取晶格参数。
+- 8 道题源于 IRMOF-1 的 RASPA3 3.0.28 模拟。P15–P17 对应 L322–L324 的种子 12346，P21–P22 对应 L327–L328 第一组的冷热两点，P27–P29 对应 L329 的 12345–12347，MSD 保留六位小数。[抽取结果](engineering/values.csv) 属于模拟值。
+- 另有 14 道构造数值题、8 道方法题和 12 道合成诊断题。构造题的材料类别仅用于提供背景。真实 COF 数据只覆盖晶胞几何。
+- 按问题划分开发与测试集，两者共享结构和模板。公开来源可能进入预训练，测试标签公开可查。不能据此推断盲测泛化、自主模拟能力或力场准确性。未使用私人迁移学习数据。
+
+[授权](LICENSE.md) · [引用](CITATION.cff)
+
+## File guide
+
+### Datasets and results
+
+| File or directory | Purpose |
+| --- | --- |
+| [`data/`](data/README.md) | Find the main prompts, answer keys, source cells and original tool definitions. |
+| [`results/`](results/README.md) | Inspect the original paired predictions, aggregate scores and checksums. |
+| [`followup/`](followup/README.md) | Diagnose selectivity direction and heat signs on 12 separate questions. |
+| [`grounded/`](grounded/README.md) | Compare the routing pilot with direct delivery of verified MCP fields. |
+| [`engineering/`](engineering/README.md) | Inspect the separate comparison of engine runs and direct recalculations. |
+| [`RESULTS.md`](RESULTS.md) | Review the original paired results, regressions, statistical conditions and costs. |
+
+### Evaluation and replay
+
+| File or directory | Purpose |
+| --- | --- |
+| [`run.py`](run.py) | Run the baseline and tool-assisted arms in a fixed order over local stdio. |
+| [`ground.py`](ground.py) | Bind labelled inputs, ask DeepSeek to choose an operation and return its MCP field for one question or a full suite. |
+| [`provider.py`](provider.py) | Filter outgoing requests, reserve the estimated API cost and record token usage. |
+| [`reference.py`](reference.py) | Calculate independent reference values and assign method labels using the standard library. |
+| [`score.py`](score.py) | Validate answer types and IDs, then compute paired scores by split and task. |
+| [`compare.py`](compare.py) | Compare accuracy and cost across two complete paired runs of the same model. |
+| [`audit.py`](audit.py) | Replay tool calls offline and check arguments, responses and final answers. |
+| [`verify_ground.py`](verify_ground.py) | Reconstruct routing choices and check input bindings, baseline hashes and delivered fields. |
+| [`submission.py`](submission.py) | Export prompts for a split or score a set of predictions from another model. |
+| [`__init__.py`](__init__.py) | Expose the benchmark commands through `python -m benchmark.<module>`. |
+| [`CITATION.cff`](CITATION.cff) | Provide the benchmark version and authorship for citation. |
+| [`LICENSE.md`](LICENSE.md) | Define the attribution and reuse terms for original tasks, labels and records. |
