@@ -1,4 +1,7 @@
-"""Report enabled profiles, detected engines and setup guidance through health_check."""
+"""Report enabled profiles, detected engines and setup guidance through health_check.
+
+An installed engine may still be unavailable when its version is unsupported.
+"""
 
 from porous import __version__
 from porous.modules import engines as eng

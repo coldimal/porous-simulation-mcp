@@ -1,4 +1,7 @@
-"""Discover scientific executables and run isolated structure, identity and pore analyses."""
+"""Discover scientific executables and run isolated structure, identity and pore analyses.
+
+Use health_check for availability before requesting an engine-specific operation.
+"""
 
 import json
 import math
