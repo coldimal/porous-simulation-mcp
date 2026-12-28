@@ -1,5 +1,5 @@
-# Keep local structures, credentials, model billing records and build artifacts out of Git.
-# Only versioned examples and reviewed benchmark records belong in a release.
+# Keep private inputs, credentials and run records local.
+/benchmark/v2/submissions/
 /.local-archive/
 /evidence/
 /workspace/
