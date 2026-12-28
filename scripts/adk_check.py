@@ -1,3 +1,5 @@
+"""Run the Google ADK integration check through its original script path."""
+
 from pathlib import Path
 import runpy
 
