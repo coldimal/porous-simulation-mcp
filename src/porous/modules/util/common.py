@@ -1,3 +1,5 @@
+"""Shared JSON validation, response size limits, timestamps and identifiers."""
+
 import hashlib
 import json
 import math

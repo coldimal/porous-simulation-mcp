@@ -1,3 +1,5 @@
+"""Persist domain objects and expose stored calculations, provenance and resources."""
+
 import json
 import re
 from pathlib import Path

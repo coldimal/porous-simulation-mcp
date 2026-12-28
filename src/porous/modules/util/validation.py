@@ -1,3 +1,5 @@
+"""Exercise job transitions in an isolated SQLite counter without starting an engine."""
+
 import json
 from datetime import datetime
 

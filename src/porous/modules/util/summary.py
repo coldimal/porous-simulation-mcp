@@ -1,3 +1,5 @@
+"""Render MCP results as text while preserving units, uncertainty and loading basis."""
+
 from porous.modules.util.common import dump
 
 
