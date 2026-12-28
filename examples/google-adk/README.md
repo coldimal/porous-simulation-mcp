@@ -88,7 +88,7 @@ The check uses 100 helium cycles and 50 initialization plus 100 production cycle
 - Supply `template: {name, version, parameters}` if needed. Top-level fields replace entire template fields, including the whole `conditions` object. Explicitly specify gas and temperature.
 - The eight-tool `tool_filter` example requires prior registration and inspection.
 
-[Structures](strus/README.md) · [Benchmark](../../benchmark/README.md) · [Minimal connection](../../quick_start/agent.py)
+[Structures](../../references/README.md) · [Benchmark](../../benchmark/README.md) · [Minimal connection](../../quick_start/agent.py)
 
 ### Project protocol v0.3
 
@@ -201,7 +201,7 @@ python examples/google-adk/adsorption.py --confirm-example
 - 支持 `template: {name, version, parameters}`。parameters 与顶层任务同名，顶层字段整体覆盖模板字段，`conditions` 覆盖时需给出完整对象。服务不替用户选气体或温度。
 - 仅需运行已登记结构时，可参考脚本的 `tool_filter` 示例。过滤后的八项工具不包含注册和结构检查，须先完成这些步骤。
 
-[结构样本](strus/README.md) · [模型评测说明](../../benchmark/README.md) · [最小接入](../../quick_start/agent.py)
+[结构样本](../../references/README.md) · [模型评测说明](../../benchmark/README.md) · [最小接入](../../quick_start/agent.py)
 
 ### 项目协议 v0.3
 
@@ -234,4 +234,3 @@ python examples/google-adk/adsorption.py --confirm-example
 | --- | --- |
 | [`checkresult.py`](checkresult.py) | Check tool discovery, declarations and core calls through ADK and write a verification record. |
 | [`adsorption.py`](adsorption.py) | Preview the RASPA3 example and run it only with explicit `--confirm-example` approval. |
-| [`strus/`](strus/README.md) | Locate the original MOF and COF samples used in temporary workspaces. |
