@@ -52,7 +52,7 @@ async def run(folder, confirm):
     params = StdioConnectionParams(
         server_params=StdioServerParameters(
             command=sys.executable,
-            args=["server.py", "--workspace", str(folder), "--adsorption"],
+            args=["server.py", "--compat", "legacy", "--workspace", str(folder), "--adsorption"],
             cwd=str(ROOT),
             env={
                 k: v

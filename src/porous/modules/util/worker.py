@@ -8,16 +8,16 @@ import traceback
 
 from porous.modules.catalog import binary
 from porous.modules.engines import Fault
-from porous.modules.import_raspa3_output import must, parse, verify
+from porous.modules.raspa3.import_raspa3_output import must, parse, verify
 from porous.modules.util.comm import ACTIVE, lock, save
 from porous.modules.util.common import digest, dump, ensure_finite
 from porous.workflows.isotherm import collect
 
 
-def run_cli(app, jid, path, timeout):
+def run_cli(app, jid, path, timeout, command=None):
     with (path / "engine.log").open("xb") as log:
         child = subprocess.Popen(
-            [binary()],
+            command or [binary()],
             cwd=path,
             stdin=subprocess.DEVNULL,
             stdout=log,
@@ -42,7 +42,7 @@ def run_cli(app, jid, path, timeout):
                     heartbeat = time.monotonic()
                 time.sleep(0.2)
             if child.returncode:
-                raise Fault("ENGINE_FAILED", f"RASPA3 exit {child.returncode}. See engine.log.")
+                raise Fault("ENGINE_FAILED", f"Engine exit {child.returncode}. See engine.log.")
         finally:
             if child.poll() is None:
                 child.kill()
@@ -140,6 +140,9 @@ def run(app, jid):
     plan = meta["plan"]
     p = plan["parameters"]
     bundle = app.resource(plan["input_uri"])
+    from porous.core.jobs import LOCAL, execute
+    if plan["task"] in LOCAL:
+        return execute(app, jid, plan, bundle)
     if plan["task"] == "assign_charges":
         from ..charges import execute_assignment
 

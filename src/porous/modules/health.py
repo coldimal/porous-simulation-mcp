@@ -35,6 +35,8 @@ class Health:
                     "zeopp": "Install Zeo++ and set ZEO_NETWORK to its network binary.",
                     "mofid": "Set POROUS_DEPS and run scripts/build_mofid.sh.",
                 }[row["name"]]
+        from porous.core.capabilities import capability
+        engines.extend(capability(pkg) for pkg in self.packages)
         return dict(
             server_version=__version__,
             protocol_version=VERSION,
@@ -42,11 +44,12 @@ class Health:
             profiles_enabled=["core"]
             + (["adsorption"] if self.adsorption else [])
             + (["analysis"] if self.analysis else [])
+            + list(self.packages)
             + (["validation"] if self.testing else []),
             engines=engines,
             capabilities=dict(
                 material_classes=["mof", "cof"],
-                async_jobs=self.adsorption,
+                async_jobs="submit_job" in self.tools,
                 prepared_job_ttl_hours=24,
                 structured_content_max_bytes=LIMIT,
                 lazy_discovery=self.lazy,

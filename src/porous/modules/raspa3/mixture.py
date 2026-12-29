@@ -3,7 +3,7 @@
 import math
 import re
 
-from .engines import require
+from ..engines import require
 from .import_raspa3_output import NUM, loading, metadata, must
 
 TASK = "mixture_gcmc"
@@ -92,7 +92,7 @@ def parse(raw, sim, path, options, app):
 
 
 def inputs(base):
-    from .registry import SINGLE, STRING, multi_conditions
+    from ..registry import SINGLE, STRING, multi_conditions
 
     fields = dict(
         SINGLE,

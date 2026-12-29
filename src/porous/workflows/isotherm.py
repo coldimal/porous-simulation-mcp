@@ -2,7 +2,7 @@
 
 from math import hypot
 
-from porous.modules.gcmc import pascal
+from porous.modules.raspa3.gcmc import pascal
 from porous.modules.util.common import newid
 
 
@@ -135,7 +135,7 @@ def collect(app, job, result):
 
 
 def points(p, cells, gas, void):
-    from porous.modules.gcmc import simulation
+    from porous.modules.raspa3.gcmc import simulation
 
     steps = []
     for i, pressure in enumerate(map(pascal, p.get("pressures", [])), 1):

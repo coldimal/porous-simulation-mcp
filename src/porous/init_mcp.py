@@ -27,12 +27,13 @@ class RPCError(Exception):
 
 
 def dispatch(app, method, p):
+    from porous.core.registry import prompt
     if method == "initialize":
         v = p.get("protocolVersion")
         return dict(
             protocolVersion=v if v in LEGACY else LEGACY[0],
             serverInfo=(
-                {**INFO, "version": __version__} if app.adsorption else INFO
+                {**INFO, "version": __version__} if app.adsorption or app.modern else INFO
             ),
             capabilities=CAPS,
         )
@@ -51,7 +52,8 @@ def dispatch(app, method, p):
                         inputSchema=t["inputSchema"],
                         description=(
                             "core"
-                            if t["name"] in CORE
+                            if app.names[t["name"]] in CORE
+                            else t["name"].split("_")[0] if t["name"] in app.handlers
                             else "analysis"
                             if app.analysis
                             and t["name"]
@@ -75,7 +77,7 @@ def dispatch(app, method, p):
             )
         if start:
             raise RPCError(-32602, "Unknown page")
-        if app.adsorption:
+        if app.adsorption or app.packages:
             # Full schemas remain available through resources/read and validate every reply.
             items = [{k: v for k, v in t.items() if k != "outputSchema"} for t in items]
         return dict(tools=items)
@@ -111,7 +113,7 @@ def dispatch(app, method, p):
         return dict(
             resources=[
                 dict(name=k, uri="pore://manuals/" + k, mimeType="application/json")
-                for k in CORE
+                for k,original in app.names.items() if original in CORE
             ]
         )
     if method == "resources/read":
@@ -134,7 +136,7 @@ def dispatch(app, method, p):
     if method == "prompts/list":
         return dict(
             prompts=[
-                dict(name=n, description=t)
+                dict(name=n, description=prompt(app, t))
                 for n, t in PROMPTS.items()
                 if n == "characterize_structure"
                 or app.testing
@@ -150,7 +152,7 @@ def dispatch(app, method, p):
         ):
             raise RPCError(-32602, "No enabled prompt")
         return dict(
-            messages=[dict(role="user", content=dict(type="text", text=PROMPTS[name]))]
+            messages=[dict(role="user", content=dict(type="text", text=prompt(app,PROMPTS[name])))]
         )
     raise RPCError(-32601, "Unknown method")
 

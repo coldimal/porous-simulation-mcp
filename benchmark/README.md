@@ -4,6 +4,8 @@
 
 ## English
 
+Run `python -m benchmark.multiengine` for 12 independent prompts or append a predictions JSONL path to score them. Use one flat row per ID with the six fields shown in `expected`. Supply the software step sequence without shared tools. Scores count exact structured matches by dimension with unit conversion for supported conditions. Missing rows score zero. Keep these controls separate from v2 and live model scores.
+
 A compact, open benchmark for numerical postprocessing and method selection in metal–organic framework (MOF) and covalent organic framework (COF) research. An item provides the numbers needed to solve it. The same system instruction and problem are used with and without MCP access. The [results report](RESULTS.md) includes regressions and an independent set of diagnostic prompts.
 
 ### Direct scientific results
@@ -84,6 +86,8 @@ See [license and attribution](LICENSE.md) and [citation metadata](CITATION.cff).
 In a separate exploratory run, DeepSeek Flash passed 10/14 self-contained questions both without tools and with access to eight read-only operations. On two questions requiring local files the scores were 0/2 and 1/2. There was one attempt per condition. Preliminary grading checked the result, judgment and consistency. Only aggregate scores are available.
 
 ## 中文
+
+运行 `python -m benchmark.multiengine` 导出 12 道独立题目，追加预测 JSONL 文件路径即可评分。每行包含 id 和 expected 中的六项同名字段。工作流只列软件专用步骤。分维度统计结构化字段匹配，支持部分单位换算，缺题计零。该组测试与 v2 及真实模型成绩分开。
 
 PorousBench 1.0 用于评估 MOF 和 COF 研究中的数值后处理与方法选择。每道题都提供作答所需的数据。原始配对实验的两组使用同一系统指令和题面。[结果报告](RESULTS.md) 保留退步题和独立诊断题。
 
@@ -193,3 +197,10 @@ python -m benchmark.score local-results/followup.jsonl
 | [`__init__.py`](__init__.py) | Expose the benchmark commands through `python -m benchmark.<module>`. |
 | [`CITATION.cff`](CITATION.cff) | Provide the benchmark version and authorship for citation. |
 | [`LICENSE.md`](LICENSE.md) | Define the attribution and reuse terms for original tasks, labels and records. |
+
+### Multi-engine extension
+
+| File | Purpose |
+| --- | --- |
+| [`multiengine.jsonl`](multiengine.jsonl) | Define twelve independent MOF and COF tasks with structured six-axis targets. |
+| [`multiengine.py`](multiengine.py) | Export prompts or score structured predictions without a provider. |

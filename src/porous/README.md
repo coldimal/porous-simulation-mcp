@@ -40,3 +40,14 @@ Start with installed `porous-mcp` or `python server.py` from the root. Both foll
 | [`adk_guard.py`](adk_guard.py) | Check whether an ADK turn changes the requested pore-size histogram resolution. |
 | [`grounding.py`](grounding.py) | Bind labelled measurements to read-only operations and extract fields with units. |
 | [`manuals.json`](manuals.json) | Record upstream documentation sources, versions and licensing notes. |
+
+### Shared infrastructure
+
+| File | Purpose |
+| --- | --- |
+| [`core/__init__.py`](core/__init__.py) | Group shared service infrastructure. |
+| [`core/registry.py`](core/registry.py) | Map legacy and software-qualified names without duplicate registration. |
+| [`core/artifacts.py`](core/artifacts.py) | Verify content-addressed resources and registered crystals. |
+| [`core/capabilities.py`](core/capabilities.py) | Detect local executables independently from file support. |
+| [`core/results.py`](core/results.py) | Build and validate optional software tool responses. |
+| [`core/jobs.py`](core/jobs.py) | Bind approved local commands to immutable inputs and execution limits. |

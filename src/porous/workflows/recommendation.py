@@ -2,11 +2,12 @@
 
 import math
 
-from porous.modules import catalog, charges, diffusion, forcefield, henry, mixture
+from porous.modules import catalog, charges
+from porous.modules.raspa3 import diffusion, forcefield, henry, mixture
 from porous.modules.engines import Fault, raspa_version, require
-from porous.modules.gcmc import pascal
+from porous.modules.raspa3.gcmc import pascal
 from porous.modules.util.common import check, digest
-from porous.modules.void_fraction import helium_step
+from porous.modules.raspa3.void_fraction import helium_step
 
 from .scientific_review import library, review
 
@@ -198,7 +199,7 @@ def route(app, a):
 
 
 def branch(app, a, name, gases, card, inspected):
-    require(name in app.tools, "Tool not available", "CAPABILITY_UNAVAILABLE")
+    require(name in app.contracts, "Tool not available", "CAPABILITY_UNAVAILABLE")
     sid = a.get("structure_model_id")
     missing = [] if sid else ["structure_model_id"]
     issues = []
@@ -281,7 +282,7 @@ def branch(app, a, name, gases, card, inspected):
         item["risks"] = result["risks"]
     if not missing and not issues:
         try:
-            check(app.tools[name]["inputSchema"], p)
+            check(app.contracts[name]["inputSchema"], p)
             if name in ("mixture", "henry", "diffusion"):
                 {"mixture": mixture, "henry": henry, "diffusion": diffusion}[name].validate(p)
         except Fault as e:

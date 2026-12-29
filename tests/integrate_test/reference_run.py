@@ -11,7 +11,7 @@ if (out / ".porous").exists():
 for f in ("mof", "cof"):
     shutil.copyfile(ROOT / "references" / f"{f}.cif", out / f"{f}.cif")
 p = subprocess.Popen(
-    [sys.executable, "server.py", "--workspace", str(out)],
+    [sys.executable, "server.py", "--compat", "legacy", "--workspace", str(out)],
     cwd=ROOT,
     text=True,
     stdin=subprocess.PIPE,

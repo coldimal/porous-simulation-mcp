@@ -17,7 +17,7 @@ def read_model(app, spec, gas, guests=(), probe=False):
         "Use a safe molecule file stem. He is reserved for the probe.",
     )
     if isinstance(spec, str):
-        from .catalog import guest_sites, packaged
+        from ..catalog import guest_sites, packaged
 
         ff = packaged(spec, "force_field.json")
         if not helium:

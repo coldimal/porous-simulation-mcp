@@ -15,7 +15,7 @@ def toolset(workspace):
     return McpToolset(connection_params=StdioConnectionParams(
         server_params=StdioServerParameters(
             command=sys.executable,
-            args=[str(ROOT / "server.py"), "--workspace", str(workspace)],
+            args=[str(ROOT / "server.py"), "--compat", "legacy", "--workspace", str(workspace)],
             cwd=str(ROOT),
         ), timeout=180))
 

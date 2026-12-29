@@ -4,6 +4,8 @@
 
 ## English
 
+The 41 original rows and ADK demo use `--compat legacy`. The 19 rows marked `profile=modern` use the corresponding software switches. They are schema examples. Replace example parameters with reviewed values before any run.
+
 Install the `verify` extra in Ubuntu WSL, then run this from the repository root in PowerShell.
 
 ```powershell
@@ -19,6 +21,8 @@ Run `python -m pytest -q tests/test_research.py` with pytest installed. This che
 The examples are independent. Replace sample IDs, files and confirmation tokens with local results. For a safe first task, call `binary_selectivity` with its example input under `--analysis`. Expect N₂/H₂ = 2 and no numerical uncertainty. Never replay submission or cancellation examples without authorization.
 
 ## 中文
+
+原有 41 行和 ADK 演示使用 `--compat legacy`。带 `profile=modern` 的 19 行按工具前缀启用相应软件。示例用于验证接口，计算前须换成经过核实的模型和参数。
 
 在 Ubuntu WSL 中安装 `verify` 依赖后，在仓库根目录的 PowerShell 中检查工具列表和服务状态。
 

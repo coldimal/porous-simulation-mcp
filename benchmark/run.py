@@ -134,7 +134,7 @@ def server():
             [
                 sys.executable,
                 "-m",
-                "porous.main",
+                "porous.main", "--compat", "legacy",
                 "--workspace",
                 tmp,
                 "--adsorption",

@@ -36,7 +36,18 @@ Configure your client with absolute paths. Keep private files outside the dedica
 | Default | 10 | Structure checks, identification, pores and diffraction |
 | `--analysis` | 14 | Adds cell metrics, selectivity, adsorption heat and MSD fitting |
 | `--adsorption` | 30 | Adds conversion, workflow planning, jobs and working capacity |
-| Both flags | 34 | All production tools |
+| Both flags | 34 | Structure, adsorption and analysis |
+| Add `--lammps --vasp --bader` to both | 53 | All profiles, including experimental local software adapters |
+
+### Choose software
+
+```bash
+porous-mcp --workspace workspace --raspa3 --analysis --lammps --vasp --bader
+```
+
+Enable only the software you need. The CLI uses software-qualified names by default. For example, use `raspa3_diffusion` for the original MD calculation and `lammps_diffusion` for trajectory analysis. For older clients add `--compat legacy` with the original flags. Embedded Python callers can select `App(..., compat="modern")`. See the [software guide](src/porous/modules/README.md) for migration and supported models.
+
+Set `LAMMPS_BIN` or `BADER_BIN` to a trusted executable if it is outside PATH. Inspect `health_check` and `catalog` first. Local jobs require a confirmed plan. VASP support covers local files only. Supply licensed potentials independently. No server submission is provided.
 
 ### First calculation
 
@@ -50,7 +61,7 @@ Zeo++ and RASPA3 are separate installations. See [environment setup](scripts/REA
 
 Run `python -m benchmark.score` for offline replay or `python -m benchmark.v2 --check` for [planning checks](benchmark/v2/README.md). See [DeepSeek results](benchmark/RESULTS.md), [direct field delivery](benchmark/grounded/README.md) and [engine comparisons](benchmark/engineering/README.md) for separate evaluation conditions. Live model requests may incur charges.
 
-See the [tested examples](quick_start/README.md) for all 34 tools, [workflow inputs](src/porous/workflows/README.md) for temperature swings and [model limits](src/porous/data/README.md) for H₂ and N₂.
+See the [tested examples](quick_start/README.md) for all 53 tools, [workflow inputs](src/porous/workflows/README.md) for temperature swings and [model limits](src/porous/data/README.md) for H₂ and N₂.
 
 ## 中文
 
@@ -60,7 +71,7 @@ See the [tested examples](quick_start/README.md) for all 34 tools, [workflow inp
 
 在 Linux 或 Ubuntu WSL 下使用 Python 3.12 及以上版本，按上方命令安装，并将客户端配置中的路径替换为本地绝对路径。请单独建立工作区，避免放入无关的私有文件。
 
-默认提供 10 个结构工具。启用 `--analysis` 后可计算晶胞参数、选择性、吸附热和自扩散系数。`--adsorption` 提供工作流推荐、计算准备和作业管理。同时启用两个选项可使用全部 34 个生产工具，含结构转换和跨温压工作容量。
+默认提供 10 个结构工具。启用 `--analysis` 后可计算晶胞参数、选择性、吸附热和自扩散系数。`--adsorption` 提供工作流推荐、计算准备和作业管理。同时启用两个选项可使用34 个工具，含结构转换和跨温压工作容量。
 
 1. 调用 `health_check` 核对引擎，将[示例 CIF](references/README.md#中文) 复制到工作区。
 2. 按上方示例调用 `register_structure`，将返回的 `structure_model_id` 传给 `inspect_structure`。
@@ -68,13 +79,23 @@ See the [tested examples](quick_start/README.md) for all 34 tools, [workflow inp
 
 Zeo++ 和 RASPA3 需独立安装。参见[环境配置](scripts/README.md#中文)、[ADK 快速接入](quick_start/README.md#中文)和[算例](datasets/README.md#中文)。
 
+### 软件包选择
+
+```bash
+porous-mcp --workspace workspace --raspa3 --analysis --lammps --vasp --bader
+```
+
+可单独启用需要的软件。所有选项开启后共 53 个工具。命令行默认使用软件前缀。原 `diffusion` 改为 `raspa3_diffusion`，`lammps_diffusion` 用于轨迹分析。旧客户端沿用原选项并加 `--compat legacy`。Python 嵌入调用可显式指定 `App(..., compat="modern")`。参见[分包说明](src/porous/modules/README.md#中文)。
+
+先用 `health_check` 和 `catalog` 检查环境。可用 `LAMMPS_BIN` 和 `BADER_BIN` 指定可信程序。两者需确认后才能执行。VASP 仅准备输入和读取结果，用户自行提供授权势文件。新增软件适配器处于试验阶段，短作业和合成样例无法验证材料物性。
+
 ### 评测与复现
 
 `python -m benchmark.score` 离线复算原有成绩。`python -m benchmark.v2 --check` 检查[科研规划评分器](benchmark/v2/README.md#中文)。[DeepSeek 对照](benchmark/RESULTS.md)、[字段读取](benchmark/grounded/README.md#中文)和[引擎复算](benchmark/engineering/README.md#中文)的条件不同，请分别解读。在线调用模型可能产生费用。
 
 **Licensing · 授权** &nbsp; [Software MIT](LICENSE) · [Benchmark CC BY 4.0](benchmark/LICENSE.md) · [Third-party notices](THIRD_PARTY.md) · [Cite the software](CITATION.cff) · [Cite PorousBench](benchmark/CITATION.cff)
 
-[教学样例](quick_start/README.md#中文)覆盖 34 个工具。跨温压任务见[工作流输入](src/porous/workflows/README.md#中文)，H₂ 和 N₂ 的适用范围见[模型说明](src/porous/data/README.md#中文)。
+[教学样例](quick_start/README.md#中文)覆盖 53 个工具。跨温压任务见[工作流输入](src/porous/workflows/README.md#中文)，H₂ 和 N₂ 的适用范围见[模型说明](src/porous/data/README.md#中文)。
 
 ## File guide
 

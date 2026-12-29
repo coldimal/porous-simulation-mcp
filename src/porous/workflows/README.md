@@ -37,3 +37,9 @@ Omit `depends_on` for independent states. After reviewing and running each point
 | [`scientific_review.py`](scientific_review.py) | Recheck model applicability, parameter sources and scientific risks against the proposed settings. |
 | [`isotherm.py`](isotherm.py) | Collect validated points and join compatible cycle endpoints while preserving gaps. |
 | [`__init__.py`](__init__.py) | Expose planning and aggregation separately from individual calculations. |
+
+### Software routes
+
+| File | Purpose |
+| --- | --- |
+| [`multiengine.py`](multiengine.py) | Recommend dependent calculations and independent file analysis branches. |

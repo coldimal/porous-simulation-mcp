@@ -5,7 +5,8 @@ import math
 import pytest
 
 from porous.init_mcp import dispatch
-from porous.modules import catalog, diffusion, henry, mixture, visualize
+from porous.modules import catalog, visualize
+from porous.modules.raspa3 import diffusion, henry, mixture
 from porous.modules.engines import Fault
 from porous.service import App
 

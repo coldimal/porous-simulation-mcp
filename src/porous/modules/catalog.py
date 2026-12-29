@@ -115,7 +115,7 @@ def catalog(count):
     )
 
 
-def workspace_file(app, value):
+def workspace_file(app, value, limit=16):
     p = Path(value)
     safe = (
         not p.is_absolute()
@@ -127,7 +127,7 @@ def workspace_file(app, value):
     path = (app.root / p).resolve()
     require(path.is_relative_to(app.root), "Outside workspace", "PATH_NOT_ALLOWED")
     require(path.is_file(), "Missing workspace file: " + value, "NOT_FOUND")
-    require(path.stat().st_size <= 16 * 1024**2, "File exceeds 16 MiB", "RESOURCE_EXHAUSTED")
+    require(path.stat().st_size <= limit * 1024**2, f"File exceeds {limit} MiB", "RESOURCE_EXHAUSTED")
     return path
 
 

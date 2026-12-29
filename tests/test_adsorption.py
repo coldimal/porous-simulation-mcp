@@ -9,7 +9,7 @@ from jsonschema import Draft202012Validator as Validator
 
 from porous.init_mcp import dispatch
 from porous.workflows.isotherm import capacity
-from porous.modules.import_raspa3_output import STP, parse
+from porous.modules.raspa3.import_raspa3_output import STP, parse
 from porous.modules.util import comm as jobs, worker
 from porous.modules.registry import TOOLS
 from porous.service import LIMIT, App, Fault, size

@@ -6,13 +6,13 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator
 
-from porous.modules import forcefield
+from porous.modules.raspa3 import forcefield
 from porous.modules.engines import Fault
 from porous.service import App
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = [json.loads(line) for line in (ROOT / "quick_start/cases.jsonl").read_text("utf8").splitlines()]
-INPUT = {case["tool"]: case["input"] for case in CASES}
+INPUT = {case["tool"]: case["input"] for case in CASES if not case.get("profile")}
 
 
 @pytest.fixture
@@ -30,12 +30,15 @@ def register(app, text, family="cof", name="structure.cif"):
 
 def test_tutorial_contracts(app):
     assert set(INPUT) == set(app.tools)
+    modern = App(app.root, packages=("lammps", "vasp", "bader"))
+    assert {c["tool"] for c in CASES if c.get("profile")} == modern.handlers.keys()
     for case in CASES:
         name, args = case["tool"], case["input"]
-        schema = app.tools[name]
+        server = modern if case.get("profile") else app
+        schema = server.tools[name]
         Draft202012Validator(schema["inputSchema"]).validate(args)
         assert case["expected"] in schema["outputSchema"]["anyOf"][0]["properties"]
-        error = app.call(name, args | case["invalid"])["structuredContent"]
+        error = server.call(name, args | case["invalid"])["structuredContent"]
         assert error["code"] == "INVALID_ARGUMENT", name
     for name in ("health_check", "list_objects", "cell_metrics", "binary_selectivity",
                  "heat_from_henry", "msd_fit", "catalog"):

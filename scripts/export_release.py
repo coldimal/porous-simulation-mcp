@@ -46,6 +46,8 @@ COMMON = [
     "benchmark/engineering/*.md",
 ]
 REPO = [
+    "benchmark/multiengine.py",
+    "benchmark/multiengine.jsonl",
     "benchmark/v2/*.py",
     "benchmark/v2/README.md",
     "benchmark/v2/REPORT.md",
@@ -89,7 +91,7 @@ REPO = [
     "scripts/*.py",
     *(f"tests/test_{name}.py" for name in (
         "adsorption", "analysis", "contract", "dataset", "grounding", "planning",
-        "recommendations", "research", "science", "tasks",
+        "recommendations", "research", "science", "tasks", "multiengine",
     )),
     "tests/budget.json",
     "tests/fixtures/MCP-LICENSE",

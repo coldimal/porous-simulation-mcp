@@ -4,9 +4,40 @@
 
 ## English
 
-With measurements, start with [numerical analysis](analysis.py). For new structures, [inspect them](structure_check.py) before requesting a [workflow](recommend_workflow.py). Review inputs and confirm before execution.
+### Software profiles
 
-For selectivity discrepancies, check direction and absolute loadings in [mixture analysis](mixture.py), then [recompute the ratio](analysis.py). Trace questionable loadings through the [parser](import_raspa3_output.py) and [input builder](gcmc.py).
+Run `porous-mcp --workspace workspace --raspa3 --analysis --lammps --vasp --bader` or select a subset. The older examples below use `--compat legacy`. The default CLI translates these names. Shared tools keep their names. Never mix the two modes in one session.
+
+| Legacy | Default |
+| --- | --- |
+| `diffusion` | `raspa3_diffusion` |
+| `forcefield` | `raspa3_forcefield` |
+| `gcmc` | `raspa3_gcmc` |
+| `henry` | `raspa3_henry` |
+| `import_raspa3_output` | `raspa3_import_output` |
+| `isotherm` | `raspa3_isotherm` |
+| `mixture` | `raspa3_mixture` |
+| `pore_geometry` | `zeopp_pore_geometry` |
+| `pore_size_distribution` | `zeopp_pore_size_distribution` |
+| `pore_surface_volume` | `zeopp_pore_surface_volume` |
+| `simulate_pxrd` | `pymatgen_simulate_pxrd` |
+| `validate_inputs` | `raspa3_validate_inputs` |
+| `void_fraction` | `raspa3_void_fraction` |
+
+Start with `recommend_workflow` and `{"engine":"lammps","goal":"self_diffusion","gases":["CH4"],"temperature_k":298}`. Review each dependency. The following operations are experimental.
+
+| Profile | Supported path | Limits |
+| --- | --- | --- |
+| LAMMPS | Build a rigid host or import reviewed bonded data. Pass `model_uri` to minimization, relaxation or dynamics. Inspect the plan and explicitly confirm before `submit_job`. Read `steps[0].result` via `get_job_result`. Use `relaxed_model_uri` when available after checking residuals. | [Real units](https://docs.lammps.org/units.html), full atom style, periodic 3D LJ, arithmetic sigma, geometric epsilon, no tail correction, optional PPPM. Host ID 0 first, single-site guest IDs positive and unique. Imported data require embedded coefficients, no image flags, harmonic bonds, angles and impropers, OPLS torsions, special scaling 0/0/0.5. No input scripts. |
+| Trajectories | Pass `trajectory_uri` to diffusion or RDF. Pass multiple NPT `thermo_uri` values to thermal analysis. Use [paired strains](https://docs.lammps.org/Howto_elastic.html) and externally supplied stresses for elasticity. | Diffusion requires fixed host, fixed cell and unwrapped single-site trajectories. Thermal estimates use restricted box lengths. Check equilibrium and block independence. NPT temperature deviations above 5% are screened out. Fixed bonds cannot predict decomposition. |
+| VASP | Choose `action=prepare` or `read`. Read `input_uri` for the files and potential order. Read static XML with a role and explicit neutrality confirmation to obtain `energy_uri`. For C, H, G, H_star and G_star use complex, relaxed host and gas, then frozen host and gas. | Only neutral collinear PBE inputs. No POTCAR redistribution or VASP execution. Supply uncompressed files. Match settings for all energy references, include all guests, and use zero-based host indices for frozen references. [CHGCAR](https://vasp.at/wiki/CHGCAR) grids must match. |
+| Bader | Import ACF.dat or prepare local partition using CHGCAR plus a reference or [AECCAR0 and AECCAR2](https://vasp.at/wiki/LAECHG). Review and confirm. Forward `acf_uri` to `bader_analysis`. | Verify atom order and missing vacuum charge. Net charge requires mapped ZVAL values. Install [Bader](https://henkelmanlab.org/code/bader/) separately. |
+
+[Schema examples](../../../quick_start/cases.jsonl) use placeholders. Numerical tests with synthetic forces and densities check interfaces only. Do not treat their outputs as converged MOF or COF properties.
+
+With measurements, start with [numerical analysis](analysis/__init__.py). For new structures, [inspect them](structure_check.py) before requesting a [workflow](recommend_workflow.py). Review inputs and confirm before execution.
+
+For selectivity discrepancies, check direction and absolute loadings in [mixture analysis](raspa3/mixture.py), then [recompute the ratio](analysis/__init__.py). Trace questionable loadings through the [parser](raspa3/import_raspa3_output.py) and [input builder](raspa3/gcmc.py).
 
 ### Structure workflow
 
@@ -42,9 +73,18 @@ Use `get_job_result(job_id, direction)` to evaluate an existing mixture point wi
 
 ## 中文
 
-已有测量值时用 [analysis.py](analysis.py)。从结构出发时，先做 [结构核查](structure_check.py)，再查 [工作流建议](recommend_workflow.py)。准备模拟会生成可复核的输入，实际执行还需确认。
+### 多软件使用
 
-要检查混合气选择性，先在 [mixture.py](mixture.py) 核对分子、分母和绝对吸附量，再用 [analysis.py](analysis.py) 单独复算。若原始吸附量本身可疑，从 [文本解析](import_raspa3_output.py) 追溯到 [输入生成](gcmc.py)。
+旧例子使用 `--compat legacy`。默认工具名见上方对照表。使用 `--lammps`、`--vasp`、`--bader` 按需启用。可先向 `recommend_workflow` 传入 `{"engine":"vasp","goal":"adsorption_mechanism","gases":["CO2"]}`。推荐只返回计划。下列功能仍需按材料独立验证。
+
+- LAMMPS 自动建模需提供审核过的刚性框架 LJ 类型。柔性框架导入需提供带系数的 full 格式 data 文件，采用 real 单位。框架分子 ID 为 0，客体使用独立正整数 ID。暂仅支持单中心客体。模型确认后准备任务，按摘要授权，使用 `get_job_result` 查看收敛条件。只在核对残余力和应力后使用 `relaxed_model_uri`。
+- 扩散使用固定盒、固定框架和展开坐标。热膨胀按盒长和体积估算，至少需要三个有效温度，平均温度偏离目标超过 5% 的点不参与拟合。固定键模型无法确定分解温度。弹性工具生成成对应变，需另行提供各工况的应力。
+- VASP 支持中性共线 PBE 输入，仅读写文件。使用 `action=prepare` 获取输入资源，`action=read` 导入结果。静态 XML 需注明角色和电中性，返回能量引用。按复合物、弛豫框架和气体、冻结框架和气体区分五种角色。差分密度要求晶胞、坐标及网格一致。
+- Bader 可直接读取 ACF.dat，也能确认后在本机分区。积分使用 CHGCAR，参考使用 AECCAR0 与 AECCAR2 之和。核对原子顺序与真空电荷后，用 ZVAL 减分区电子数得到净电荷。
+
+已有测量值时用 [analysis.py](analysis/__init__.py)。从结构出发时，先做 [结构核查](structure_check.py)，再查 [工作流建议](recommend_workflow.py)。准备模拟会生成可复核的输入，实际执行还需确认。
+
+要检查混合气选择性，先在 [mixture.py](raspa3/mixture.py) 核对分子、分母和绝对吸附量，再用 [analysis.py](analysis/__init__.py) 单独复算。若原始吸附量本身可疑，从 [文本解析](raspa3/import_raspa3_output.py) 追溯到 [输入生成](raspa3/gcmc.py)。
 
 ### Agent 调用顺序
 
@@ -83,22 +123,22 @@ Use `get_job_result(job_id, direction)` to evaluate an existing mixture point wi
 | --- | --- |
 | [`structure_check.py`](structure_check.py) | Register and curate structures, coordinate checks, identify MOFs and assess COF stacking. |
 | [`structure_worker.py`](structure_worker.py) | Use ASE and pymatgen in a separate process to handle cells, atomic sites and connectivity. |
-| [`pore_geometry.py`](pore_geometry.py) | Store pore dimensions, surface area, volume and size distributions with probe settings. |
-| [`pxrd.py`](pxrd.py) | Simulate powder diffraction over a specified 2θ range and retain peak positions and intensities. |
+| [`zeopp/pore_geometry.py`](zeopp/pore_geometry.py) | Store pore dimensions, surface area, volume and size distributions with probe settings. |
+| [`pymatgen/pxrd.py`](pymatgen/pxrd.py) | Simulate powder diffraction over a specified 2θ range and retain peak positions and intensities. |
 | [`charges.py`](charges.py) | Map CIF sites to the expanded cell, check charges and repeats, and support optional EQeq assignment. |
-| [`forcefield.py`](forcefield.py) | Validate force field sites and rigid molecules and add the helium probe when required. |
+| [`raspa3/forcefield.py`](raspa3/forcefield.py) | Validate force field sites and rigid molecules and add the helium probe when required. |
 
 ### Simulation and analysis
 
 | File or directory | Purpose |
 | --- | --- |
-| [`gcmc.py`](gcmc.py) | Expand templates, convert pressures and build reviewable RASPA3 input bundles. |
-| [`void_fraction.py`](void_fraction.py) | Prepare helium Widom calculations and check cached void fractions for compatibility. |
-| [`mixture.py`](mixture.py) | Set up one mixture state and calculate directional selectivity from absolute molar loadings. |
-| [`henry.py`](henry.py) | Sample the dilute limit at specified temperatures and estimate Henry coefficients and zero-coverage heat. |
-| [`diffusion.py`](diffusion.py) | Prepare NVT trajectories, check the diffusive regime and fit three-dimensional self MSD. |
-| [`import_raspa3_output.py`](import_raspa3_output.py) | Parse RASPA3 text and verify conditions, cutoffs, loading conventions and statistics. |
-| [`analysis.py`](analysis.py) | Calculate cell metrics, selectivity, heat and MSD fits from measurements without a simulation job. |
+| [`raspa3/gcmc.py`](raspa3/gcmc.py) | Expand templates, convert pressures and build reviewable RASPA3 input bundles. |
+| [`raspa3/void_fraction.py`](raspa3/void_fraction.py) | Prepare helium Widom calculations and check cached void fractions for compatibility. |
+| [`raspa3/mixture.py`](raspa3/mixture.py) | Set up one mixture state and calculate directional selectivity from absolute molar loadings. |
+| [`raspa3/henry.py`](raspa3/henry.py) | Sample the dilute limit at specified temperatures and estimate Henry coefficients and zero-coverage heat. |
+| [`raspa3/diffusion.py`](raspa3/diffusion.py) | Prepare NVT trajectories, check the diffusive regime and fit three-dimensional self MSD. |
+| [`raspa3/import_raspa3_output.py`](raspa3/import_raspa3_output.py) | Parse RASPA3 text and verify conditions, cutoffs, loading conventions and statistics. |
+| [`analysis/__init__.py`](analysis/__init__.py) | Calculate cell metrics, selectivity, heat and MSD fits from measurements without a simulation job. |
 | [`visualize.py`](visualize.py) | Plot stored results while preserving point order and gaps. |
 
 ### Discovery and execution
@@ -112,3 +152,43 @@ Use `get_job_result(job_id, direction)` to evaluate an existing mixture point wi
 | [`health.py`](health.py) | Report enabled profiles, engine availability and setup diagnostics. |
 | [`util/`](util/README.md) | Trace job confirmation, storage, execution, summaries and isolated checks. |
 | [`__init__.py`](__init__.py) | Declare the scientific adapter package. Register new tools in the relevant tool table. |
+
+### Structure and analysis packages
+
+| File | Purpose |
+| --- | --- |
+| [`raspa3/__init__.py`](raspa3/__init__.py) | Group the RASPA3 calculation adapters. |
+| [`zeopp/__init__.py`](zeopp/__init__.py) | Group Zeo++ pore analysis. |
+| [`ase/__init__.py`](ase/__init__.py) | Validate periodic extended XYZ and geometry-only LAMMPS conversions. |
+| [`pymatgen/__init__.py`](pymatgen/__init__.py) | Group pymatgen structure tools. |
+| [`mofid/__init__.py`](mofid/__init__.py) | Run the isolated MOF topology adapter. |
+| [`mofchecker/__init__.py`](mofchecker/__init__.py) | Run overlap and component checks in the configured interpreter. |
+| [`analysis/charge_difference.py`](analysis/charge_difference.py) | Verify frozen fragment mapping and integrate signed density differences. |
+
+### LAMMPS
+
+| File | Purpose |
+| --- | --- |
+| [`lammps/__init__.py`](lammps/__init__.py) | Define the opt-in LAMMPS contracts and allowed model settings. |
+| [`lammps/prepare.py`](lammps/prepare.py) | Expand registered sites and construct a restricted triclinic data file. |
+| [`lammps/forcefield.py`](lammps/forcefield.py) | Match reviewed Lennard-Jones types to framework sites and masses. |
+| [`lammps/topology.py`](lammps/topology.py) | Check periodic widths, charge, bonds and atom identities. |
+| [`lammps/packing.py`](lammps/packing.py) | Place single-site guests at an approved absolute loading. |
+| [`lammps/import_model.py`](lammps/import_model.py) | Rebuild full-style data from numeric tables without executing imported commands. |
+| [`lammps/dynamics.py`](lammps/dynamics.py) | Prepare minimization, cell relaxation and MD jobs and collect trajectories. |
+| [`lammps/diffusion.py`](lammps/diffusion.py) | Project unwrapped displacements and calculate guest pair distributions. |
+| [`lammps/thermal.py`](lammps/thermal.py) | Screen NPT blocks and estimate thermal response with fit errors. |
+| [`lammps/mechanical.py`](lammps/mechanical.py) | Generate signed strains and estimate stiffness from supplied stresses. |
+
+### VASP and Bader
+
+| File | Purpose |
+| --- | --- |
+| [`vasp/__init__.py`](vasp/__init__.py) | Define separate file preparation and read modes. |
+| [`vasp/inputs.py`](vasp/inputs.py) | Produce PBE input files and an ordered list of required potentials. |
+| [`vasp/outputs.py`](vasp/outputs.py) | Check OUTCAR and XML convergence and import comparable static energies. |
+| [`vasp/adsorption_energy.py`](vasp/adsorption_energy.py) | Separate relaxed, interaction and deformation energies. |
+| [`vasp/electronic.py`](vasp/electronic.py) | Parse DOS and estimate sampled band edges with occupation checks. |
+| [`bader/__init__.py`](bader/__init__.py) | Define the independent partition and import operations. |
+| [`bader/partition.py`](bader/partition.py) | Verify a reference grid, run a confirmed partition and store ACF output. |
+| [`bader/analysis.py`](bader/analysis.py) | Map electron counts to atoms and check charge conservation. |

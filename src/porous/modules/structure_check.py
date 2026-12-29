@@ -320,7 +320,7 @@ class Structures:
                 else ["Incomplete: unresolved topology or stacking. Do not assume a registry."],
             )
         if n == "simulate_pxrd":
-            from .pxrd import simulate
+            from .pymatgen.pxrd import simulate
 
             return simulate(self, a, wd, path, m, sid)
         return self.geometry(n, a, wd, path, report, m)

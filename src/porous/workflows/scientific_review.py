@@ -4,7 +4,7 @@ import json
 import math
 
 from porous.modules.catalog import DATA
-from porous.modules.gcmc import pascal
+from porous.modules.raspa3.gcmc import pascal
 
 
 def library():

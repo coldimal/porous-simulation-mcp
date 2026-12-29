@@ -11,11 +11,12 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator as Validator
 
+from porous.core.registry import configure, translate
 from porous.contracts import CORE, TOOLS
 from porous.modules import engines as eng
 from porous.modules.engines import Fault, require
 from porous.modules.health import Health
-from porous.modules.pore_geometry import Geometry
+from porous.modules.zeopp.pore_geometry import Geometry
 from porous.modules.structure_check import Structures
 from porous.modules.util.common import (
     LIMIT,
@@ -43,6 +44,8 @@ class App(Store, Structures, Geometry, Health, Validation):
         *,
         adsorption=False,
         analysis=False,
+        compat=None,
+        packages=(),
     ):
         require(
             not (testing and (adsorption or analysis)),
@@ -66,6 +69,11 @@ class App(Store, Structures, Geometry, Health, Validation):
             from porous.modules.analysis import TOOLS as postprocess
 
             self.tools.update(postprocess)
+        self.handlers = {}
+        configure(self, compat or ("modern" if packages else "legacy"), packages)
+        if packages:
+            from porous.core.registry import install
+            install(self)
         self.db = sqlite3.connect(
             self.base / "objects.db", isolation_level=None, timeout=20
         )
@@ -77,6 +85,18 @@ class App(Store, Structures, Geometry, Health, Validation):
         require(n in self.tools, "Unregistered tool", "CAPABILITY_UNAVAILABLE")
         ensure_finite(a)
         check(self.tools[n]["inputSchema"], a)
+        key = self.names[n]
+        return translate(self, key, self._run(key, a))
+
+    def _run(self, n, a):
+        if n in self.handlers:
+            from porous.core.results import invoke
+            return invoke(self, n, a)
+        if self.packages and n in ("recommend_workflow", "catalog"):
+            from porous.workflows.multiengine import route
+            answer = route(self, n, a)
+            if answer is not None:
+                return answer
         if n == "health_check":
             return self.health()
         if n == "list_objects":
@@ -86,7 +106,7 @@ class App(Store, Structures, Geometry, Health, Validation):
 
             if n in analysis.TOOLS:
                 return analysis.dispatch(n, a)
-        if n not in CORE and self.adsorption:
+        if n not in CORE and (self.adsorption or self.packages):
             from porous.modules.registry import dispatch
 
             return dispatch(self, n, a)
@@ -111,7 +131,7 @@ class App(Store, Structures, Geometry, Health, Validation):
     def call(self, n, a):
         try:
             r = self.run(n, a)
-            if size(r) > LIMIT and self.adsorption and n not in CORE:
+            if size(r) > LIMIT and (self.adsorption or self.packages) and n not in CORE:
                 uri = self.save(r)
                 if "job" in r and "steps" in r:
                     r = dict(

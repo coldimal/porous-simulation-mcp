@@ -58,6 +58,7 @@ class Store:
                 "curate_structure": "pymatgen",
                 "register_structure": "ase",
             }
+            key = self.names.get(key,key)
             folder = dirs.get(key, "model-context-protocol" if key in CORE else key)
             require(folder not in (".", ".."), "Unsafe path", "PATH_NOT_ALLOWED")
             manuals = json.loads(
@@ -79,7 +80,7 @@ class Store:
         }.get(group)
         require(kind, "Unknown collection", "NOT_FOUND")
         require(not suffix or kind == "structure_model", "Invalid file resource", "NOT_FOUND")
-        if kind == "job" and self.adsorption:
+        if kind == "job" and (self.adsorption or self.packages):
             from porous.modules.util.comm import lock, refresh
 
             with lock(self):
@@ -94,7 +95,7 @@ class Store:
         f = a.get("filter", {})
         limit = a.get("limit", 50)
         rows = []
-        if k == "job" and self.adsorption:
+        if k == "job" and (self.adsorption or self.packages):
             from porous.modules.util.comm import lock, refresh
 
             with lock(self):

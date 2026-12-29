@@ -4,7 +4,7 @@ import pytest
 
 from porous.init_mcp import dispatch
 from porous.modules.engines import Fault
-from porous.modules.import_raspa3_output import verify_cutoffs
+from porous.modules.raspa3.import_raspa3_output import verify_cutoffs
 from porous.modules.util.common import size
 from porous.service import App
 from porous.workflows.scientific_review import library, review

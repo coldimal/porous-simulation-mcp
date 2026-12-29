@@ -56,13 +56,19 @@ def snapshot(j, plan):
 def prepare(app, args, task, prepared):
     plan, cache = prepared
     plan.update(task=task, protocol_version="0.3")
-    from porous.workflows.scientific_review import review_plan
+    from porous.core.jobs import LOCAL
+    from porous.core.jobs import review as review_plan
 
     plan["scientific_review"] = review_plan(plan)
     key = token(plan)
     with lock(app):
         if "replace_job_id" in args:
             old = refresh(app, app.get(args["replace_job_id"], "job"))
+            require(
+                old.get("engine", "raspa3") == LOCAL.get(task, "raspa3"),
+                "Different engine profile.",
+                "CONFLICT",
+            )
             require(old["state"] == "prepared", "Only prepared jobs can be replaced.", "CONFLICT")
             save(app, old, "cancelled", "Superseded by revised parameters.")
         row = app.db.execute(
@@ -90,7 +96,7 @@ def prepare(app, args, task, prepared):
         j = dict(
             job_id=jid,
             calculation_id=cid,
-            **({} if task == "assign_charges" else dict(engine="raspa3")),
+            **({} if task == "assign_charges" else dict(engine=LOCAL.get(task, "raspa3"))),
             state="prepared",
             prepared_at=iso(now),
             created_at=iso(now),
@@ -106,7 +112,7 @@ def prepare(app, args, task, prepared):
         app.put(jid, "job", j)
         provenance = dict(
             engine=plan["engine"],
-            profile="adsorption",
+            profile=LOCAL.get(task, "adsorption"),
             parameters=plan,
             input_hashes=[
                 "sha256:" + plan["input_uri"].split("/")[-1],
@@ -161,6 +167,12 @@ def manage(app, name, args):
     jid = args["job_id"]
     with lock(app):
         j = refresh(app, app.get(jid, "job"))
+        engine = j.get("engine", "raspa3")
+        require(
+            engine in app.packages or (engine == "raspa3" and app.adsorption),
+            "Enable the original job profile.",
+            "CAPABILITY_UNAVAILABLE",
+        )
         result = app.get("result_" + jid, "result")
         if name == "get_job_status":
             return dict(
@@ -169,17 +181,25 @@ def manage(app, name, args):
             )
         if name == "get_job_result":
             if "direction" in args:
-                from ..mixture import selectivity
+                from ..raspa3.mixture import selectivity
 
-                steps = [step for step in result["steps"]
-                         if "components" in step.get("result", {}) and step.get("state") in ("succeeded", "partial")]
+                steps = [
+                    step
+                    for step in result["steps"]
+                    if "components" in step.get("result", {})
+                    and step.get("state") in ("succeeded", "partial")
+                ]
                 require(len(steps) == 1, "Need one verified mixture point.", "VALIDATION_FAILED")
                 step = steps[0]
                 values = step["result"]["components"]
-                require(set(args["direction"]) <= values.keys(), "Unknown gas in requested direction.")
+                require(
+                    set(args["direction"]) <= values.keys(), "Unknown gas in requested direction."
+                )
                 # Recompute only in the response. Preserve the original job and its requested ratio.
                 step["result"]["selectivity"] = dict(
-                    selectivity(values, args["direction"]), source_job_id=jid, resource_uri=step["raw_uri"]
+                    selectivity(values, args["direction"]),
+                    source_job_id=jid,
+                    resource_uri=step["raw_uri"],
                 )
             return dict(job=j, **result)
         if name == "cancel_job":
@@ -211,19 +231,27 @@ def manage(app, name, args):
                 "Prepare again using protocol 0.3.",
                 "CONFIRMATION_REQUIRED",
             )
-            from porous.workflows.scientific_review import review_plan
+            from porous.core.jobs import LOCAL
+            from porous.core.jobs import review as review_plan
 
             require(
                 plan.get("scientific_review") == review_plan(plan),
                 "Scientific review changed or missing. Prepare again.",
                 "CONFIRMATION_REQUIRED",
             )
+            from porous.core.capabilities import fingerprint
+
             from ..charges import eqeq_info
 
+            require(LOCAL.get(plan["task"], "raspa3") == engine, "Unexpected job type.")
             current = (
-                eqeq_info()[1]
-                if plan["task"] == "assign_charges"
-                else (available() and digest(binary().read_bytes()))
+                fingerprint(engine)
+                if engine in LOCAL.values()
+                else (
+                    eqeq_info()[1]
+                    if plan["task"] == "assign_charges"
+                    else (available() and digest(binary().read_bytes()))
+                )
             )
             require(
                 current == plan["executable_sha256"],

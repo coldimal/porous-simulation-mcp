@@ -187,39 +187,13 @@ def inventory(adsorption=False):
 
 
 def checker(wd, path):
-    program = """import json,sys
-from mofchecker import MOFChecker
-m=MOFChecker.from_cif(sys.argv[1],symprec=0.01)
-print(json.dumps({k:bool(getattr(m,k)) for k in ('has_atomic_overlaps','has_carbon','has_metal','has_hydrogen','has_lone_molecule')}))
-"""
-    raw = execute([CHECK, "-I", "-c", program, path], wd)
-    return json.loads(raw.strip().splitlines()[-1])
+    from .mofchecker import checker as run
+    return run(wd, path)
 
 
 def mofid(wd, path):
-    env = os.environ.copy()
-    env.update(
-        PATH=str(java().parent) + ":" + env["PATH"],
-        PYTHONPATH=str(DEP / "lib"),
-        BABEL_DATADIR=str(MID / "openbabel/data"),
-        BABEL_LIBDIR=str(MID / "openbabel/build/lib"),
-    )
-    program = 'from mofid.run_mofid import cif2mofid;import json;print(json.dumps(cif2mofid("input.cif")))'
-    shutil.copyfile(path, wd / "input.cif")
-    raw = execute([sys.executable, "-s", "-c", program], wd, env=env)
-    try:
-        result = json.loads(raw.strip().splitlines()[-1])
-    except Exception:
-        raise Fault("ENGINE_FAILED", "Invalid MOFid response")
-    require(
-        result.get("mofid")
-        and result.get("mofkey")
-        and result.get("topology") not in (None, "NA", "ERROR", "TIMEOUT", "UNKNOWN")
-        and not result["mofid"].startswith("*"),
-        "MOF topology or fragments unresolved",
-        "VALIDATION_FAILED",
-    )
-    return result
+    from .mofid import mofid as run
+    return run(wd, path)
 
 
 def number(raw, key):

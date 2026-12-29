@@ -20,7 +20,7 @@ async def sample(workspace, test=False, filtered=False):
     params = StdioConnectionParams(
         server_params=StdioServerParameters(
             command=sys.executable,
-            args=["server.py", "--workspace", workspace]
+            args=["server.py", "--compat", "legacy", "--workspace", workspace]
             + (["--validation-only"] if test else []),
             cwd=str(root),
         ),

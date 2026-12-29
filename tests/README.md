@@ -27,3 +27,9 @@ Run `python -m pytest -q tests/test_analysis.py` from the repository root for nu
 | [`budget.json`](budget.json) | Set tool-list byte and ADK token thresholds independently of API spending. |
 | [`fixtures/`](fixtures/README.md) | Browse protocol examples, invalid inputs and the upstream schema. |
 | [`integrate_test/`](integrate_test/README.md) | Check prerequisites and commands for integration tests and opt-in engine runs. |
+
+### Software integration
+
+| File | Purpose |
+| --- | --- |
+| [`test_multiengine.py`](test_multiengine.py) | Check profile isolation, dual-material inputs, synthetic observables and recovery. |

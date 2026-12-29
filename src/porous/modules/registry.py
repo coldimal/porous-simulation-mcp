@@ -14,7 +14,7 @@ from porous.contracts import (
     wrap,
 )
 
-from . import diffusion, henry, mixture
+from .raspa3 import diffusion, henry, mixture
 from .recommend_workflow import fields as recommendation_fields, recommend
 
 CYCLES = num("Production cycles, at least five blocks", 10, 10**8, "integer")
@@ -317,8 +317,8 @@ def dispatch(app, name, args):
         return plot(app, args["source_id"], args.get("log_x", False))
     from .catalog import catalog
     from .charges import sites
-    from .gcmc import build, single
-    from .import_raspa3_output import read_output
+    from .raspa3.gcmc import build, single
+    from .raspa3.import_raspa3_output import read_output
     from .util.comm import manage, prepare
 
     if name in ADAPTERS:
@@ -327,7 +327,7 @@ def dispatch(app, name, args):
         opts = {k: v for k, v in args.items() if k not in PARAMS and k != "replace_job_id"}
         return prepare(app, args, adapter.TASK, build(app, args, adapter=adapter, options=opts))
     if name == "forcefield":
-        from .forcefield import load
+        from .raspa3.forcefield import load
 
         report, _ = sites(app, args["structure_model_id"], args["cutoff_angstrom"])
         from .engines import require

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Cite the software, dataset version, split and tool profile."
 title: "Porous Simulation MCP"
 type: software
-version: "1.0.0a4"
+version: "1.0.0a5"
 date-released: 2026-12-28
 authors:
   - name: "Porous Simulation MCP contributors"

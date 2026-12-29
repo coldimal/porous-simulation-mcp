@@ -1,7 +1,7 @@
 """Prepare and reuse compatible helium Widom estimates."""
 
 from .forcefield import add_helium
-from .util.common import token
+from ..util.common import token
 
 
 def helium_step(app, sid, ff, files, p, cells, gas, exe_hash, probe):

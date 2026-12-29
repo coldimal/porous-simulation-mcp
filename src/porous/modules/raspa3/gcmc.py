@@ -6,7 +6,7 @@ from porous.contracts import obj
 from porous.modules.catalog import EXAMPLES, HE_SOURCE, available, binary
 from porous.modules.charges import sites
 from porous.modules.engines import Fault, raspa_version, require
-from porous.modules.forcefield import load
+from porous.modules.raspa3.forcefield import load
 from porous.modules.registry import PARAMS
 from porous.modules.util.common import check, digest, dump
 
@@ -237,7 +237,7 @@ def build(app, args, probe=False, adapter=None, options=None):
         "Sequential points require previous coordinates, never previous statistics.",
     )
     if isinstance(p["force_field"], str):
-        from .catalog import guest_sites, manifest
+        from ..catalog import guest_sites, manifest
 
         meta["model"] = manifest()[p["force_field"]]
         meta["guest_sources"] = {

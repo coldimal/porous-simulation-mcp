@@ -3,7 +3,7 @@
 import math
 import re
 
-from .engines import require
+from ..engines import require
 from .import_raspa3_output import PAIR, R, measure, metadata, must
 
 DESCRIPTION = "Widom Henry coefficient at T. Optional symmetric temperature offsets estimate Qst by a van't Hoff finite difference."

@@ -15,7 +15,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workspace", required=True)
     profiles = ap.add_mutually_exclusive_group()
-    profiles.add_argument("--adsorption", action="store_true")
+    profiles.add_argument("--adsorption", "--raspa3", action="store_true")
     profiles.add_argument("--validation-only", action="store_true")
     ap.add_argument("--lazy", action="store_true")
     ap.add_argument(
@@ -23,13 +23,20 @@ def main():
         action="store_true",
         help="Enable read-only numerical postprocessing",
     )
+    ap.add_argument("--compat", choices=("legacy", "modern"), default="modern")
+    for package in ("lammps", "vasp", "bader"):
+        ap.add_argument("--" + package, action="store_true")
     args = ap.parse_args()
+    packages = tuple(x for x in ("lammps", "vasp", "bader") if getattr(args, x))
+    if packages and (args.validation_only or args.compat == "legacy"):
+        ap.error("New engines require modern mode")
     app = App(
         args.workspace,
         args.validation_only,
         args.lazy,
         adsorption=args.adsorption,
         analysis=args.analysis,
+        compat=args.compat, packages=packages,
     )
     for line in sys.stdin.buffer:
         try:

@@ -2,7 +2,7 @@
 
 import math
 
-from .engines import require
+from ..engines import require
 from .import_raspa3_output import metadata, must
 
 TASK = "diffusivity"
@@ -102,7 +102,7 @@ def parse(raw, sim, path, options, app):
     result = fit(rows, options["fit_ps"])
     movie = path / "movies" / "movie.s0.pdb"
     if movie.is_file():
-        from .util.common import digest
+        from ..util.common import digest
 
         out["movie"] = dict(file=movie.name, sha256=digest(movie.read_bytes()))
     out["conditions"].pop("pressure_pa")

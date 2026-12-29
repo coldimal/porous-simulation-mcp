@@ -5,8 +5,8 @@ import math
 
 from porous.contracts import OBJECT, arr, num, obj, wrap
 
-from . import diffusion, henry, mixture
-from .engines import require
+from ..raspa3 import diffusion, henry, mixture
+from ..engines import require
 
 TOOLS = {}
 
