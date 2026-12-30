@@ -1,6 +1,6 @@
-# Quick start
+# Quick start and sample requests
 
-The 41 original rows and ADK demo use `--compat legacy`. The 19 rows marked `profile=modern` use the corresponding software switches. They are schema examples. Replace example parameters with reviewed values before any run.
+The [sample requests](cases.jsonl) cover 41 legacy cases and 19 modern cases. Use `--compat legacy` for the ADK demo and legacy cases. Enable the corresponding software switches for `profile=modern`. Replace example parameters with reviewed values before any run.
 
 Install the `verify` extra in Ubuntu WSL, then run this from the repository root in PowerShell.
 
