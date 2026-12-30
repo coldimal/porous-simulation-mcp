@@ -1,6 +1,6 @@
-# Google ADK
+# Google ADK integration
 
-Use Python 3.12+ in WSL with the `verify` extra installed. From the project root, run `python examples/google-adk/checkresult.py evidence/core-adk.json` to check core calls over stdio using ADK's `McpToolset`. No model key is needed. An existing report at that path is overwritten.
+Connect Google ADK to the local MCP server over stdio. Use Python 3.12+ in WSL with the `verify` extra installed. From the project root, run `python examples/google-adk/checkresult.py evidence/core-adk.json` to check core calls over stdio using ADK's `McpToolset`. No model key is needed. An existing report at that path is overwritten.
 
 ## Request a workflow
 
