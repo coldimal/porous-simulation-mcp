@@ -1,6 +1,6 @@
-# Choosing tests
+# Tool and integration tests
 
-Run `python -m pytest -q tests/test_analysis.py` from the repository root for numerical tools or `python -m pytest -q` for the local suite. Some integration tests require fresh run records.
+Run `python -m pytest -q tests/test_analysis.py` from the repository root for numerical tools or `python -m pytest -q` for the local suite. For tests that need fresh run records, follow the [integration checks](integrate_test/README.md).
 
 ## File guide
 
