@@ -1,6 +1,6 @@
-# Simulation examples
+# RASPA3 and Zeo++ examples
 
-Run the script in a prepared job directory, or pass its path from the repository root.
+Use `create-data.py` to export a prepared job as JSON. From the repository root, pass the job directory as the first argument.
 
 ```bash
 python datasets/create-data.py ./job -d "Estimate CO2 uptake in Cu-BTC at 323 K and 0.1 bar."
