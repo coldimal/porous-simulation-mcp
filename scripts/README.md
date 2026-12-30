@@ -1,6 +1,6 @@
-# Service and verification scripts
+# Server setup and verification
 
-Run commands from the repository root. Start a service with `bash scripts/serve.sh`. Check recorded results with [offline scoring](../benchmark/README.md) without running a simulation.
+Start the local server from the repository root with `bash scripts/serve.sh`. Check recorded results with [offline scoring](../benchmark/README.md) without running a simulation.
 
 On Windows, run `.\start.ps1 -Adsorption -Analysis` from PowerShell. Set `POROUS_WORKSPACE` to change the workspace. For a client configuration using WSL directly, replace the working directory below.
 
