@@ -1,8 +1,10 @@
 # PorousBench 1.0
 
-Run `python -m benchmark.multiengine` for 12 independent prompts or append a predictions JSONL path to score them. Use one flat row per ID with the six fields shown in `expected`. Supply the software step sequence without shared tools. Scores count exact structured matches by dimension with unit conversion for supported conditions. Missing rows score zero. Keep these controls separate from v2 and live model scores.
-
 A compact, open benchmark for numerical postprocessing and method selection in metal–organic framework (MOF) and covalent organic framework (COF) research. An item provides the numbers needed to solve it. The same system instruction and problem are used with and without MCP access. The [results report](RESULTS.md) includes regressions and an independent set of diagnostic prompts.
+
+## Multi-engine tasks
+
+Run `python -m benchmark.multiengine` for 12 independent prompts or append a predictions JSONL path to score them. Use one flat row per ID with the six fields shown in `expected`. Supply the software step sequence without shared tools. Scores count exact structured matches by dimension with unit conversion for supported conditions. Missing rows score zero. Keep these controls separate from v2 and live model scores.
 
 ## Direct scientific results
 
