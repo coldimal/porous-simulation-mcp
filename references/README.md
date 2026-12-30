@@ -1,6 +1,6 @@
-# Reference structures
+# MOF and COF reference structures
 
-Use these files for structure checks. The [planning tasks](../benchmark/v2/data/README.md) use hypothetical materials.
+Use [IRMOF-1](mof.cif) and [COF-5](cof.cif) to check structure registration and analysis. The [planning tasks](../benchmark/v2/data/README.md) use hypothetical materials.
 
 The two original CIFs were retrieved on 2026-12-20. Only the material class is visible in each filename. The server receives the structure and class hint without reference labels. No solvents, occupancies or coordinates were edited. Initial checks found no isolated components or disorder, but neither file contains complete explicit charges.
 
