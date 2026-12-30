@@ -1,6 +1,6 @@
 # Porous Simulation MCP
 
-A local MCP server for metal–organic frameworks (MOFs) and covalent organic frameworks (COFs). Connect Google ADK or another stdio client to build MOFs, inspect crystals, analyze pores and plan simulations. The server needs no model key.
+Build metal–organic frameworks (MOFs), inspect MOF and COF crystals, analyze pores and plan simulations through a local MCP server. Connect Google ADK or any stdio client without a model key.
 
 ## Quick start
 
