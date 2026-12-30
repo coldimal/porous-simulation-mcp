@@ -16,7 +16,7 @@
         "experiment",
         "simulation"
       ],
-      "description": "simulation 为主线；experiment 为可选扩展用途"
+      "description": "Use simulation for computed data. The experiment source is optional."
     },
     "material_id": {
       "type": "string",
@@ -113,5 +113,5 @@
     "created_at"
   ],
   "additionalProperties": false,
-  "description": "等温线数据集：主要承载模拟结果（source=simulation，GCMC 作业产出）；实验数据（source=experiment）为可选扩展用途，随 experimental-analysis profile 后置（2026-12-18 决策：实验分析非重点）。"
+  "description": "A GCMC isotherm uses source=simulation. Experimental data use source=experiment in the optional experimental analysis profile."
 }

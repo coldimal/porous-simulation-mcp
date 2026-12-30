@@ -1,6 +1,6 @@
 {
   "tool": "register_structure",
-  "note": "数值均为示意，非文献值",
+  "note": "Illustrative values only. No literature reference.",
   "request": {
     "source": {
       "kind": "path",
@@ -11,7 +11,7 @@
   "response": {
     "material": {
       "material_id": "mat_Example01",
-      "name": "示例材料（示意）",
+      "name": "Example material",
       "material_class": "mof",
       "aliases": [],
       "identifiers": {},

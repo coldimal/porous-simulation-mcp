@@ -71,43 +71,35 @@ def identity(name):
                 files.extend(assets)
         if predictors:
             modes.append("known_blocks")
-        for mode, subdir in zip(TASKS[name][1:], ["gen/seq_module_uncond", "gen/seq_module_cond"]):
-            paths = [
-                *common,
-                root / "logs" / subdir / "ckpt.pt",
-                root / "logs" / subdir / "config.yaml",
-            ]
-            paths.extend(
-                [
-                    root / "logs/gen/sp_module/ckpt.pt",
-                    root / "logs/gen/sp_module/config.yaml",
+        if "gen" in predictors:
+            for mode, suffix in (("unconditional", "uncond"), ("conditional", "cond")):
+                folder = root / "logs/gen" / f"seq_module_{suffix}"
+                assets = [
+                    folder / "ckpt.pt",
+                    folder / "config.yaml",
                     root / "data/seqs/vocab.json",
                     root / "models/seq_module.py",
                 ]
-            )
-            if all(p.is_file() for p in paths):
-                modes.append(mode)
-                files.extend(paths)
+                if all(p.is_file() for p in assets):
+                    modes.append(mode)
+                    files.extend(assets)
     else:
         model = root / "pretrained/mofdiff_ckpt"
-        ckpts = [*model.glob("*epoch*.ckpt"), *model.glob("state_dict.pt")]
+        encoder = root / "pretrained/bbencoder_ckpt"
         cache = root / "pretrained/bb_emb_space.pt"
         paths = [
             cache if cache.is_file() else root / "pretrained/bb_compact.npz",
-            root / "pretrained/bbencoder_ckpt/hparams.yaml",
-            root / "pretrained/bbencoder_ckpt/type_mapper.pt",
-            *(root / "pretrained/bbencoder_ckpt").glob("*.pt"),
-            *(root / "pretrained/bbencoder_ckpt").glob("*epoch*.ckpt"),
+            encoder / "type_mapper.pt",
+            model / "lattice_scaler.pt",
             root / "mofdiff/scripts/sample.py",
             root / "mofdiff/scripts/assemble.py",
-            model / "hparams.yaml",
-            model / "lattice_scaler.pt",
-            *model.glob("*.pt"),
-            *ckpts,
         ]
-        encoder = root / "pretrained/bbencoder_ckpt"
-        has_encoder = (encoder / "state_dict.pt").is_file() or any(encoder.glob("*epoch*.ckpt"))
-        if ckpts and has_encoder and all(p.is_file() for p in paths):
+        for folder in (model, encoder):
+            weights = list(folder.glob("*epoch*.ckpt"))
+            if not weights:
+                weights.append(folder / "state_dict.pt")
+            paths.extend([folder / "hparams.yaml", *folder.glob("*.pt"), *weights])
+        if all(p.is_file() for p in paths):
             files.extend(paths)
             modes.append("unconditional")
             dataset = root / "data/MetalOxo.lmdb"

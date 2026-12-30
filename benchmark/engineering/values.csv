@@ -1,219 +1,219 @@
-题号,结构,工况,量与单位,种子或基础种子,数值,区间半宽（如有）,复算一致
-L309,M0,全组,晶胞净电荷 e,,1.4428049325942993e-05,,True
-L310,C0,全组,晶胞净电荷 e,,-6.188638508319855e-07,,True
-L311,A,298 K,He 空隙率,12345,0.7461934,0.00240818,True
-L311,A,298 K,He 空隙率,22345,0.7473735,0.001683492,True
-L311,A,298 K,He 空隙率,32345,0.744494,0.002275932,True
-L312,B,294 K,He 空隙率,12345,0.8264614,0.002118006,True
-L312,B,294 K,He 空隙率,22345,0.8278219,0.002643276,True
-L312,B,294 K,He 空隙率,32345,0.8264749,0.002283811,True
-L313,A,298 K,He 空隙率,12345,0.7461934,0.00240818,True
-L313,A,298 K 1 bar,CO2 绝对 mmol/g,12346,3.522482,0.138403,True
-L313,A,298 K 1 bar,CO2 过量 mmol/g,12346,3.488034,0.138403,True
-L313,A,298 K,He 空隙率,22345,0.7473735,0.001683492,True
-L313,A,298 K 1 bar,CO2 绝对 mmol/g,22346,3.47989,0.1681965,True
-L313,A,298 K 1 bar,CO2 过量 mmol/g,22346,3.445388,0.1681965,True
-L313,A,298 K,He 空隙率,32345,0.744494,0.002275932,True
-L313,A,298 K 1 bar,CO2 绝对 mmol/g,32346,3.419588,0.2367104,True
-L313,A,298 K 1 bar,CO2 过量 mmol/g,32346,3.385219,0.2367104,True
-L314,B,294 K,He 空隙率,12345,0.8264614,0.002118006,True
-L314,B,294 K 2 bar,CO2 绝对 mmol/g,12346,2.028093,0.05241134,True
-L314,B,294 K 2 bar,CO2 过量 mmol/g,12346,1.912794,0.05241134,True
-L314,B,294 K,He 空隙率,22345,0.8278219,0.002643276,True
-L314,B,294 K 2 bar,CO2 绝对 mmol/g,22346,2.072226,0.05620123,True
-L314,B,294 K 2 bar,CO2 过量 mmol/g,22346,1.956738,0.05620123,True
-L314,B,294 K,He 空隙率,32345,0.8264749,0.002283811,True
-L314,B,294 K 2 bar,CO2 绝对 mmol/g,32346,1.976295,0.08771659,True
-L314,B,294 K 2 bar,CO2 过量 mmol/g,32346,1.860995,0.08771659,True
-L315,B,298 K,He 空隙率,12345,0.8225938,0.002107773,True
-L315,B,298 K 80 bar,methane 绝对 mmol/g,12346,18.11355,0.1617873,True
-L315,B,298 K 80 bar,methane 过量 mmol/g,12346,12.86482,0.1617873,True
-L315,B,298 K,He 空隙率,22345,0.8239519,0.002630788,True
-L315,B,298 K 80 bar,methane 绝对 mmol/g,22346,18.20558,0.1861285,True
-L315,B,298 K 80 bar,methane 过量 mmol/g,22346,12.94819,0.1861285,True
-L315,B,298 K,He 空隙率,32345,0.8226046,0.002265907,True
-L315,B,298 K 80 bar,methane 绝对 mmol/g,32346,18.16093,0.1370917,True
-L315,B,298 K 80 bar,methane 过量 mmol/g,32346,12.91213,0.1370917,True
-L316,B,298 K,He 空隙率,12345,0.8225938,0.002107773,True
-L316,B,298 K 35 bar,methane 绝对 mmol/g,12346,12.53994,0.2260701,True
-L316,B,298 K 35 bar,methane 过量 mmol/g,12346,10.42713,0.2260701,True
-L316,B,298 K,He 空隙率,22345,0.8239519,0.002630788,True
-L316,B,298 K 35 bar,methane 绝对 mmol/g,22346,12.54075,0.1833214,True
-L316,B,298 K 35 bar,methane 过量 mmol/g,22346,10.42446,0.1833214,True
-L316,B,298 K,He 空隙率,32345,0.8226046,0.002265907,True
-L316,B,298 K 35 bar,methane 绝对 mmol/g,32346,12.68533,0.2219905,True
-L316,B,298 K 35 bar,methane 过量 mmol/g,32346,10.5725,0.2219905,True
-L317,A,298 K,He 空隙率,12345,0.7461934,0.00240818,True
-L317,A,298 K 0.1 bar,CO2 绝对 mmol/g,12346,0.5682195,0.05086419,True
-L317,A,298 K 0.1 bar,CO2 过量 mmol/g,12346,0.5647918,0.05086419,True
-L317,A,298 K 0.25 bar,CO2 绝对 mmol/g,12347,1.189219,0.07887103,True
-L317,A,298 K 0.25 bar,CO2 过量 mmol/g,12347,1.180643,0.07887103,True
-L317,A,298 K 0.5 bar,CO2 绝对 mmol/g,12348,1.989471,0.1424499,True
-L317,A,298 K 0.5 bar,CO2 过量 mmol/g,12348,1.972295,0.1424499,True
-L317,A,298 K 0.75 bar,CO2 绝对 mmol/g,12349,2.677592,0.08690813,True
-L317,A,298 K 0.75 bar,CO2 过量 mmol/g,12349,2.651792,0.08690813,True
-L317,A,298 K 1 bar,CO2 绝对 mmol/g,12350,3.366663,0.1057582,True
-L317,A,298 K 1 bar,CO2 过量 mmol/g,12350,3.332216,0.1057582,True
-L317,A,全组,绝对工作容量 mmol/g,12345,2.7984435,,True
-L317,A,全组,过量工作容量 mmol/g,12345,2.7674242,,True
-L317,A,298 K,He 空隙率,22345,0.7473735,0.001683492,True
-L317,A,298 K 0.1 bar,CO2 绝对 mmol/g,22346,0.5637558,0.02016654,True
-L317,A,298 K 0.1 bar,CO2 过量 mmol/g,22346,0.5603226,0.02016654,True
-L317,A,298 K 0.25 bar,CO2 绝对 mmol/g,22347,1.16006,0.09310923,True
-L317,A,298 K 0.25 bar,CO2 过量 mmol/g,22347,1.15147,0.09310923,True
-L317,A,298 K 0.5 bar,CO2 绝对 mmol/g,22348,2.05186,0.1133535,True
-L317,A,298 K 0.5 bar,CO2 过量 mmol/g,22348,2.034657,0.1133535,True
-L317,A,298 K 0.75 bar,CO2 绝对 mmol/g,22349,2.746387,0.08076787,True
-L317,A,298 K 0.75 bar,CO2 过量 mmol/g,22349,2.720547,0.08076787,True
-L317,A,298 K 1 bar,CO2 绝对 mmol/g,22350,3.38487,0.1663614,True
-L317,A,298 K 1 bar,CO2 过量 mmol/g,22350,3.350368,0.1663614,True
-L317,A,全组,绝对工作容量 mmol/g,22345,2.8211142,,True
-L317,A,全组,过量工作容量 mmol/g,22345,2.7900454,,True
-L317,A,298 K,He 空隙率,32345,0.744494,0.002275932,True
-L317,A,298 K 0.1 bar,CO2 绝对 mmol/g,32346,0.5264545,0.0255366,True
-L317,A,298 K 0.1 bar,CO2 过量 mmol/g,32346,0.5230346,0.0255366,True
-L317,A,298 K 0.25 bar,CO2 绝对 mmol/g,32347,1.202858,0.1232997,True
-L317,A,298 K 0.25 bar,CO2 过量 mmol/g,32347,1.194301,0.1232997,True
-L317,A,298 K 0.5 bar,CO2 绝对 mmol/g,32348,1.962647,0.1021137,True
-L317,A,298 K 0.5 bar,CO2 过量 mmol/g,32348,1.94551,0.1021137,True
-L317,A,298 K 0.75 bar,CO2 绝对 mmol/g,32349,2.760213,0.1729892,True
-L317,A,298 K 0.75 bar,CO2 过量 mmol/g,32349,2.734472,0.1729892,True
-L317,A,298 K 1 bar,CO2 绝对 mmol/g,32350,3.459266,0.173472,True
-L317,A,298 K 1 bar,CO2 过量 mmol/g,32350,3.424897,0.173472,True
-L317,A,全组,绝对工作容量 mmol/g,32345,2.9328114999999997,,True
-L317,A,全组,过量工作容量 mmol/g,32345,2.9018624,,True
-L319,B,298 K,He 空隙率,12345,0.8225938,0.002107773,True
-L319,B,298 K 5 bar,methane 绝对 mmol/g,12346,2.275941,0.07686781,True
-L319,B,298 K 5 bar,methane 过量 mmol/g,12346,1.993019,0.07686781,True
-L319,B,298 K 10 bar,methane 绝对 mmol/g,12347,4.443839,0.1529482,True
-L319,B,298 K 10 bar,methane 过量 mmol/g,12347,3.871716,0.1529482,True
-L319,B,298 K 20 bar,methane 绝对 mmol/g,12348,8.409614,0.1349253,True
-L319,B,298 K 20 bar,methane 过量 mmol/g,12348,7.240123,0.1349253,True
-L319,B,298 K 35 bar,methane 绝对 mmol/g,12349,12.62282,0.2875212,True
-L319,B,298 K 35 bar,methane 过量 mmol/g,12349,10.51001,0.2875212,True
-L319,B,298 K 80 bar,methane 绝对 mmol/g,12350,18.10796,0.3138132,True
-L319,B,298 K 80 bar,methane 过量 mmol/g,12350,12.85923,0.3138132,True
-L319,B,全组,绝对工作容量 mmol/g,12345,15.832018999999999,,True
-L319,B,全组,过量工作容量 mmol/g,12345,10.866211,,True
-L319,B,298 K,He 空隙率,22345,0.8239519,0.002630788,True
-L319,B,298 K 5 bar,methane 绝对 mmol/g,22346,2.369502,0.07258964,True
-L319,B,298 K 5 bar,methane 过量 mmol/g,22346,2.086112,0.07258964,True
-L319,B,298 K 10 bar,methane 绝对 mmol/g,22347,4.441793,0.06955377,True
-L319,B,298 K 10 bar,methane 过量 mmol/g,22347,3.868725,0.06955377,True
-L319,B,298 K 20 bar,methane 绝对 mmol/g,22348,8.376295,0.1980057,True
-L319,B,298 K 20 bar,methane 过量 mmol/g,22348,7.204873,0.1980057,True
-L319,B,298 K 35 bar,methane 绝对 mmol/g,22349,12.76184,0.2914146,True
-L319,B,298 K 35 bar,methane 过量 mmol/g,22349,10.64555,0.2914146,True
-L319,B,298 K 80 bar,methane 绝对 mmol/g,22350,18.11277,0.2356813,True
-L319,B,298 K 80 bar,methane 过量 mmol/g,22350,12.85537,0.2356813,True
-L319,B,全组,绝对工作容量 mmol/g,22345,15.743268,,True
-L319,B,全组,过量工作容量 mmol/g,22345,10.769258,,True
-L319,B,298 K,He 空隙率,32345,0.8226046,0.002265907,True
-L319,B,298 K 5 bar,methane 绝对 mmol/g,32346,2.332415,0.06778729,True
-L319,B,298 K 5 bar,methane 过量 mmol/g,32346,2.049489,0.06778729,True
-L319,B,298 K 10 bar,methane 绝对 mmol/g,32347,4.50106,0.06788774,True
-L319,B,298 K 10 bar,methane 过量 mmol/g,32347,3.928929,0.06788774,True
-L319,B,298 K 20 bar,methane 绝对 mmol/g,32348,8.383537,0.1209516,True
-L319,B,298 K 20 bar,methane 过量 mmol/g,32348,7.21403,0.1209516,True
-L319,B,298 K 35 bar,methane 绝对 mmol/g,32349,12.57063,0.09594551,True
-L319,B,298 K 35 bar,methane 过量 mmol/g,32349,10.45779,0.09594551,True
-L319,B,298 K 80 bar,methane 绝对 mmol/g,32350,18.04665,0.1479883,True
-L319,B,298 K 80 bar,methane 过量 mmol/g,32350,12.79785,0.1479883,True
-L319,B,全组,绝对工作容量 mmol/g,32345,15.714234999999999,,True
-L319,B,全组,过量工作容量 mmol/g,32345,10.748361000000001,,True
-L320,B,294 K,He 空隙率,12345,0.8264614,0.002118006,True
-L320,B,294 K 1 bar,CO2 绝对 mmol/g,12346,0.9763267,0.0271248,True
-L320,B,294 K 1 bar,CO2 过量 mmol/g,12346,0.9190109,0.0271248,True
-L320,B,294 K 2 bar,CO2 绝对 mmol/g,12347,1.962948,0.1139746,True
-L320,B,294 K 2 bar,CO2 过量 mmol/g,12347,1.84765,0.1139746,True
-L320,B,294 K 3 bar,CO2 绝对 mmol/g,12348,3.104117,0.1407695,True
-L320,B,294 K 3 bar,CO2 过量 mmol/g,12348,2.930152,0.1407695,True
-L320,B,294 K 4 bar,CO2 绝对 mmol/g,12349,4.229114,0.1187096,True
-L320,B,294 K 4 bar,CO2 过量 mmol/g,12349,3.995779,0.1187096,True
-L320,B,294 K 5 bar,CO2 绝对 mmol/g,12350,5.491448,0.2405762,True
-L320,B,294 K 5 bar,CO2 过量 mmol/g,12350,5.198019,0.2405762,True
-L320,B,全组,绝对工作容量 mmol/g,12345,4.515121300000001,,True
-L320,B,全组,过量工作容量 mmol/g,12345,4.2790081,,True
-L320,B,294 K,He 空隙率,22345,0.8278219,0.002643276,True
-L320,B,294 K 1 bar,CO2 绝对 mmol/g,22346,0.9825294,0.03507188,True
-L320,B,294 K 1 bar,CO2 过量 mmol/g,22346,0.9251193,0.03507188,True
-L320,B,294 K 2 bar,CO2 绝对 mmol/g,22347,2.005263,0.108243,True
-L320,B,294 K 2 bar,CO2 过量 mmol/g,22347,1.889775,0.108243,True
-L320,B,294 K 3 bar,CO2 绝对 mmol/g,22348,3.161533,0.1001619,True
-L320,B,294 K 3 bar,CO2 过量 mmol/g,22348,2.987281,0.1001619,True
-L320,B,294 K 4 bar,CO2 绝对 mmol/g,22349,4.24847,0.1850785,True
-L320,B,294 K 4 bar,CO2 过量 mmol/g,22349,4.014749,0.1850785,True
-L320,B,294 K 5 bar,CO2 绝对 mmol/g,22350,5.621153,0.3122733,True
-L320,B,294 K 5 bar,CO2 过量 mmol/g,22350,5.327241,0.3122733,True
-L320,B,全组,绝对工作容量 mmol/g,22345,4.6386236,,True
-L320,B,全组,过量工作容量 mmol/g,22345,4.4021217,,True
-L320,B,294 K,He 空隙率,32345,0.8264749,0.002283811,True
-L320,B,294 K 1 bar,CO2 绝对 mmol/g,32346,0.9546984,0.05795745,True
-L320,B,294 K 1 bar,CO2 过量 mmol/g,32346,0.8973817,0.05795745,True
-L320,B,294 K 2 bar,CO2 绝对 mmol/g,32347,2.090542,0.07518669,True
-L320,B,294 K 2 bar,CO2 过量 mmol/g,32347,1.975242,0.07518669,True
-L320,B,294 K 3 bar,CO2 绝对 mmol/g,32348,3.030237,0.1308095,True
-L320,B,294 K 3 bar,CO2 过量 mmol/g,32348,2.856269,0.1308095,True
-L320,B,294 K 4 bar,CO2 绝对 mmol/g,32349,4.239019,0.138167,True
-L320,B,294 K 4 bar,CO2 过量 mmol/g,32349,4.00568,0.138167,True
-L320,B,294 K 5 bar,CO2 绝对 mmol/g,32350,5.490831,0.1968805,True
-L320,B,294 K 5 bar,CO2 过量 mmol/g,32350,5.197397,0.1968805,True
-L320,B,全组,绝对工作容量 mmol/g,32345,4.5361326,,True
-L320,B,全组,过量工作容量 mmol/g,32345,4.3000153,,True
-L322,B,294 K,He 空隙率,12345,0.8264614,0.002118006,True
-L322,B,294 K 0.62 bar,CO2 绝对 mmol/g,12346,0.2934436,0.009150825,True
-L322,B,294 K 0.62 bar,CO2 过量 mmol/g,12346,0.2757348,0.009150825,True
-L322,B,294 K 0.62 bar,methane 绝对 mmol/g,12346,0.1505538,0.00999959,True
-L322,B,294 K 0.62 bar,methane 过量 mmol/g,12346,0.132845,0.00999959,True
-L322,B,294 K 0.62 bar,选择性 methane/CO2,12346,0.5130587274692648,,True
-L322,B,294 K,He 空隙率,22345,0.8278219,0.002643276,True
-L322,B,294 K 0.62 bar,CO2 绝对 mmol/g,22346,0.2878904,0.01531696,True
-L322,B,294 K 0.62 bar,CO2 过量 mmol/g,22346,0.2701524,0.01531696,True
-L322,B,294 K 0.62 bar,methane 绝对 mmol/g,22346,0.1519178,0.006844313,True
-L322,B,294 K 0.62 bar,methane 过量 mmol/g,22346,0.1341798,0.006844313,True
-L322,B,294 K 0.62 bar,选择性 methane/CO2,22346,0.5276931776815066,,True
-L322,B,294 K,He 空隙率,32345,0.8264749,0.002283811,True
-L322,B,294 K 0.62 bar,CO2 绝对 mmol/g,32346,0.2890919,0.03489375,True
-L322,B,294 K 0.62 bar,CO2 过量 mmol/g,32346,0.2713828,0.03489375,True
-L322,B,294 K 0.62 bar,methane 绝对 mmol/g,32346,0.1598741,0.01104168,True
-L322,B,294 K 0.62 bar,methane 过量 mmol/g,32346,0.142165,0.01104168,True
-L322,B,294 K 0.62 bar,选择性 methane/CO2,32346,0.5530217207746049,,True
-L323,B,294 K,He 空隙率,12345,0.8264614,0.002118006,True
-L323,B,294 K 2 bar,CO2 绝对 mmol/g,12346,0.970806,0.05715218,True
-L323,B,294 K 2 bar,CO2 过量 mmol/g,12346,0.9133727,0.05715218,True
-L323,B,294 K 2 bar,methane 绝对 mmol/g,12346,0.5059271,0.01290711,True
-L323,B,294 K 2 bar,methane 过量 mmol/g,12346,0.4484939,0.01290711,True
-L323,B,294 K 2 bar,选择性 CO2/methane,12346,1.9188653859419669,,True
-L323,B,294 K,He 空隙率,22345,0.8278219,0.002643276,True
-L323,B,294 K 2 bar,CO2 绝对 mmol/g,22346,0.9648306,0.02036432,True
-L323,B,294 K 2 bar,CO2 过量 mmol/g,22346,0.9073028,0.02036432,True
-L323,B,294 K 2 bar,methane 绝对 mmol/g,22346,0.4937815,0.02146783,True
-L323,B,294 K 2 bar,methane 过量 mmol/g,22346,0.4362537,0.02146783,True
-L323,B,294 K 2 bar,选择性 CO2/methane,22346,1.9539626332699787,,True
-L323,B,294 K,He 空隙率,32345,0.8264749,0.002283811,True
-L323,B,294 K 2 bar,CO2 绝对 mmol/g,32346,0.9866537,0.0556168,True
-L323,B,294 K 2 bar,CO2 过量 mmol/g,32346,0.9292195,0.0556168,True
-L323,B,294 K 2 bar,methane 绝对 mmol/g,32346,0.5033291,0.00981502,True
-L323,B,294 K 2 bar,methane 过量 mmol/g,32346,0.4458949,0.00981502,True
-L323,B,294 K 2 bar,选择性 CO2/methane,32346,1.9602556259910267,,True
-L324,B,294 K,He 空隙率,12345,0.8264614,0.002118006,True
-L324,B,294 K 5 bar,CO2 绝对 mmol/g,12346,2.528142,0.1313353,True
-L324,B,294 K 5 bar,CO2 过量 mmol/g,12346,2.38285,0.1313353,True
-L324,B,294 K 5 bar,methane 绝对 mmol/g,12346,1.249993,0.01474132,True
-L324,B,294 K 5 bar,methane 过量 mmol/g,12346,1.104701,0.01474132,True
-L324,B,294 K 5 bar,选择性 methane/CO2,12346,0.49443148367457207,,True
-L324,B,294 K,He 空隙率,22345,0.8278219,0.002643276,True
-L324,B,294 K 5 bar,CO2 绝对 mmol/g,22346,2.528109,0.06976249,True
-L324,B,294 K 5 bar,CO2 过量 mmol/g,22346,2.382578,0.06976249,True
-L324,B,294 K 5 bar,methane 绝对 mmol/g,22346,1.258794,0.04395252,True
-L324,B,294 K 5 bar,methane 过量 mmol/g,22346,1.113263,0.04395252,True
-L324,B,294 K 5 bar,选择性 methane/CO2,22346,0.4979191957308802,,True
-L324,B,294 K,He 空隙率,32345,0.8264749,0.002283811,True
-L324,B,294 K 5 bar,CO2 绝对 mmol/g,32346,2.432958,0.06177108,True
-L324,B,294 K 5 bar,CO2 过量 mmol/g,32346,2.287664,0.06177108,True
-L324,B,294 K 5 bar,methane 绝对 mmol/g,32346,1.263957,0.03285746,True
-L324,B,294 K 5 bar,methane 过量 mmol/g,32346,1.118663,0.03285746,True
-L324,B,294 K 5 bar,选择性 methane/CO2,32346,0.5195145168967158,,True
+case_id,structure,conditions,quantity_and_unit,seed_or_base_seed,value,interval_half_width,rerun_match
+L309,M0,All groups,Net cell charge (e),,1.4428049325942993e-05,,True
+L310,C0,All groups,Net cell charge (e),,-6.188638508319855e-07,,True
+L311,A,298 K,He void fraction,12345,0.7461934,0.00240818,True
+L311,A,298 K,He void fraction,22345,0.7473735,0.001683492,True
+L311,A,298 K,He void fraction,32345,0.744494,0.002275932,True
+L312,B,294 K,He void fraction,12345,0.8264614,0.002118006,True
+L312,B,294 K,He void fraction,22345,0.8278219,0.002643276,True
+L312,B,294 K,He void fraction,32345,0.8264749,0.002283811,True
+L313,A,298 K,He void fraction,12345,0.7461934,0.00240818,True
+L313,A,298 K 1 bar,CO2 absolute mmol/g,12346,3.522482,0.138403,True
+L313,A,298 K 1 bar,CO2 excess mmol/g,12346,3.488034,0.138403,True
+L313,A,298 K,He void fraction,22345,0.7473735,0.001683492,True
+L313,A,298 K 1 bar,CO2 absolute mmol/g,22346,3.47989,0.1681965,True
+L313,A,298 K 1 bar,CO2 excess mmol/g,22346,3.445388,0.1681965,True
+L313,A,298 K,He void fraction,32345,0.744494,0.002275932,True
+L313,A,298 K 1 bar,CO2 absolute mmol/g,32346,3.419588,0.2367104,True
+L313,A,298 K 1 bar,CO2 excess mmol/g,32346,3.385219,0.2367104,True
+L314,B,294 K,He void fraction,12345,0.8264614,0.002118006,True
+L314,B,294 K 2 bar,CO2 absolute mmol/g,12346,2.028093,0.05241134,True
+L314,B,294 K 2 bar,CO2 excess mmol/g,12346,1.912794,0.05241134,True
+L314,B,294 K,He void fraction,22345,0.8278219,0.002643276,True
+L314,B,294 K 2 bar,CO2 absolute mmol/g,22346,2.072226,0.05620123,True
+L314,B,294 K 2 bar,CO2 excess mmol/g,22346,1.956738,0.05620123,True
+L314,B,294 K,He void fraction,32345,0.8264749,0.002283811,True
+L314,B,294 K 2 bar,CO2 absolute mmol/g,32346,1.976295,0.08771659,True
+L314,B,294 K 2 bar,CO2 excess mmol/g,32346,1.860995,0.08771659,True
+L315,B,298 K,He void fraction,12345,0.8225938,0.002107773,True
+L315,B,298 K 80 bar,Methane absolute mmol/g,12346,18.11355,0.1617873,True
+L315,B,298 K 80 bar,Methane excess mmol/g,12346,12.86482,0.1617873,True
+L315,B,298 K,He void fraction,22345,0.8239519,0.002630788,True
+L315,B,298 K 80 bar,Methane absolute mmol/g,22346,18.20558,0.1861285,True
+L315,B,298 K 80 bar,Methane excess mmol/g,22346,12.94819,0.1861285,True
+L315,B,298 K,He void fraction,32345,0.8226046,0.002265907,True
+L315,B,298 K 80 bar,Methane absolute mmol/g,32346,18.16093,0.1370917,True
+L315,B,298 K 80 bar,Methane excess mmol/g,32346,12.91213,0.1370917,True
+L316,B,298 K,He void fraction,12345,0.8225938,0.002107773,True
+L316,B,298 K 35 bar,Methane absolute mmol/g,12346,12.53994,0.2260701,True
+L316,B,298 K 35 bar,Methane excess mmol/g,12346,10.42713,0.2260701,True
+L316,B,298 K,He void fraction,22345,0.8239519,0.002630788,True
+L316,B,298 K 35 bar,Methane absolute mmol/g,22346,12.54075,0.1833214,True
+L316,B,298 K 35 bar,Methane excess mmol/g,22346,10.42446,0.1833214,True
+L316,B,298 K,He void fraction,32345,0.8226046,0.002265907,True
+L316,B,298 K 35 bar,Methane absolute mmol/g,32346,12.68533,0.2219905,True
+L316,B,298 K 35 bar,Methane excess mmol/g,32346,10.5725,0.2219905,True
+L317,A,298 K,He void fraction,12345,0.7461934,0.00240818,True
+L317,A,298 K 0.1 bar,CO2 absolute mmol/g,12346,0.5682195,0.05086419,True
+L317,A,298 K 0.1 bar,CO2 excess mmol/g,12346,0.5647918,0.05086419,True
+L317,A,298 K 0.25 bar,CO2 absolute mmol/g,12347,1.189219,0.07887103,True
+L317,A,298 K 0.25 bar,CO2 excess mmol/g,12347,1.180643,0.07887103,True
+L317,A,298 K 0.5 bar,CO2 absolute mmol/g,12348,1.989471,0.1424499,True
+L317,A,298 K 0.5 bar,CO2 excess mmol/g,12348,1.972295,0.1424499,True
+L317,A,298 K 0.75 bar,CO2 absolute mmol/g,12349,2.677592,0.08690813,True
+L317,A,298 K 0.75 bar,CO2 excess mmol/g,12349,2.651792,0.08690813,True
+L317,A,298 K 1 bar,CO2 absolute mmol/g,12350,3.366663,0.1057582,True
+L317,A,298 K 1 bar,CO2 excess mmol/g,12350,3.332216,0.1057582,True
+L317,A,All groups,Absolute working capacity mmol/g,12345,2.7984435,,True
+L317,A,All groups,Excess working capacity mmol/g,12345,2.7674242,,True
+L317,A,298 K,He void fraction,22345,0.7473735,0.001683492,True
+L317,A,298 K 0.1 bar,CO2 absolute mmol/g,22346,0.5637558,0.02016654,True
+L317,A,298 K 0.1 bar,CO2 excess mmol/g,22346,0.5603226,0.02016654,True
+L317,A,298 K 0.25 bar,CO2 absolute mmol/g,22347,1.16006,0.09310923,True
+L317,A,298 K 0.25 bar,CO2 excess mmol/g,22347,1.15147,0.09310923,True
+L317,A,298 K 0.5 bar,CO2 absolute mmol/g,22348,2.05186,0.1133535,True
+L317,A,298 K 0.5 bar,CO2 excess mmol/g,22348,2.034657,0.1133535,True
+L317,A,298 K 0.75 bar,CO2 absolute mmol/g,22349,2.746387,0.08076787,True
+L317,A,298 K 0.75 bar,CO2 excess mmol/g,22349,2.720547,0.08076787,True
+L317,A,298 K 1 bar,CO2 absolute mmol/g,22350,3.38487,0.1663614,True
+L317,A,298 K 1 bar,CO2 excess mmol/g,22350,3.350368,0.1663614,True
+L317,A,All groups,Absolute working capacity mmol/g,22345,2.8211142,,True
+L317,A,All groups,Excess working capacity mmol/g,22345,2.7900454,,True
+L317,A,298 K,He void fraction,32345,0.744494,0.002275932,True
+L317,A,298 K 0.1 bar,CO2 absolute mmol/g,32346,0.5264545,0.0255366,True
+L317,A,298 K 0.1 bar,CO2 excess mmol/g,32346,0.5230346,0.0255366,True
+L317,A,298 K 0.25 bar,CO2 absolute mmol/g,32347,1.202858,0.1232997,True
+L317,A,298 K 0.25 bar,CO2 excess mmol/g,32347,1.194301,0.1232997,True
+L317,A,298 K 0.5 bar,CO2 absolute mmol/g,32348,1.962647,0.1021137,True
+L317,A,298 K 0.5 bar,CO2 excess mmol/g,32348,1.94551,0.1021137,True
+L317,A,298 K 0.75 bar,CO2 absolute mmol/g,32349,2.760213,0.1729892,True
+L317,A,298 K 0.75 bar,CO2 excess mmol/g,32349,2.734472,0.1729892,True
+L317,A,298 K 1 bar,CO2 absolute mmol/g,32350,3.459266,0.173472,True
+L317,A,298 K 1 bar,CO2 excess mmol/g,32350,3.424897,0.173472,True
+L317,A,All groups,Absolute working capacity mmol/g,32345,2.9328114999999997,,True
+L317,A,All groups,Excess working capacity mmol/g,32345,2.9018624,,True
+L319,B,298 K,He void fraction,12345,0.8225938,0.002107773,True
+L319,B,298 K 5 bar,Methane absolute mmol/g,12346,2.275941,0.07686781,True
+L319,B,298 K 5 bar,Methane excess mmol/g,12346,1.993019,0.07686781,True
+L319,B,298 K 10 bar,Methane absolute mmol/g,12347,4.443839,0.1529482,True
+L319,B,298 K 10 bar,Methane excess mmol/g,12347,3.871716,0.1529482,True
+L319,B,298 K 20 bar,Methane absolute mmol/g,12348,8.409614,0.1349253,True
+L319,B,298 K 20 bar,Methane excess mmol/g,12348,7.240123,0.1349253,True
+L319,B,298 K 35 bar,Methane absolute mmol/g,12349,12.62282,0.2875212,True
+L319,B,298 K 35 bar,Methane excess mmol/g,12349,10.51001,0.2875212,True
+L319,B,298 K 80 bar,Methane absolute mmol/g,12350,18.10796,0.3138132,True
+L319,B,298 K 80 bar,Methane excess mmol/g,12350,12.85923,0.3138132,True
+L319,B,All groups,Absolute working capacity mmol/g,12345,15.832018999999999,,True
+L319,B,All groups,Excess working capacity mmol/g,12345,10.866211,,True
+L319,B,298 K,He void fraction,22345,0.8239519,0.002630788,True
+L319,B,298 K 5 bar,Methane absolute mmol/g,22346,2.369502,0.07258964,True
+L319,B,298 K 5 bar,Methane excess mmol/g,22346,2.086112,0.07258964,True
+L319,B,298 K 10 bar,Methane absolute mmol/g,22347,4.441793,0.06955377,True
+L319,B,298 K 10 bar,Methane excess mmol/g,22347,3.868725,0.06955377,True
+L319,B,298 K 20 bar,Methane absolute mmol/g,22348,8.376295,0.1980057,True
+L319,B,298 K 20 bar,Methane excess mmol/g,22348,7.204873,0.1980057,True
+L319,B,298 K 35 bar,Methane absolute mmol/g,22349,12.76184,0.2914146,True
+L319,B,298 K 35 bar,Methane excess mmol/g,22349,10.64555,0.2914146,True
+L319,B,298 K 80 bar,Methane absolute mmol/g,22350,18.11277,0.2356813,True
+L319,B,298 K 80 bar,Methane excess mmol/g,22350,12.85537,0.2356813,True
+L319,B,All groups,Absolute working capacity mmol/g,22345,15.743268,,True
+L319,B,All groups,Excess working capacity mmol/g,22345,10.769258,,True
+L319,B,298 K,He void fraction,32345,0.8226046,0.002265907,True
+L319,B,298 K 5 bar,Methane absolute mmol/g,32346,2.332415,0.06778729,True
+L319,B,298 K 5 bar,Methane excess mmol/g,32346,2.049489,0.06778729,True
+L319,B,298 K 10 bar,Methane absolute mmol/g,32347,4.50106,0.06788774,True
+L319,B,298 K 10 bar,Methane excess mmol/g,32347,3.928929,0.06788774,True
+L319,B,298 K 20 bar,Methane absolute mmol/g,32348,8.383537,0.1209516,True
+L319,B,298 K 20 bar,Methane excess mmol/g,32348,7.21403,0.1209516,True
+L319,B,298 K 35 bar,Methane absolute mmol/g,32349,12.57063,0.09594551,True
+L319,B,298 K 35 bar,Methane excess mmol/g,32349,10.45779,0.09594551,True
+L319,B,298 K 80 bar,Methane absolute mmol/g,32350,18.04665,0.1479883,True
+L319,B,298 K 80 bar,Methane excess mmol/g,32350,12.79785,0.1479883,True
+L319,B,All groups,Absolute working capacity mmol/g,32345,15.714234999999999,,True
+L319,B,All groups,Excess working capacity mmol/g,32345,10.748361000000001,,True
+L320,B,294 K,He void fraction,12345,0.8264614,0.002118006,True
+L320,B,294 K 1 bar,CO2 absolute mmol/g,12346,0.9763267,0.0271248,True
+L320,B,294 K 1 bar,CO2 excess mmol/g,12346,0.9190109,0.0271248,True
+L320,B,294 K 2 bar,CO2 absolute mmol/g,12347,1.962948,0.1139746,True
+L320,B,294 K 2 bar,CO2 excess mmol/g,12347,1.84765,0.1139746,True
+L320,B,294 K 3 bar,CO2 absolute mmol/g,12348,3.104117,0.1407695,True
+L320,B,294 K 3 bar,CO2 excess mmol/g,12348,2.930152,0.1407695,True
+L320,B,294 K 4 bar,CO2 absolute mmol/g,12349,4.229114,0.1187096,True
+L320,B,294 K 4 bar,CO2 excess mmol/g,12349,3.995779,0.1187096,True
+L320,B,294 K 5 bar,CO2 absolute mmol/g,12350,5.491448,0.2405762,True
+L320,B,294 K 5 bar,CO2 excess mmol/g,12350,5.198019,0.2405762,True
+L320,B,All groups,Absolute working capacity mmol/g,12345,4.515121300000001,,True
+L320,B,All groups,Excess working capacity mmol/g,12345,4.2790081,,True
+L320,B,294 K,He void fraction,22345,0.8278219,0.002643276,True
+L320,B,294 K 1 bar,CO2 absolute mmol/g,22346,0.9825294,0.03507188,True
+L320,B,294 K 1 bar,CO2 excess mmol/g,22346,0.9251193,0.03507188,True
+L320,B,294 K 2 bar,CO2 absolute mmol/g,22347,2.005263,0.108243,True
+L320,B,294 K 2 bar,CO2 excess mmol/g,22347,1.889775,0.108243,True
+L320,B,294 K 3 bar,CO2 absolute mmol/g,22348,3.161533,0.1001619,True
+L320,B,294 K 3 bar,CO2 excess mmol/g,22348,2.987281,0.1001619,True
+L320,B,294 K 4 bar,CO2 absolute mmol/g,22349,4.24847,0.1850785,True
+L320,B,294 K 4 bar,CO2 excess mmol/g,22349,4.014749,0.1850785,True
+L320,B,294 K 5 bar,CO2 absolute mmol/g,22350,5.621153,0.3122733,True
+L320,B,294 K 5 bar,CO2 excess mmol/g,22350,5.327241,0.3122733,True
+L320,B,All groups,Absolute working capacity mmol/g,22345,4.6386236,,True
+L320,B,All groups,Excess working capacity mmol/g,22345,4.4021217,,True
+L320,B,294 K,He void fraction,32345,0.8264749,0.002283811,True
+L320,B,294 K 1 bar,CO2 absolute mmol/g,32346,0.9546984,0.05795745,True
+L320,B,294 K 1 bar,CO2 excess mmol/g,32346,0.8973817,0.05795745,True
+L320,B,294 K 2 bar,CO2 absolute mmol/g,32347,2.090542,0.07518669,True
+L320,B,294 K 2 bar,CO2 excess mmol/g,32347,1.975242,0.07518669,True
+L320,B,294 K 3 bar,CO2 absolute mmol/g,32348,3.030237,0.1308095,True
+L320,B,294 K 3 bar,CO2 excess mmol/g,32348,2.856269,0.1308095,True
+L320,B,294 K 4 bar,CO2 absolute mmol/g,32349,4.239019,0.138167,True
+L320,B,294 K 4 bar,CO2 excess mmol/g,32349,4.00568,0.138167,True
+L320,B,294 K 5 bar,CO2 absolute mmol/g,32350,5.490831,0.1968805,True
+L320,B,294 K 5 bar,CO2 excess mmol/g,32350,5.197397,0.1968805,True
+L320,B,All groups,Absolute working capacity mmol/g,32345,4.5361326,,True
+L320,B,All groups,Excess working capacity mmol/g,32345,4.3000153,,True
+L322,B,294 K,He void fraction,12345,0.8264614,0.002118006,True
+L322,B,294 K 0.62 bar,CO2 absolute mmol/g,12346,0.2934436,0.009150825,True
+L322,B,294 K 0.62 bar,CO2 excess mmol/g,12346,0.2757348,0.009150825,True
+L322,B,294 K 0.62 bar,Methane absolute mmol/g,12346,0.1505538,0.00999959,True
+L322,B,294 K 0.62 bar,Methane excess mmol/g,12346,0.132845,0.00999959,True
+L322,B,294 K 0.62 bar,Methane/CO2 selectivity,12346,0.5130587274692648,,True
+L322,B,294 K,He void fraction,22345,0.8278219,0.002643276,True
+L322,B,294 K 0.62 bar,CO2 absolute mmol/g,22346,0.2878904,0.01531696,True
+L322,B,294 K 0.62 bar,CO2 excess mmol/g,22346,0.2701524,0.01531696,True
+L322,B,294 K 0.62 bar,Methane absolute mmol/g,22346,0.1519178,0.006844313,True
+L322,B,294 K 0.62 bar,Methane excess mmol/g,22346,0.1341798,0.006844313,True
+L322,B,294 K 0.62 bar,Methane/CO2 selectivity,22346,0.5276931776815066,,True
+L322,B,294 K,He void fraction,32345,0.8264749,0.002283811,True
+L322,B,294 K 0.62 bar,CO2 absolute mmol/g,32346,0.2890919,0.03489375,True
+L322,B,294 K 0.62 bar,CO2 excess mmol/g,32346,0.2713828,0.03489375,True
+L322,B,294 K 0.62 bar,Methane absolute mmol/g,32346,0.1598741,0.01104168,True
+L322,B,294 K 0.62 bar,Methane excess mmol/g,32346,0.142165,0.01104168,True
+L322,B,294 K 0.62 bar,Methane/CO2 selectivity,32346,0.5530217207746049,,True
+L323,B,294 K,He void fraction,12345,0.8264614,0.002118006,True
+L323,B,294 K 2 bar,CO2 absolute mmol/g,12346,0.970806,0.05715218,True
+L323,B,294 K 2 bar,CO2 excess mmol/g,12346,0.9133727,0.05715218,True
+L323,B,294 K 2 bar,Methane absolute mmol/g,12346,0.5059271,0.01290711,True
+L323,B,294 K 2 bar,Methane excess mmol/g,12346,0.4484939,0.01290711,True
+L323,B,294 K 2 bar,CO2/methane selectivity,12346,1.9188653859419669,,True
+L323,B,294 K,He void fraction,22345,0.8278219,0.002643276,True
+L323,B,294 K 2 bar,CO2 absolute mmol/g,22346,0.9648306,0.02036432,True
+L323,B,294 K 2 bar,CO2 excess mmol/g,22346,0.9073028,0.02036432,True
+L323,B,294 K 2 bar,Methane absolute mmol/g,22346,0.4937815,0.02146783,True
+L323,B,294 K 2 bar,Methane excess mmol/g,22346,0.4362537,0.02146783,True
+L323,B,294 K 2 bar,CO2/methane selectivity,22346,1.9539626332699787,,True
+L323,B,294 K,He void fraction,32345,0.8264749,0.002283811,True
+L323,B,294 K 2 bar,CO2 absolute mmol/g,32346,0.9866537,0.0556168,True
+L323,B,294 K 2 bar,CO2 excess mmol/g,32346,0.9292195,0.0556168,True
+L323,B,294 K 2 bar,Methane absolute mmol/g,32346,0.5033291,0.00981502,True
+L323,B,294 K 2 bar,Methane excess mmol/g,32346,0.4458949,0.00981502,True
+L323,B,294 K 2 bar,CO2/methane selectivity,32346,1.9602556259910267,,True
+L324,B,294 K,He void fraction,12345,0.8264614,0.002118006,True
+L324,B,294 K 5 bar,CO2 absolute mmol/g,12346,2.528142,0.1313353,True
+L324,B,294 K 5 bar,CO2 excess mmol/g,12346,2.38285,0.1313353,True
+L324,B,294 K 5 bar,Methane absolute mmol/g,12346,1.249993,0.01474132,True
+L324,B,294 K 5 bar,Methane excess mmol/g,12346,1.104701,0.01474132,True
+L324,B,294 K 5 bar,Methane/CO2 selectivity,12346,0.49443148367457207,,True
+L324,B,294 K,He void fraction,22345,0.8278219,0.002643276,True
+L324,B,294 K 5 bar,CO2 absolute mmol/g,22346,2.528109,0.06976249,True
+L324,B,294 K 5 bar,CO2 excess mmol/g,22346,2.382578,0.06976249,True
+L324,B,294 K 5 bar,Methane absolute mmol/g,22346,1.258794,0.04395252,True
+L324,B,294 K 5 bar,Methane excess mmol/g,22346,1.113263,0.04395252,True
+L324,B,294 K 5 bar,Methane/CO2 selectivity,22346,0.4979191957308802,,True
+L324,B,294 K,He void fraction,32345,0.8264749,0.002283811,True
+L324,B,294 K 5 bar,CO2 absolute mmol/g,32346,2.432958,0.06177108,True
+L324,B,294 K 5 bar,CO2 excess mmol/g,32346,2.287664,0.06177108,True
+L324,B,294 K 5 bar,Methane absolute mmol/g,32346,1.263957,0.03285746,True
+L324,B,294 K 5 bar,Methane excess mmol/g,32346,1.118663,0.03285746,True
+L324,B,294 K 5 bar,Methane/CO2 selectivity,32346,0.5195145168967158,,True
 L325,B,298 K,Henry mol/(kg·Pa),12345,4.650802e-06,3.153417e-08,True
 L325,B,298 K,Henry mol/(kg·Pa),22345,4.656051e-06,1.518439e-08,True
 L325,B,298 K,Henry mol/(kg·Pa),32345,4.629784e-06,2.071557e-08,True
@@ -223,27 +223,27 @@ L326,A,298 K,Henry mol/(kg·Pa),32345,6.256495e-05,5.594649e-06,True
 L327,B,300 K,Henry mol/(kg·Pa),12345,4.520605e-06,3.033925e-08,True
 L327,B,295 K,Henry mol/(kg·Pa),12346,4.833922e-06,2.84483e-08,True
 L327,B,305 K,Henry mol/(kg·Pa),12347,4.208093e-06,1.247366e-08,True
-L327,B,全组,零覆盖吸附热 kJ/mol,12345,10.372213237006738,0.49295564714387646,True
+L327,B,All groups,Zero-coverage heat kJ/mol,12345,10.372213237006738,0.49295564714387646,True
 L327,B,300 K,Henry mol/(kg·Pa),22345,4.525578e-06,1.475614e-08,True
 L327,B,295 K,Henry mol/(kg·Pa),22346,4.866563e-06,4.596287e-08,True
 L327,B,305 K,Henry mol/(kg·Pa),22347,4.213027e-06,2.675001e-08,True
-L327,B,全组,零覆盖吸附热 kJ/mol,22345,10.788001979476363,0.8513665314994667,True
+L327,B,All groups,Zero-coverage heat kJ/mol,22345,10.788001979476363,0.8513665314994667,True
 L327,B,300 K,Henry mol/(kg·Pa),32345,4.500347e-06,1.998937e-08,True
 L327,B,295 K,Henry mol/(kg·Pa),32346,4.833842e-06,2.545555e-08,True
 L327,B,305 K,Henry mol/(kg·Pa),32347,4.211944e-06,2.151623e-08,True
-L327,B,全组,零覆盖吸附热 kJ/mol,32345,10.302545303841075,0.5488557687465153,True
+L327,B,All groups,Zero-coverage heat kJ/mol,32345,10.302545303841075,0.5488557687465153,True
 L328,B,298 K,Henry mol/(kg·Pa),12345,8.660572e-06,1.81364e-07,True
 L328,B,293 K,Henry mol/(kg·Pa),12346,9.535325e-06,2.634886e-07,True
 L328,B,303 K,Henry mol/(kg·Pa),12347,8.028039e-06,1.440292e-07,True
-L328,B,全组,零覆盖吸附热 kJ/mol,12345,12.700827330320955,2.4319179990151585,True
+L328,B,All groups,Zero-coverage heat kJ/mol,12345,12.700827330320955,2.4319179990151585,True
 L328,B,298 K,Henry mol/(kg·Pa),22345,8.623131e-06,1.125467e-07,True
 L328,B,293 K,Henry mol/(kg·Pa),22346,9.479596e-06,7.519217e-08,True
 L328,B,303 K,Henry mol/(kg·Pa),22347,7.95298e-06,6.322764e-08,True
-L328,B,全组,零覆盖吸附热 kJ/mol,22345,12.961539111151408,0.8289721424442776,True
+L328,B,All groups,Zero-coverage heat kJ/mol,22345,12.961539111151408,0.8289721424442776,True
 L328,B,298 K,Henry mol/(kg·Pa),32345,8.741082e-06,1.280862e-07,True
 L328,B,293 K,Henry mol/(kg·Pa),32346,9.50496e-06,9.029925e-08,True
 L328,B,303 K,Henry mol/(kg·Pa),32347,7.869739e-06,1.628401e-07,True
-L328,B,全组,零覆盖吸附热 kJ/mol,32345,13.935444311445277,1.680665320065748,True
-L329,B,298 K,自扩散 m²/s,12345,2.6317635167114082e-08,,True
-L329,B,298 K,自扩散 m²/s,12346,2.7401455441815642e-08,,True
-L329,B,298 K,自扩散 m²/s,12347,2.7091089139675633e-08,,True
+L328,B,All groups,Zero-coverage heat kJ/mol,32345,13.935444311445277,1.680665320065748,True
+L329,B,298 K,Self-diffusion m²/s,12345,2.6317635167114082e-08,,True
+L329,B,298 K,Self-diffusion m²/s,12346,2.7401455441815642e-08,,True
+L329,B,298 K,Self-diffusion m²/s,12347,2.7091089139675633e-08,,True

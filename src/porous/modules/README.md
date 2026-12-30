@@ -1,10 +1,6 @@
-# Scientific tools · 科学计算模块
+# Scientific tools
 
-[English](#english) · [中文](#中文) · [File guide](#file-guide)
-
-## English
-
-### Designing a MOF
+## Designing a MOF
 
 Run the following from the repository root on Linux or WSL. Choose only the profiles you need. Keep the server in modern mode.
 
@@ -31,14 +27,23 @@ porous-mcp --workspace workspace --mofun --autografs --pormake
 
 **Local edits.** Use `mofun_match` to locate a periodic pattern. For `mofun_edit`, supply zero-based parent model indices to remove and absolute Cartesian insert sites in angstroms. Preview first and repeat with a reviewed basis and confirmation. Metal substitution takes a metal symbol. Mixing takes complete eligible groups and an exactly attainable fraction. Coordinated guest removal, detached replacements and overlapping sites are rejected. The site editor uses ASE geometry checks and MOFUN supplies pattern matching. Recheck charges and force fields after every edit.
 
-**Optional GPU profiles.** Install [MOFFlow-2](https://github.com/nayoung10/MOFFlow-2/tree/385a5a7) and [MOFDiff](https://github.com/microsoft/MOFDiff/tree/e0b207e) in separate, trusted upstream environments. Set absolute `MOFFLOW2_ROOT`, `MOFFLOW2_PYTHON`, `MOFDIFF_ROOT` and `MOFDIFF_PYTHON` for the selected profiles. Keep each upstream .env consistent with its own root. Never use an untrusted model or checkpoint. The server does not download weights.
+### Local generation
 
-- `--mofflow2` expects upstream `logs/{csp,gen}/sp_module`, `logs/gen/seq_module_{cond,uncond}` with config.yaml and ckpt.pt, data/metals/gen/metal_lib_train.pkl and data/seqs/vocab.json. Use `mofflow2_generate` with `mode` set to `known_blocks` (native metal tokens and linker SMILES separated by <SEP>), `unconditional` or `conditional`. Known blocks use the native sequence loader. The default predictor requires dedicated CSP weights. Only explicit `predictor="gen"` selects the generation checkpoint for the same input. Inspect the returned atom counts and sequence, then independently verify final chemistry.
-- `--mofdiff` expects pretrained/mofdiff_ckpt, the corresponding encoder and pretrained/bb_emb_space.pt. For unconditional sampling only, a matched pretrained/bb_compact.npz cache can substitute for that file when the original is absent. Use `mofdiff_generate` for `unconditional` sampling or `optimize` with data/MetalOxo.lmdb. Optimization starts from dataset samples.
-- Check `catalog` first. Example planning input is `{"mode":"conditional","target_mmol_g":2,"count":1,"seed":42,"timeout_s":300}`. Only conditional generation and optimization accept the CO₂ vacuum-swing target. Review the plan and budget before `submit_job`. Use `get_job_status`, `cancel_job` or `get_job_result` and read samples_uri for individual outcomes. A target is never an adsorption measurement. Check candidates, rejected and review separately. A successful GPU job may produce zero usable candidates. On timeout or engine failure, check the failed step for complete samples. Partial files are ignored. The geometric screen uses the same short-contact and periodicity rules as inspect_structure. File discovery alone cannot verify inference or GPU compatibility.
+Install [MOFFlow-2](https://github.com/nayoung10/MOFFlow-2/tree/385a5a7) or [MOFDiff](https://github.com/microsoft/MOFDiff/tree/e0b207e) in its own trusted environment. Set absolute paths for the selected model and point its upstream `.env` to the same root. Supply trusted weights locally.
 
+| Profile | Environment variables | Tool and modes |
+| --- | --- | --- |
+| `--mofflow2` | `MOFFLOW2_ROOT`, `MOFFLOW2_PYTHON` | `mofflow2_generate` · `known_blocks`, `unconditional`, `conditional` |
+| `--mofdiff` | `MOFDIFF_ROOT`, `MOFDIFF_PYTHON` | `mofdiff_generate` · `unconditional`, `optimize` |
 
-### Software profiles
+- **MOFFlow-2** uses `data/metals/gen/metal_lib_train.pkl` and a `config.yaml` and `ckpt.pt` per model. For known blocks, separate metal tokens and linker SMILES with `<SEP>`. The default predictor uses `logs/csp/sp_module`. Explicit `predictor="gen"` selects `logs/gen/sp_module`. Sampling requires the latter, `data/seqs/vocab.json` and the matching `logs/gen/seq_module_{cond,uncond}`.
+- **MOFDiff** uses `pretrained/mofdiff_ckpt`, its encoder and `pretrained/bb_emb_space.pt`. Unconditional sampling also accepts a matching `pretrained/bb_compact.npz` when the original cache is absent. Optimization starts from `data/MetalOxo.lmdb` and requires the original cache.
+
+Check `catalog` for detected files. For example, plan conditional generation with `{"mode":"conditional","target_mmol_g":2,"count":1,"seed":42,"timeout_s":300}`. Only conditional generation and optimization accept a CO₂ vacuum-swing target. Verify GPU availability and confirm the budget before `submit_job`.
+
+Read `samples_uri` from `get_job_result`. A failed step can retain complete samples. A successful job can yield zero candidates. Check short contacts, connectivity, coordination and charges before simulation. A target is not an adsorption result.
+
+## Software profiles
 
 Run `porous-mcp --workspace workspace --raspa3 --analysis --lammps --vasp --bader` or select a subset. The older examples below use `--compat legacy`. The default CLI translates these names. Shared tools keep their names. Never mix the two modes in one session.
 
@@ -73,7 +78,7 @@ With measurements, start with [numerical analysis](analysis/__init__.py). For ne
 
 For selectivity discrepancies, check direction and absolute loadings in [mixture analysis](raspa3/mixture.py), then [recompute the ratio](analysis/__init__.py). Trace questionable loadings through the [parser](raspa3/import_raspa3_output.py) and [input builder](raspa3/gcmc.py).
 
-### Structure workflow
+## Structure workflow
 
 Register a relative path or upload Base64 data up to 8 MiB. Never expose your whole home directory.
 
@@ -104,58 +109,6 @@ The adsorption adapter targets RASPA3 3.0.28 with rigid frameworks, Lennard-Jone
 With `--adsorption`, `convert_structure` exports registered geometry as `cif`, `poscar`, periodic extended `xyz` or `lammps_data` (atomic style, metal units). Read `conversion.resource_uri` to obtain `content`. Each export is parsed again and checked for composition, lattice metric and periodic site displacement ≤ 10⁻⁵ Å. Inspect `losses` and recheck labels before assigning a force field. Stripping detected charges, constraints or topology requires `allow_lossy=true`. Keep the original for non-geometric metadata.
 
 Use `get_job_result(job_id, direction)` to evaluate an existing mixture point without resubmission. For external absolute loadings, `binary_selectivity` accepts omitted `halfwidths`. A zero denominator or an interval spanning zero prevents a ratio. Marginal widths alone do not determine the ratio uncertainty.
-
-## 中文
-
-### MOF 设计
-
-在 Linux 或 WSL 中安装 `.[design]`，按需启用 `--mofun`、`--autografs`、`--pormake`。先查询 `autografs_slots`，再使用英文示例按槽位顺序组装。示例应得到含 53 个原子的候选结构。保留原生框架引用，以便按槽位编辑。拆解得到的构件需核对连接关系，再交给 PORMAKE 或 AuToGraFS 重建。构件库按来源保留版本，X 表示连接点，未知电荷留空。
-
-对已有晶体，先运行 `mofun_match`，再用 `mofun_edit` 预览官能化、配体或金属替换、混合配体、缺陷、补偿和客体操作。位点从 0 起算，插入坐标为母体晶胞内的笛卡尔坐标，单位 Å。确认化学依据后生成新结构。混合比例必须能由所选位点实现。补偿方案、配位、电荷与力场均需独立核查。
-
-AI 工具通过 `--mofflow2` 和 `--mofdiff` 单独启用。按英文段落配置独立环境、权重和数据，使用 `catalog` 检查。给定构件需要模型原生序列，默认使用专用 CSP 权重。只有显式指定 `predictor="gen"` 时才使用生成阶段的结构预测器。请核对几何拒绝数、待复核数和候选数，作业执行成功时可用候选仍可能为零。性质条件生成和性质优化均需指定 CO₂ 真空变压工作容量目标，单位 mmol/g。确认作业后才能启动推理，结果按样本编号返回。超时或引擎报错时，失败步骤仍会保留已完整写出的样本。模型条件不能作为吸附计算结果。
-
-### 多软件使用
-
-旧例子使用 `--compat legacy`。默认工具名见上方对照表。使用 `--lammps`、`--vasp`、`--bader` 按需启用。可先向 `recommend_workflow` 传入 `{"engine":"vasp","goal":"adsorption_mechanism","gases":["CO2"]}`。推荐只返回计划。下列功能仍需按材料独立验证。
-
-- LAMMPS 自动建模需提供审核过的刚性框架 LJ 类型。柔性框架导入需提供带系数的 full 格式 data 文件，采用 real 单位。框架分子 ID 为 0，客体使用独立正整数 ID。暂仅支持单中心客体。模型确认后准备任务，按摘要授权，使用 `get_job_result` 查看收敛条件。只在核对残余力和应力后使用 `relaxed_model_uri`。
-- 扩散使用固定盒、固定框架和展开坐标。热膨胀按盒长和体积估算，至少需要三个有效温度，平均温度偏离目标超过 5% 的点不参与拟合。固定键模型无法确定分解温度。弹性工具生成成对应变，需另行提供各工况的应力。
-- VASP 支持中性共线 PBE 输入，仅读写文件。使用 `action=prepare` 获取输入资源，`action=read` 导入结果。静态 XML 需注明角色和电中性，返回能量引用。按复合物、弛豫框架和气体、冻结框架和气体区分五种角色。差分密度要求晶胞、坐标及网格一致。
-- Bader 可直接读取 ACF.dat，也能确认后在本机分区。积分使用 CHGCAR，参考使用 AECCAR0 与 AECCAR2 之和。核对原子顺序与真空电荷后，用 ZVAL 减分区电子数得到净电荷。
-
-已有测量值时用 [analysis.py](analysis/__init__.py)。从结构出发时，先做 [结构核查](structure_check.py)，再查 [工作流建议](recommend_workflow.py)。准备模拟会生成可复核的输入，实际执行还需确认。
-
-要检查混合气选择性，先在 [mixture.py](raspa3/mixture.py) 核对分子、分母和绝对吸附量，再用 [analysis.py](analysis/__init__.py) 单独复算。若原始吸附量本身可疑，从 [文本解析](raspa3/import_raspa3_output.py) 追溯到 [输入生成](raspa3/gcmc.py)。
-
-### Agent 调用顺序
-
-1. 用 `health_check` 确认能力，再通过 `list_objects` 查询是否已经登记。默认 50 条，最多 200 条，后续页沿用筛选条件与 `next_cursor`。
-2. 用 `register_structure` 登记结构。下例各行分别是两个可用的请求参数。
-
-```json
-{"source":{"kind":"path","path":"mof.cif"},"material_class_hint":"mof"}
-```
-```json
-{"source":{"kind":"path","path":"cof.cif"},"material_class_hint":"cof"}
-```
-
-3. 把返回的 `structure_model.structure_model_id` 传给 `inspect_structure`。确认材料类别后再分析。若首次未指定类型，可用相同内容和已核实的类别再次登记。重叠、无序和无周期骨架会阻断后续分析。
-4. 需要修复时调用 `curate_structure`，显式指定完整游离组分的原子索引、要保留的占位元素或补氢分数坐标。操作按顺序应用在当前结构上，索引从 0 开始。保留原件，对新 ID 复检。几何工具默认严格模式，只有明确传入 `structure_policy="as_is"` 才保留未处理的孤立组分继续计算，并附警告。
-5. `pore_geometry` 给出全局孔径。传探针时另给通道。`pore_surface_volume` 和 `pore_size_distribution` 需要探针，后者固定原生箱宽 0.1 Å。下例为几何球，未指定任何真实气体。请替换示范 ID。
-
-```json
-{"structure_model_id":"stm_Example01","engine":"zeopp","probe":{"name":"geometric-sphere","radius_angstrom":1.2}}
-```
-
-6. `identify_material` 以 `auto` 区分 MOF 与 COF。检查 `complete` 和 `warnings`。`simulate_pxrd` 需要 `wavelength_angstrom` 和递增的 `two_theta_range`，例如 1.5406 和 [2,40]。身份未判定时，已通过结构核查的独立几何和衍射分析仍可进行。
-7. 先看 `isError` 与 `structuredContent`，按错误提示决定后续操作。遇到 `truncated` 按游标翻页或用 `resources/read` 读取 `resource_uri`。原文件用 `pore://structures/{structure_model_id}/file`，性质、计算与手册分别用 `pore://properties/{property_id}`、`pore://calculations/{calculation_id}`、`pore://manuals/{tool}`。
-
-吸附适配器以 RASPA3 3.0.28 为目标，使用刚性框架、Lennard-Jones 相互作用及 Lorentz–Berthelot 混合规则。可通过 `RASPA3_BIN` 和 `RASPA3_DATA` 指定程序和数据目录。使用[内置模型](../data/README.md#中文)前核对位点。此版本原生赋电荷未通过位点核验，显式 EQeq 仅适用于标签唯一、有序、中性的 P1 输入。分别报告绝对和过量吸附量，后者需匹配的氦空隙率。
-
-启用 `--adsorption` 后，`convert_structure` 可在 CIF、POSCAR、周期扩展 XYZ 及 LAMMPS data 之间转换。LAMMPS 导出使用 atomic 形式与 metal 单位。读取 `conversion.resource_uri` 的 `content` 获取文件内容。工具回读校验元素组成、晶胞度量与周期位移（≤10⁻⁵ Å）。检查 `losses`，重新核对标签。检测到要丢弃电荷、约束或拓扑时需明确设置 `allow_lossy=true`。非几何信息以原件为准。
-
-已有混合气结果可向 `get_job_result` 传入 `job_id` 和 `direction` 直接求选择性。外部绝对吸附量用 `binary_selectivity`，允许省略 `halfwidths`。分母为零或已知区间覆盖零时不报比值。仅有各组分误差不能确定比值的误差。
 
 ## File guide
 
@@ -234,7 +187,12 @@ AI 工具通过 `--mofflow2` 和 `--mofdiff` 单独启用。按英文段落配�
 | [`bader/__init__.py`](bader/__init__.py) | Define the independent partition and import operations. |
 | [`bader/partition.py`](bader/partition.py) | Verify a reference grid, run a confirmed partition and store ACF output. |
 | [`bader/analysis.py`](bader/analysis.py) | Map electron counts to atoms and check charge conservation. |
-| [`design/__init__.py`](design/__init__.py) | Discover optional software profiles and install shared block tools. |
+
+### MOF design
+
+| File or directory | Purpose |
+| --- | --- |
+| [`design/__init__.py`](design/__init__.py) | Detect optional packages and model assets. |
 | [`design/library.py`](design/library.py) | Store Cartesian fragments, anchor sites, source versions and geometry exports. |
 | [`design/candidates.py`](design/candidates.py) | Screen periodic contacts and register candidate CIFs with provenance. |
 | [`design/inference.py`](design/inference.py) | Bind model inputs to confirmation and recover individual sample outcomes. |

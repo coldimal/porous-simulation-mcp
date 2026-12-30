@@ -23,7 +23,7 @@ def summarize(r):
                 "Review input bundle before explicit approval: " + r["plan"]["input_uri"],
             ]
         for d in r.get("datasets", []):
-            label = {"absolute": "绝对吸附量", "excess": "过量吸附量"}[d["loading_kind"]]
+            label = {"absolute": "Absolute uptake", "excess": "Excess uptake"}[d["loading_kind"]]
             lines.append(
                 f"{label} {d['adsorbate']} {d['temperature_k']} K, {d['loading_unit']} (95% CI, block estimate)"
             )

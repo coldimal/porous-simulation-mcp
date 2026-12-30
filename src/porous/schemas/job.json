@@ -18,7 +18,7 @@
         "graspa",
         "raspa3"
       ],
-      "description": "吸附模拟作业的实际引擎（graspa=GPU 轨，raspa3=CPU 轨）；模拟类 job 必填，非模拟 job 省略。prepare 时由显式参数或 server 选择规则确定，确认摘要须注明。"
+      "description": "Record the selected engine for adsorption jobs and show it at confirmation. Use graspa for GPU or raspa3 for CPU."
     },
     "state": {
       "type": "string",
@@ -103,12 +103,12 @@
     "prepared_at": {
       "type": "string",
       "format": "date-time",
-      "description": "prepare 完成时刻；prepared 过期计时起点。prepared/awaiting_confirmation 状态必填。"
+      "description": "Preparation time and start of the expiry period. Required for prepared and awaiting_confirmation jobs."
     },
     "expires_at": {
       "type": "string",
       "format": "date-time",
-      "description": "prepared 作业过期时刻 = prepared_at + prepared_job_ttl_hours（协议默认 24 h，2026-12-20 拍板）；prepared/awaiting_confirmation 状态必填，成功 submit 后不再适用。"
+      "description": "Expiry equals prepared_at plus prepared_job_ttl_hours (default 24 h). Required for prepared and awaiting_confirmation jobs. No longer applies after submission."
     }
   },
   "required": [

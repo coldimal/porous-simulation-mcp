@@ -29,9 +29,3 @@ def backend(name):
         raise Fault(
             "CAPABILITY_UNAVAILABLE", f"Install {name} and its dependencies: {exc}"
         ) from exc
-
-
-def install_common(app):
-    from .library import install
-
-    install(app)

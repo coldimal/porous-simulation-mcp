@@ -1,16 +1,6 @@
-# Domain objects · 领域对象的 JSON Schema
-
-[English](#english) · [中文](#中文) · [File guide](#file-guide)
-
-## English
+# Domain objects
 
 Check field types and required values here. See [core contracts](../contracts.py) and [adsorption registry](../modules/registry.py) for tool arguments. Check `health_check` for engines available locally.
-
-## 中文
-
-这里约定数据的字段、类型和必填项。检查某项操作需要哪些参数时，再看 [核心工具定义](../contracts.py) 和 [吸附工具注册表](../modules/registry.py)。
-
-Schema 中保留的引擎名称不代表当前环境可执行。请用 `health_check` 确认可用性。
 
 ## File guide
 

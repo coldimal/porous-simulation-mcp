@@ -28,9 +28,11 @@ def resolve(source, href):
 def check(files):
     entries = set()
     for source in sorted(files):
+        text = (ROOT / source).read_text(encoding="utf8")
+        if re.search(r"[\u3400-\u9fff]", text):
+            raise ValueError(f"{source}: use English in release files")
         if source.suffix != ".md":
             continue
-        text = (ROOT / source).read_text(encoding="utf8")
         for href in LINK.findall(text):
             if href.startswith(("https://", "http://", "#", "mailto:")):
                 continue
@@ -39,14 +41,10 @@ def check(files):
                 raise ValueError(f"{source}: broken link to {href}")
         if source.name != "README.md":
             continue
-        english = text.partition("## English\n")[2].partition("## 中文\n")[0]
-        chinese = text.partition("## 中文\n")[2].partition("## File guide\n")[0]
-        if not re.search("[A-Za-z]", english) or not re.search("[一-鿿]", chinese):
-            raise ValueError(f"{source}: provide English and Chinese README sections")
+        if not re.search(r"^# [A-Za-z]", text):
+            raise ValueError(f"{source}: missing English title")
         for href, description in ROW.findall(text):
-            if re.search("[一-鿿]", description) or not re.search(
-                "[A-Za-z]", description
-            ):
+            if not re.search("[A-Za-z]", description):
                 raise ValueError(f"{source}: use an English description for {href}")
             dest = resolve(source, href)
             if dest in entries or dest not in files:

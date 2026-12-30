@@ -7,7 +7,7 @@
     "temperature_k": {
       "type": "number",
       "exclusiveMinimum": 0,
-      "description": "温度 K，由任务显式给出或模板展开；无协议默认值"
+      "description": "Temperature in K from the request or expanded template. No protocol default."
     },
     "pressure": {
       "type": "object",
@@ -57,7 +57,7 @@
         ],
         "additionalProperties": false
       },
-      "description": "吸附质种类与组成，由任务显式给出或模板展开；无协议预设气体"
+      "description": "Adsorbates and composition from the request or expanded template. No default gas."
     },
     "probe": {
       "type": "object",
@@ -82,5 +82,5 @@
   },
   "required": [],
   "additionalProperties": false,
-  "description": "通用条件对象。模拟类工具在工具层强制必填吸附质、温度、压力/压力点等关键字段；缺失时结构化报错要求澄清，不静默套用任何预设气体/温度条件（协议不预设首批模拟 profile）"
+  "description": "Simulation tools require explicit conditions such as adsorbates, temperature and pressures. Return a structured clarification error for missing fields."
 }

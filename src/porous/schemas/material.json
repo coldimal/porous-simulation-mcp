@@ -27,7 +27,7 @@
         "other",
         "unknown"
       ],
-      "description": "材料类别。当前仅 mof、cof 被支持（2026-12-18 决策）；zeolite/hof/paf_ppn/mesoporous_silica/layered/amorphous_carbon/aerogel/pim/other 为扩展预留枚举值，当前 server 对这些类别的分析/模拟工具调用返回 CAPABILITY_UNAVAILABLE。unknown 允许注册待识别。"
+      "description": "Analysis and simulation support mof and cof. Register unknown for later identification. Other material classes are reserved and return CAPABILITY_UNAVAILABLE."
     },
     "aliases": {
       "type": "array",
@@ -47,7 +47,7 @@
         "iza_framework_code": {
           "type": "string",
           "pattern": "^[A-Z]{3}$",
-          "description": "IZA 骨架代码，沸石扩展预留字段；当前不回填，identify_material 的 method=iza 返回 CAPABILITY_UNAVAILABLE。"
+          "description": "Reserved IZA framework code. identify_material returns CAPABILITY_UNAVAILABLE for method=iza."
         },
         "topology_rcsr": {
           "type": "string"

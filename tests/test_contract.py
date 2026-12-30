@@ -187,7 +187,7 @@ def test_l0_06_resources(app):
     )
     for name in CORE:
         info = app.resource("pore://manuals/" + name)
-        assert "版本" in info["source"] and "许可证" in info["source"]
+        assert "Version" in info["source"] and "License" in info["source"]
     with pytest.raises(Fault):
         app.resource("pore://manuals/..")
 
@@ -265,7 +265,7 @@ def test_l0_08_concurrent(tmp_path):
 def test_l0_09_large(app):
     # Storage-level fixture to exceed the wire budget despite ordinary short user labels.
     for i in range(200):
-        app.put("mat_" + str(i).zfill(9), "material", dict(name="材料" * 800))
+        app.put("mat_" + str(i).zfill(9), "material", dict(name="MOF₅" * 800))
     ids = []
     args = dict(object_type="material", limit=200)
     while True:
@@ -287,7 +287,7 @@ def test_l0_09_large(app):
 @pytest.mark.parametrize("delta", [-1, 0, 1])
 def test_l0_09_boundary(app, monkeypatch, delta):
     payload = call(app, "health_check")
-    payload["capabilities"]["example"] = "测"
+    payload["capabilities"]["example"] = "Å"
     payload["capabilities"]["example"] += "a" * (LIMIT + delta - size(payload))
     assert size(payload) == LIMIT + delta
     monkeypatch.setattr(app, "run", lambda *_: payload)

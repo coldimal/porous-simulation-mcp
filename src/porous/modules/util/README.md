@@ -1,14 +1,6 @@
-# Jobs and results · 作业和结果管理
-
-[English](#english) · [中文](#中文) · [File guide](#file-guide)
-
-## English
+# Jobs and results
 
 A separate worker runs approved jobs. After failure, inspect stored status and results before resubmitting.
-
-## 中文
-
-准备和提交由 `comm.py` 管理，已确认的任务交给独立进程执行。遇到失败时先查作业状态与已有结果，避免重复提交。
 
 ## File guide
 

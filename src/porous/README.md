@@ -1,18 +1,10 @@
-# Server package · porous 服务包
-
-[English](#english) · [中文](#中文) · [File guide](#file-guide)
-
-## English
+# Server package
 
 Start with installed `porous-mcp` or `python server.py` from the root. Both follow the same path.
 
 [Startup](main.py) → [JSON-RPC](init_mcp.py) → [routing](service.py) → [calculation](modules/README.md) → [summary](modules/util/summary.py).
 
-## 中文
-
-[启动](main.py) → [接收 JSON-RPC](init_mcp.py) → [选择实现](service.py) → [计算](modules/README.md) → [生成结果摘要](modules/util/summary.py)。
-
-运行已安装的 `porous-mcp` 或仓库根目录的 `python server.py`。二者使用同一个命令行入口。
+The server lists one English simulation prompt, `porous_assistant`. Existing clients can also request it as `porous_assistant_en`. Use English field labels for automatic extraction and explicit units for resolution checks.
 
 ## File guide
 
@@ -36,7 +28,7 @@ Start with installed `porous-mcp` or `python server.py` from the root. Both foll
 | [`workflows/`](workflows/README.md) | Plan scientific steps, review risks and aggregate isotherms and working capacities. |
 | [`schemas/`](schemas/README.md) | Check the fields and constraints of domain objects. |
 | [`data/`](data/README.md) | Inspect bundled model definitions, checksums and the evidence behind recommendations. |
-| [`prompt.py`](prompt.py) | Maintain shared Chinese and English agent instructions and discoverable MCP prompts. |
+| [`prompt.py`](prompt.py) | Maintain shared English agent instructions and discoverable MCP prompts. |
 | [`adk_guard.py`](adk_guard.py) | Check whether an ADK turn changes the requested pore-size histogram resolution. |
 | [`grounding.py`](grounding.py) | Bind labelled measurements to read-only operations and extract fields with units. |
 | [`manuals.json`](manuals.json) | Record upstream documentation sources, versions and licensing notes. |

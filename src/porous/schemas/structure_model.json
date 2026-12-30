@@ -19,7 +19,7 @@
         "layered",
         "amorphous_ensemble"
       ],
-      "description": "结构模型类型。当前支持 crystalline（MOF/COF）与 layered（COF 层状堆积）；amorphous_ensemble 为无定形扩展预留，当前工具调用返回 CAPABILITY_UNAVAILABLE。"
+      "description": "Use crystalline for MOF or COF and layered for stacked COF. The reserved amorphous_ensemble type returns CAPABILITY_UNAVAILABLE."
     },
     "format": {
       "type": "string",

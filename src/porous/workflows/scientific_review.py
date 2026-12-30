@@ -14,7 +14,7 @@ def library():
 def review(p, origins=None):
     db = library()
     card = db["structures"].get(p.get("structure_model_id"), {})
-    risks = [card.get("risk", "未经逐位点验证的新结构，不能仅凭名称迁移参数。")]
+    risks = [card.get("risk", "Validate each site before transferring parameters to a new structure. A name match is insufficient.")]
     conditions = p.get("conditions", {})
     fractions = {g["name"]: g["mole_fraction"] for g in conditions.get("adsorbates", [])}
     if isinstance(p.get("force_field"), str):
@@ -37,7 +37,7 @@ def review(p, origins=None):
     ):
         level = "diagnostic"
         risks.append(warning["risk"])
-    risks.append("准备和确认仅表示接受设置。需独立对照、检查收敛与不确定度。")
+    risks.append("Approval covers settings only. Check convergence and uncertainty against independent controls.")
     return dict(
         version=db["version"],
         level=level,

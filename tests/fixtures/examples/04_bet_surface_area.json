@@ -1,6 +1,6 @@
 {
   "tool": "bet_surface_area",
-  "note": "可选扩展示例（experimental-analysis profile，非重点、实现排在模拟闭环之后，2026-12-18 决策）；数值均为示意，非文献值",
+  "note": "Optional experimental-analysis example with illustrative values only.",
   "request": {
     "isotherm_dataset_id": "iso_Example01",
     "selection": "rouquerol_auto"

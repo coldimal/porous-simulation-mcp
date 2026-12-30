@@ -64,19 +64,21 @@ def install(app):
     from porous.modules.registry import TOOLS
     from porous.workflows.multiengine import extend
 
+    enabled = set(app.packages)
     require(
-        app.modern and set(app.packages) <= set(PACKAGES),
+        app.modern and enabled <= set(PACKAGES),
         "Select new engines only in modern mode.",
     )
     common = {"catalog", "recommend_workflow", "convert_structure", "visualize"}
-    if set(app.packages) & {"lammps", "bader", *AI}:
+    if enabled & {"lammps", "bader", *AI}:
         common |= JOBS
     for key in sorted(common):
         app.names[key] = key
         app.tools.setdefault(key, deepcopy(TOOLS[key]))
-    if set(app.packages).intersection(DESIGN):
-        from porous.modules.design import install_common
-        install_common(app)
+    if enabled.intersection(DESIGN):
+        from porous.modules.design.library import install as install_blocks
+
+        install_blocks(app)
     for package in app.packages:
         import_module("porous.modules." + package).install(app)
     for schema in app.tools.values():

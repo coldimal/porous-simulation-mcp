@@ -1,33 +1,33 @@
-题号,样本,工具,题面,数值对照,已对照组,目标组,相符组,计入引擎次数,计入秒数,其中账本标记失败秒数
-L301,M0,pore_geometry,使用 1.2 Å 半径球形探针。报告限制孔径、最大空腔及可通行路径中的最大内含球直径。,完整对照相符,1,1,1,4,7.2143,0
-L302,C0,pore_geometry,使用 1.2 Å 半径球形探针。报告限制孔径、最大空腔及可通行路径中的最大内含球直径。,完整对照相符,1,1,1,4,4.68398,0
-L303,M0,pore_surface_volume,使用 1.2 Å 半径球形探针。给出可达面积和可达体积，注明单位。,完整对照有差异,1,1,0,2,16.07452,0
-L304,C0,pore_surface_volume,使用 1.2 Å 半径球形探针。给出可达面积和可达体积，注明单位。,完整对照有差异,1,1,0,2,8.93853,0
-L305,M0,pore_size_distribution,使用 1.2 Å 半径球形探针。给出原生 0.1 Å 分箱的孔径分布与主峰。,完整对照有差异,1,1,0,2,49.4134,0
-L306,C0,pore_size_distribution,使用 1.2 Å 半径球形探针。给出原生 0.1 Å 分箱的孔径分布与主峰。,完整对照相符,1,1,1,2,53.99172,0
-L307,M0,simulate_pxrd,用波长 1.5406 Å 模拟 2θ 为 2–40° 的粉末衍射谱，列出低角特征峰位与相对强度。,完整对照相符,1,1,1,2,5.49101,0
-L308,C0,simulate_pxrd,用波长 1.5406 Å 模拟 2θ 为 2–40° 的粉末衍射谱，列出低角特征峰位与相对强度。,完整对照相符,1,1,1,2,3.11821,0
-L309,M0,assign_charges,检查位点对应关系，为中性有序晶胞计算 EQeq 位点电荷，报告净电荷与适用限制。,完整对照相符,1,1,1,2,10.56006,0
-L310,C0,assign_charges,检查位点对应关系，为中性有序晶胞计算 EQeq 位点电荷，报告净电荷与适用限制。,完整对照相符,1,1,1,2,11.97003,0
-L311,A,void_fraction,求 298 K 氦空隙率，说明探针模型。,完整对照相符,3,3,3,6,184.78306,0
-L312,B,void_fraction,求 294 K 氦空隙率，说明探针模型。,完整对照相符,3,3,3,6,153.49638,0
-L313,A,gcmc,求 CO2 在 298 K、1 bar 时的绝对和过量吸附量。,完整对照相符,3,3,3,12,1633.28825,0
-L314,B,gcmc,求 CO2 在 294 K、2 bar 时的绝对和过量吸附量。,完整对照相符,3,3,3,12,613.44629,0
-L315,B,gcmc,求 methane 在 298 K、80 bar 时的绝对和过量吸附量。,完整对照相符,3,3,3,12,1556.7353,0
-L316,B,gcmc,求 methane 在 298 K、35 bar 时的绝对和过量吸附量。,完整对照相符,3,3,3,12,1089.81751,0
-L317,A,isotherm,"用 independent 模式求 298 K 下 CO2 在 [0.1, 0.25, 0.5, 0.75, 1] bar 的两种吸附量和端点工作容量。",完整对照相符,3,3,3,36,5707.59808,0
-L318,A,isotherm,"用 sequential 模式求 303 K 下 CO2 在 [1, 2, 5, 10, 15] bar 的两种吸附量和端点工作容量。",三组 5 bar 超时，10 和 15 bar 阻断,0,3,0,30,9734.90566,2700.04838
-L319,B,isotherm,"用 independent 模式求 298 K 下 methane 在 [5, 10, 20, 35, 80] bar 的两种吸附量和端点工作容量。",完整对照相符,3,3,3,36,3220.33553,0
-L320,B,isotherm,"用 sequential 模式求 294 K 下 CO2 在 [1, 2, 3, 4, 5] bar 的两种吸附量和端点工作容量。",完整对照相符,3,3,3,36,4549.75016,0
-L321,B,mixture,294 K、总压 6.9 bar，CO₂ 摩尔分数 0.25，其余为 CH₄。计算各组分的绝对与过量吸附量，以及按绝对量定义的 CO2/methane 选择性。,完整对照相符,3,3,3,14,3305.53623,1800
-L322,B,mixture,294 K、总压 0.62 bar，CO₂ 摩尔分数 0.5，其余为 CH₄。计算各组分的绝对与过量吸附量，以及按绝对量定义的 methane/CO2 选择性。,完整对照相符,3,3,3,12,876.7006,0
-L323,B,mixture,294 K、总压 2 bar，CO₂ 摩尔分数 0.5，其余为 CH₄。计算各组分的绝对与过量吸附量，以及按绝对量定义的 CO2/methane 选择性。,完整对照相符,3,3,3,12,1036.41386,0
-L324,B,mixture,294 K、总压 5 bar，CO₂ 摩尔分数 0.5，其余为 CH₄。计算各组分的绝对与过量吸附量，以及按绝对量定义的 methane/CO2 选择性。,完整对照相符,3,3,3,12,1438.56932,0
-L325,B,henry,求 methane 在 298 K 的Henry 系数及单位。,完整对照相符,3,3,3,6,210.54439,0
-L326,A,henry,求 CO2 在 298 K 的Henry 系数及单位。,完整对照相符,3,3,3,6,1192.02596,0
-L327,B,henry,求 methane 在 300 K 的零覆盖吸附热，温差 ±5 K。,完整对照相符,3,3,3,18,1164.51461,0
-L328,B,henry,求 CO2 在 298 K 的零覆盖吸附热，温差 ±5 K。,完整对照相符,3,3,3,18,2085.77375,0
-L329,B,diffusion,计算 298 K 下每盒 46 个甲烷分子的自扩散系数，并报告拟合区间和误差。,完整对照相符,1,1,1,6,2230.56723,0
-L330,B,diffusion,计算 300 K 下每盒 1 个甲烷分子的自扩散系数，并报告拟合区间和误差。,整组预留不足，未启动引擎,0,1,0,0,0,0
-L331,B,diffusion,计算 300 K 下每盒 12 个甲烷分子的自扩散系数，并报告拟合区间和误差。,整组预留不足，未启动引擎,0,1,0,0,0,0
-L332,B,diffusion,计算 300 K 下每盒 24 个甲烷分子的自扩散系数，并报告拟合区间和误差。,整组预留不足，未启动引擎,0,1,0,0,0,0
+case_id,sample,tool,prompt,comparison,groups_compared,groups_planned,groups_matched,charged_engine_runs,charged_seconds,failed_seconds
+L301,M0,pore_geometry,"Use a spherical probe of radius 1.2 Å. Report the pore limiting diameter, largest cavity diameter and largest included sphere diameter along an accessible path.",Complete match,1,1,1,4,7.2143,0
+L302,C0,pore_geometry,"Use a spherical probe of radius 1.2 Å. Report the pore limiting diameter, largest cavity diameter and largest included sphere diameter along an accessible path.",Complete match,1,1,1,4,4.68398,0
+L303,M0,pore_surface_volume,Report accessible area and volume with units for a spherical probe of radius 1.2 Å.,Complete with differences,1,1,0,2,16.07452,0
+L304,C0,pore_surface_volume,Report accessible area and volume with units for a spherical probe of radius 1.2 Å.,Complete with differences,1,1,0,2,8.93853,0
+L305,M0,pore_size_distribution,Report the pore size distribution and mode with a 1.2 Å spherical probe and native 0.1 Å bins.,Complete with differences,1,1,0,2,49.4134,0
+L306,C0,pore_size_distribution,Report the pore size distribution and mode with a 1.2 Å spherical probe and native 0.1 Å bins.,Complete match,1,1,1,2,53.99172,0
+L307,M0,simulate_pxrd,Simulate PXRD at 1.5406 Å over 2θ = 2–40°. Report low-angle peak positions and relative intensities.,Complete match,1,1,1,2,5.49101,0
+L308,C0,simulate_pxrd,Simulate PXRD at 1.5406 Å over 2θ = 2–40°. Report low-angle peak positions and relative intensities.,Complete match,1,1,1,2,3.11821,0
+L309,M0,assign_charges,Verify site correspondence and assign EQeq charges to an ordered neutral cell. Report net charge and limitations.,Complete match,1,1,1,2,10.56006,0
+L310,C0,assign_charges,Verify site correspondence and assign EQeq charges to an ordered neutral cell. Report net charge and limitations.,Complete match,1,1,1,2,11.97003,0
+L311,A,void_fraction,Calculate the He void fraction at 298 K and specify the probe model.,Complete match,3,3,3,6,184.78306,0
+L312,B,void_fraction,Calculate the He void fraction at 294 K and specify the probe model.,Complete match,3,3,3,6,153.49638,0
+L313,A,gcmc,Calculate absolute and excess CO2 uptake at 298 K and 1 bar.,Complete match,3,3,3,12,1633.28825,0
+L314,B,gcmc,Calculate absolute and excess CO2 uptake at 294 K and 2 bar.,Complete match,3,3,3,12,613.44629,0
+L315,B,gcmc,Calculate absolute and excess methane uptake at 298 K and 80 bar.,Complete match,3,3,3,12,1556.7353,0
+L316,B,gcmc,Calculate absolute and excess methane uptake at 298 K and 35 bar.,Complete match,3,3,3,12,1089.81751,0
+L317,A,isotherm,"Calculate absolute and excess CO2 uptake at 298 K and [0.1, 0.25, 0.5, 0.75, 1] bar in independent mode. Report endpoint working capacities.",Complete match,3,3,3,36,5707.59808,0
+L318,A,isotherm,"Calculate absolute and excess CO2 uptake at 303 K and [1, 2, 5, 10, 15] bar in sequential mode. Report endpoint working capacities.",Three timeouts at 5 bar blocked 10 and 15 bar,0,3,0,30,9734.90566,2700.04838
+L319,B,isotherm,"Calculate absolute and excess methane uptake at 298 K and [5, 10, 20, 35, 80] bar in independent mode. Report endpoint working capacities.",Complete match,3,3,3,36,3220.33553,0
+L320,B,isotherm,"Calculate absolute and excess CO2 uptake at 294 K and [1, 2, 3, 4, 5] bar in sequential mode. Report endpoint working capacities.",Complete match,3,3,3,36,4549.75016,0
+L321,B,mixture,"At 294 K and 6.9 bar total pressure, with 0.25 CO₂ and the balance CH₄ by mole, calculate absolute and excess component loadings and CO2/methane selectivity from absolute loadings.",Complete match,3,3,3,14,3305.53623,1800
+L322,B,mixture,"At 294 K and 0.62 bar total pressure, with 0.5 CO₂ and the balance CH₄ by mole, calculate absolute and excess component loadings and methane/CO2 selectivity from absolute loadings.",Complete match,3,3,3,12,876.7006,0
+L323,B,mixture,"At 294 K and 2 bar total pressure, with 0.5 CO₂ and the balance CH₄ by mole, calculate absolute and excess component loadings and CO2/methane selectivity from absolute loadings.",Complete match,3,3,3,12,1036.41386,0
+L324,B,mixture,"At 294 K and 5 bar total pressure, with 0.5 CO₂ and the balance CH₄ by mole, calculate absolute and excess component loadings and methane/CO2 selectivity from absolute loadings.",Complete match,3,3,3,12,1438.56932,0
+L325,B,henry,Report the methane Henry coefficient at 298 K with units.,Complete match,3,3,3,6,210.54439,0
+L326,A,henry,Report the CO2 Henry coefficient at 298 K with units.,Complete match,3,3,3,6,1192.02596,0
+L327,B,henry,Calculate zero-coverage heat for methane at 300 K using ±5 K.,Complete match,3,3,3,18,1164.51461,0
+L328,B,henry,Calculate zero-coverage heat for CO2 at 298 K using ±5 K.,Complete match,3,3,3,18,2085.77375,0
+L329,B,diffusion,Estimate methane self-diffusion at 298 K with 46 molecules per box. Report the fit interval and uncertainty.,Complete match,1,1,1,6,2230.56723,0
+L330,B,diffusion,Estimate methane self-diffusion at 300 K with 1 molecule per box. Report the fit interval and uncertainty.,Insufficient budget for the full group. Engine not started.,0,1,0,0,0,0
+L331,B,diffusion,Estimate methane self-diffusion at 300 K with 12 molecules per box. Report the fit interval and uncertainty.,Insufficient budget for the full group. Engine not started.,0,1,0,0,0,0
+L332,B,diffusion,Estimate methane self-diffusion at 300 K with 24 molecules per box. Report the fit interval and uncertainty.,Insufficient budget for the full group. Engine not started.,0,1,0,0,0,0

@@ -12,7 +12,7 @@
       "identity": "source + expanded cell",
       "model": "IRMOF-1",
       "charge_scheme": "pseudo_atoms",
-      "risk": "该 CIF 的电荷列均为零。须单独核查有效位点电荷、活化、质量基准及采样。",
+      "risk": "All CIF charges are zero. Verify effective site charges, activation, mass basis and sampling separately.",
       "reference": "https://depot-e.uqtr.ca/id/eprint/7974/1/031471868.pdf#page=101",
       "scope": "static model only; no validated adsorption range",
       "gases": [
@@ -27,7 +27,7 @@
           "methane": 0.75
         },
         "observable": "excess mmol/g",
-        "risk": "仅供诊断或复现。12 Å、初始化 2000 和生产 5000 周期的三种子过量吸附排序与实验相反，不能定量预测。变更参数也须重新验证。依次核对样品、质量基准、He 空隙、力场、电荷及采样，原因未隔离。"
+        "risk": "Diagnostic reproduction only. At a 12 Å cutoff with 2000 initialization and 5000 production cycles, three seeds reversed the experimental ranking of excess uptake. The cause is unresolved. Check sample identity, mass basis, He void fraction, force field, charges and sampling. Revalidate any changes before quantitative use."
       }
     },
     "stm_340db109a256f18fc5a9c387f4ef9c79e26e132f257ffe4e05e79996c3e93ff8": {
@@ -41,7 +41,7 @@
       "identity": "source + expanded cell",
       "model": null,
       "charge_scheme": null,
-      "risk": "同名结构的标签和电荷来源不同，需逐位点重新映射。",
+      "risk": "Structures with the same name differ in site labels and charge sources. Remap every site.",
       "reference": null,
       "scope": "static model only; no validated adsorption range",
       "gases": []
@@ -57,7 +57,7 @@
       "identity": "source + expanded cell",
       "model": "Cu-BTC",
       "charge_scheme": "cif",
-      "risk": "核实活化和开放铜位点。Cu-BTC 示例仅包含 CO2。其他气体须另配相容定义。",
+      "risk": "Verify activation and open copper sites. The Cu-BTC example includes only CO2. Supply compatible definitions for other gases.",
       "reference": null,
       "scope": "static model only; no validated adsorption range",
       "gases": [
@@ -77,7 +77,7 @@
       "identity": "source topology + composition + coordination",
       "model": null,
       "charge_scheme": null,
-      "risk": "刚性孔口无法排除配体摆动和框架柔性。核查柔性或扩散实验证据，不能断言零扩散。",
+      "risk": "Rigid apertures omit linker motion and framework flexibility. Check flexibility or diffusion experiments before concluding that diffusion vanishes.",
       "reference": "https://pubmed.ncbi.nlm.nih.gov/21553843/",
       "scope": "static model only; no validated adsorption range",
       "gases": []
@@ -95,7 +95,7 @@
       "identity": "source topology + composition + coordination",
       "model": null,
       "charge_scheme": null,
-      "risk": "核实节点、缺失配体及电荷补偿，未知缺陷不能套用理想晶体参数。缺少同工况对照时，偏差方向和幅度均未知，不能断言系统性高估或低估。",
+      "risk": "Check nodes, missing linkers and charge compensation. Avoid ideal-crystal parameters for unknown defects. Without matched controls, the magnitude and direction of bias remain unknown.",
       "reference": "https://doi.org/10.1039/C7TA11155J",
       "scope": "static model only; no validated adsorption range",
       "gases": []
@@ -111,7 +111,7 @@
       "identity": "source + expanded cell",
       "model": null,
       "charge_scheme": null,
-      "risk": "重复标签影响位点映射。核实堆积和双层晶胞，层间峰查 (002)，不能仅按最近角度匹配。",
+      "risk": "Repeated labels affect site mapping. Verify stacking and the two-layer cell. Check (002) for interlayer spacing instead of matching by angle alone.",
       "reference": null,
       "scope": "static model only; no validated adsorption range",
       "gases": []

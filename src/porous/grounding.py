@@ -147,38 +147,8 @@ GOALS = {
 
 
 def normalize(text):
-    """Normalize literal labels only. Never translate quantities or change units."""
-    text = text.translate(
-        str.maketrans("，：（）［］－−₀₁₂₃₄₅₆₇₈₉", ",:()[]--0123456789")
-    )
-    for term, label in (
-        ("立方晶胞", "cubic cell"),
-        ("晶胞边长", "cell lengths"),
-        ("边长", "edge"),
-        ("晶胞角", "angles"),
-        ("晶胞体积", "cell volume"),
-        ("体积", "volume"),
-        ("截断半径", "cutoff"),
-        ("波长", "wavelength"),
-        ("晶面指数", "hkl"),
-        ("晶面间距", "interplanar"),
-        ("选择性", "selectivity"),
-        ("组分顺序", "species"),
-        ("气相摩尔分数", "mole fractions"),
-        ("绝对吸附量", "absolute loadings"),
-        ("亨利系数", "Henry coefficients"),
-        ("吸附热", "heat"),
-        ("区间半宽", "half widths"),
-        ("半宽", "half widths"),
-        ("总均方位移", "total MSD"),
-        ("滞后时间", "lags"),
-        ("时间原点数", "origin counts"),
-        ("自扩散", "self diffusion"),
-        ("推荐方法", "recommend method"),
-        ("为", "is"),
-    ):
-        text = text.replace(term, " " + label + " ")
-    return re.sub(r"\(\s*度\s*\)", "(degrees)", text)
+    """Normalize punctuation and subscripts without changing units."""
+    return text.translate(str.maketrans("−₀₁₂₃₄₅₆₇₈₉", "-0123456789"))
 
 
 def acceptable(action):
@@ -258,7 +228,7 @@ def actions(text):
                 for k, v in GOALS.items()
             }
         if re.search(
-            r"(?i)(?:\bnm|\bpm\b|\bradians?\b|\bcm[²2]|\bmg/g|\bmol/g|\bkcal|\bJ/mol(?!/K)|\bexcess\b|过量吸附|\b2D\b|\b1D\b|\bmol/kg/bar|°C)",
+            r"(?i)(?:\bnm|\bpm\b|\bradians?\b|\bcm[²2]|\bmg/g|\bmol/g|\bkcal|\bJ/mol(?!/K)|\bexcess\b|\b2D\b|\b1D\b|\bmol/kg/bar|°C)",
             text,
         ):
             return {}

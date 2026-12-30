@@ -136,7 +136,12 @@ def dispatch(app, method, p):
     if method == "prompts/list":
         return dict(
             prompts=[
-                dict(name=n, description=prompt(app, t))
+                dict(
+                    name=n,
+                    description="Plan MOF and COF simulations and review results."
+                    if n == "porous_assistant"
+                    else prompt(app, t),
+                )
                 for n, t in PROMPTS.items()
                 if n == "characterize_structure"
                 or app.testing
@@ -145,6 +150,8 @@ def dispatch(app, method, p):
         )
     if method == "prompts/get":
         name = p["name"]
+        if name == "porous_assistant_en":
+            name = "porous_assistant"
         if name not in PROMPTS or (
             name != "characterize_structure"
             and not app.testing

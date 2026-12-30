@@ -9,11 +9,11 @@
       "properties": {
         "name": {
           "type": "string",
-          "description": "引擎名，snake_case；吸附模拟枚举 graspa|raspa3"
+          "description": "Engine name in snake_case. Adsorption engines are graspa and raspa3."
         },
         "version": {
           "type": "string",
-          "description": "引擎版本，必填；无法取得时填 unknown 并在 parameters 中说明，不得省略"
+          "description": "Required engine version. If unavailable, use unknown and explain in parameters."
         }
       },
       "required": [
@@ -21,11 +21,11 @@
         "version"
       ],
       "additionalProperties": false,
-      "description": "实际执行引擎。吸附模拟只能是 graspa（GPU）或 raspa3（CPU），不得为 raspa2；几何/分析引擎填实际名称（如 zeopp、pygaps）。"
+      "description": "Record the actual engine. Adsorption accepts graspa (GPU) or raspa3 (CPU) and excludes raspa2. Use the actual geometry or analysis engine name."
     },
     "parameters": {
       "type": "object",
-      "description": "展开后的完整参数（气体、温度、压力点、力场、电荷方案、cycles 等）；不得只记模板名"
+      "description": "Expanded parameters including gases, temperature, pressures, force field, charges and cycles. A template name alone is insufficient."
     },
     "input_hashes": {
       "type": "array",
@@ -36,7 +36,7 @@
     },
     "profile": {
       "type": "string",
-      "description": "兼容字段：工具 profile 分组名（如 core/adsorption）；模拟参数预设请用 template，不要与模板混用"
+      "description": "Tool profile such as core or adsorption. Use template for simulation presets."
     },
     "engine_options": {
       "type": "object"
@@ -66,7 +66,7 @@
         "version"
       ],
       "additionalProperties": false,
-      "description": "用户/课题组自维护的模拟模板（便利预设，非协议内置清单）；展开后的完整参数必须同时写入 parameters"
+      "description": "User-maintained simulation template. Record the expanded settings in parameters as well."
     }
   },
   "required": [

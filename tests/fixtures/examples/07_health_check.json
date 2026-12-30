@@ -18,13 +18,13 @@
       {
         "name": "graspa",
         "available": false,
-        "reason": "profile adsorption 未启用（示意）",
+        "reason": "Adsorption profile disabled (example).",
         "backend": "local_gpu"
       },
       {
         "name": "raspa3",
         "available": false,
-        "reason": "profile adsorption 未启用（示意）；启用后本地 CPU 可用",
+        "reason": "Adsorption profile disabled (example). Local CPU available when enabled.",
         "backend": "local_cpu"
       }
     ],

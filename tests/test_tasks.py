@@ -37,7 +37,11 @@ def test_profiles(tmp_path):
         "forcefield",
         "visualize",
     } <= app.tools.keys()
-    assert "porous_assistant" in {x["name"] for x in dispatch(app, "prompts/list", {})["prompts"]}
+    prompts = {x["name"] for x in dispatch(app, "prompts/list", {})["prompts"]}
+    assert "porous_assistant" in prompts and "porous_assistant_en" not in prompts
+    primary = dispatch(app, "prompts/get", {"name": "porous_assistant"})
+    assert "approval" in primary["messages"][0]["content"]["text"]
+    assert primary == dispatch(app, "prompts/get", {"name": "porous_assistant_en"})
     assert "isotherm" not in App(tmp_path).tools
     assert dispatch(app, "resources/read", {"uri": "pore://tools/mixture"})["contents"]
     assert app.call("mixture", {"pressures": []})["isError"]

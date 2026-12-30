@@ -1,6 +1,6 @@
 {
   "tool": "pore_geometry",
-  "note": "数值均为示意，非文献值",
+  "note": "Illustrative values only. No literature reference.",
   "request": {
     "structure_model_id": "stm_Example01",
     "probe": {

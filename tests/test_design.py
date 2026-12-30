@@ -6,7 +6,7 @@ import pytest
 from ase import Atoms
 
 from porous.core.artifacts import crystal
-from porous.core.registry import DESIGN
+from porous.core.registry import DESIGN, PACKAGES
 from porous.modules.design.candidates import publish
 from porous.service import App
 
@@ -26,6 +26,15 @@ def ok(app, tool, **args):
     r = app.call(tool, args)
     assert not r["isError"], r
     return r["structuredContent"]["result"]
+
+
+def test_all_profiles(tmp_path):
+    service = App(tmp_path, packages=PACKAGES, adsorption=True, analysis=True)
+    try:
+        assert len(service.tools) == 67
+        assert {"mofflow2_generate", "mofdiff_generate"} <= service.tools.keys()
+    finally:
+        service.db.close()
 
 
 def test_registry(app, monkeypatch):
@@ -242,6 +251,10 @@ def test_ai_jobs(app, monkeypatch, tmp_path, failure):
     monkeypatch.setenv("MOFFLOW2_ROOT", str(model))
     monkeypatch.setenv("MOFFLOW2_PYTHON", sys.executable)
     assert len(inference.identity("mofflow2")["modes"]) == 3
+    general = model / "logs/gen/sp_module/ckpt.pt"
+    general.unlink()
+    assert inference.identity("mofflow2")["modes"] == ["known_blocks"]
+    general.write_text("fixture")
 
     def plan(mode, **kw):
         r = app.call("mofflow2_generate", dict(mode=mode, count=2, seed=42, timeout_s=40, **kw))

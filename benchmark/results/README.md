@@ -1,14 +1,6 @@
-# Original paired run · 原版配对实验
-
-[English](#english) · [中文](#中文) · [File guide](#file-guide)
-
-## English
+# Original paired run
 
 These records use the [main questions](../data/questions.jsonl). Read `groups.test` for the test split and the [report](../RESULTS.md) for limitations.
-
-## 中文
-
-这组记录使用 [主评测题面](../data/questions.jsonl)。只统计测试集时请看 `groups.test`。解释与局限见 [结果报告](../RESULTS.md)。
 
 ## File guide
 

@@ -41,11 +41,3 @@ A pass means the submitted fields meet the requested planning contracts. The sco
 1. Review allowed alternatives and reason codes with domain experts. Add independently sourced structures, near-duplicate grouping and a frozen confirmation set before generalization tests.
 2. For P3, capture raw tool requests and responses, distinguish replay from live execution and compare matched control arms. Test fixed-condition locks, repeat suppression, status checks and evidence-based success claims. Add tool use, analysis and recovery denominators.
 3. Require separate authorization for inference and simulations. Consider training only after replicated errors remain with correct evidence.
-
-## 中文摘要
-
-旧数据已按清单核验，原 8/32 题、开放 16 题及其评分均保留。开放盲测共核对 64 份原答与 43 次尝试，其中 12 次调用成功、29 次参数或文件错误、2 次科学条件不足而合理拒绝。17 次重复错误已计入 29 次。核对范围为记录与原评分的一致性，独立专家复审仍待完成。
-
-新增 24 道开发题，六个任务族各四题。任务理解、工作流、参数可分开评分。24 条标准路线和 12 条替代路线均通过合成检查。错误方法、颠倒依赖、遗漏工况和遗漏追问均被拒绝。开发自检不能据此推断模型提升、未见结构泛化或实际力场精度。
-
-下一阶段先复核规则与独立确认集，再接入工具执行、科学分析和错误恢复。模型调用、真实计算与训练另行决策。

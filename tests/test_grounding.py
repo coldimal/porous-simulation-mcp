@@ -11,9 +11,9 @@ from benchmark.run import server
 from benchmark.verify_ground import check
 from porous.grounding import actions, extract, presentation
 
-BINARY = "组分顺序 [N2,Ar]，气相摩尔分数 [0.4,0.6]，绝对吸附量 [0.32,0.96] mmol/g，区间半宽 [0.02,0.04]，计算选择性 Ar/N2"
+BINARY = "Species [N2,Ar], mole fractions [0.4,0.6], absolute loadings [0.32,0.96] mmol/g, half widths [0.02,0.04]. Calculate selectivity Ar/N2."
 HEAT = "Henry coefficients [1.4e-6, 1.1e-6] mol/kg/Pa at [325, 275] K. 95% half widths [1e-8,2e-8]. Estimate zero-coverage heat in kJ/mol."
-CELL = "晶胞边长(Å) [9,10,11] 晶胞角(度) [90,90,90] 截断半径 10 Å 求超胞重复次数"
+CELL = "Cell lengths (Å) [9,10,11] angles (degrees) [90,90,90] cutoff 10 Å. Find supercell repeats."
 
 
 @pytest.mark.parametrize(
@@ -35,7 +35,7 @@ CELL = "晶胞边长(Å) [9,10,11] 晶胞角(度) [90,90,90] 截断半径 10 Å 
         HEAT.replace("325", "275"),
         HEAT.replace("mol/kg/Pa", "mol/kg/bar"),
         HEAT.replace("K.", "°C."),
-        CELL + " 晶胞体积",
+        CELL + " cell volume",
         CELL.replace("10 Å", "-1 Å"),
     ],
 )
@@ -47,7 +47,7 @@ def test_other_gases_and_cell():
     with server() as client:
         for q, expected in [
             (CELL, [3, 2, 2]),
-            ("立方晶胞边长为 7 Å，求晶胞体积", 343),
+            ("Cubic cell edge 7 Å. Find cell volume.", 343),
             (BINARY, 2),
             (BINARY.replace("Ar/N2", "N2/Ar"), 0.5),
             (BINARY.replace("0.02,0.04", "0.32,0.04"), "unavailable"),
@@ -157,3 +157,20 @@ def test_deepseek_interactive_uses_only_one_request():
     assert interactive(fake, CELL)["value"] == [3, 2, 2]
     assert interactive(fake, "unsupported")["status"] == "needs_review"
     assert len(requests) == 1
+
+
+def test_bin_width_guard():
+    from types import SimpleNamespace
+
+    from porous.adk_guard import protect_resolution
+
+    tool = SimpleNamespace(name="zeopp_pore_size_distribution")
+    turn = SimpleNamespace(
+        invocation_id="turn",
+        state={},
+        user_content=SimpleNamespace(parts=[SimpleNamespace(text="Use 0.02 nm bins")]),
+    )
+    assert protect_resolution(tool, {}, turn)["isError"]
+    turn.invocation_id = "confirmed"
+    turn.user_content.parts[0].text = "Use a bin width of 0.1 Å"
+    assert protect_resolution(tool, {}, turn) is None

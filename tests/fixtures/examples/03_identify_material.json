@@ -1,13 +1,13 @@
 {
   "tool": "identify_material",
-  "note": "标识符为示意占位",
+  "note": "Illustrative placeholder identifiers.",
   "request": {
     "structure_model_id": "stm_Example01"
   },
   "response": {
     "material": {
       "material_id": "mat_Example01",
-      "name": "示例材料（示意）",
+      "name": "Example material",
       "material_class": "mof",
       "aliases": [],
       "identifiers": {

@@ -1,14 +1,6 @@
-# Choosing tests · 如何选择测试
-
-[English](#english) · [中文](#中文) · [File guide](#file-guide)
-
-## English
+# Choosing tests
 
 Run `python -m pytest -q tests/test_analysis.py` from the repository root for numerical tools or `python -m pytest -q` for the local suite. Some integration tests require fresh run records.
-
-## 中文
-
-在仓库根目录运行 `python -m pytest -q tests/test_analysis.py` 即可单独验证数值工具。要检查全部本地用例，运行 `python -m pytest -q`。部分集成用例需要先生成本机记录。
 
 ## File guide
 

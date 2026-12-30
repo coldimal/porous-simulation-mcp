@@ -1,6 +1,6 @@
 {
   "tool": "identify_material",
-  "note": "护栏拒绝示例：对 COF 请求 MOF 专属识别",
+  "note": "Reject a MOF-only identification method for a COF.",
   "request": {
     "structure_model_id": "stm_Example02",
     "method": "mofid"
@@ -9,7 +9,7 @@
     "isError": true,
     "structuredContent": {
       "code": "NOT_APPLICABLE",
-      "message": "MOFid 仅适用于 MOF；该结构材料类别为 cof。",
+      "message": "MOFid applies only to MOFs. This structure is a COF.",
       "retryable": false,
       "details": {
         "material_class": "cof",
@@ -18,15 +18,15 @@
       "alternatives": [
         {
           "tool": "identify_material",
-          "reason": "改用 method=auto，按 COF 走拓扑+堆积判定"
+          "reason": "Use method=auto to assess COF topology and stacking."
         }
       ],
-      "hint": "不要把 MOFid 结果用于非 MOF 材料。"
+      "hint": "Do not apply MOFid to other material classes."
     },
     "content": [
       {
         "type": "text",
-        "text": "NOT_APPLICABLE MOFid 仅适用于 MOF；该结构材料类别为 cof。 不要把 MOFid 结果用于非 MOF 材料。"
+        "text": "NOT_APPLICABLE MOFid applies only to MOFs. This structure is a COF. Do not apply MOFid to other material classes."
       }
     ]
   }
