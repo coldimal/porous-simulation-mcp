@@ -1,6 +1,6 @@
-# Server package
+# MCP server and scientific tools
 
-Start with installed `porous-mcp` or `python server.py` from the root. Both follow the same path.
+Start the stdio server with `porous-mcp` after installation or run `python server.py` from the repository root.
 
 [Startup](main.py) → [JSON-RPC](init_mcp.py) → [routing](service.py) → [calculation](modules/README.md) → [summary](modules/util/summary.py).
 
