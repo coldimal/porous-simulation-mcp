@@ -17,10 +17,18 @@ def executable(name):
 
 
 def fingerprint(name):
+    from .registry import AI
+    if name in AI:
+        from porous.modules.design.inference import identity
+        return identity(name)["fingerprint"]
     return digest(executable(name).read_bytes())
 
 
 def capability(name):
+    from .registry import DESIGN
+    if name in DESIGN:
+        from porous.modules.design import capability as probe
+        return probe(name)
     info = dict(
         name=name,
         available=True,

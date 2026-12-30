@@ -4,6 +4,8 @@
 
 ## English
 
+**MOF design** · Install `pip install '.[design]'` for optional editing and assembly. Select `--mofun --autografs --pormake` individually or together. See [building blocks, native edits and local inference](src/porous/modules/README.md#designing-a-mof).
+
 A local MCP server for metal–organic frameworks (MOFs) and covalent organic frameworks (COFs). Connect Google ADK or another stdio client to inspect CIFs, analyze pores, simulate powder diffraction and plan adsorption or diffusion calculations. The server works without a model key.
 
 ### Quick start
@@ -64,6 +66,8 @@ Run `python -m benchmark.score` for offline replay or `python -m benchmark.v2 --
 See the [tested examples](quick_start/README.md) for all 53 tools, [workflow inputs](src/porous/workflows/README.md) for temperature swings and [model limits](src/porous/data/README.md) for H₂ and N₂.
 
 ## 中文
+
+**MOF 设计**　使用 `pip install '.[design]'` 安装可选编辑与组装依赖。按需启用 `--mofun --autografs --pormake`。参见[构件、结构编辑与本地推理](src/porous/modules/README.md#MOF-设计)。
 
 这是面向 MOF 和 COF 研究的本地 MCP 服务。可从 Google ADK 或其他 stdio 客户端检查 CIF、分析孔结构、模拟粉末衍射，并准备吸附与扩散计算。服务本身无需模型密钥。
 

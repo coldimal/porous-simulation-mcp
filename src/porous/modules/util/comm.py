@@ -103,7 +103,7 @@ def prepare(app, args, task, prepared):
             updated_at=iso(now),
             expires_at=iso(now + 86400),
             idempotency_key=key,
-            resources=dict(backend="local_cpu", gpu_required=False),
+            resources=plan.get("resources", dict(backend="local_cpu", gpu_required=False)),
             confirmation=dict(required=True, confirmed=False, summary=summary),
         )
         proof = snapshot(j, plan)
@@ -116,7 +116,7 @@ def prepare(app, args, task, prepared):
             parameters=plan,
             input_hashes=[
                 "sha256:" + plan["input_uri"].split("/")[-1],
-                "sha256:" + p["structure_model_id"][4:],
+                *(["sha256:" + p["structure_model_id"][4:]] if "structure_model_id" in p else []),
             ],
             created_at=iso(now),
             server_version=__version__,
@@ -129,8 +129,8 @@ def prepare(app, args, task, prepared):
             "calculation",
             dict(
                 calculation_id=cid,
-                calculation_type=task,
-                structure_model_id=p["structure_model_id"],
+                calculation_type="structure_generation" if task in ("mofflow2_generate","mofdiff_generate") else task,
+                **({"structure_model_id": p["structure_model_id"]} if "structure_model_id" in p else {}),
                 status="prepared",
                 created_at=iso(now),
                 provenance=provenance,

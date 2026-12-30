@@ -4,6 +4,40 @@
 
 ## English
 
+### Designing a MOF
+
+Run the following from the repository root on Linux or WSL. Choose only the profiles you need. Keep the server in modern mode.
+
+```bash
+python -m pip install '.[design]'
+mkdir -p workspace
+porous-mcp --workspace workspace --mofun --autografs --pormake
+```
+
+1. Call `autografs_slots` with `{"topology":"pcu"}`. Inspect the returned slot order. For the bundled six- and two-connected slots, try `autografs_build` with the input below. An invalid combination returns its own failure alongside successful items.
+
+```json
+{"combinations":[{"topology":"pcu","blocks":["Zn_mof5_octahedral","Benzene_linear"]}]}
+```
+
+2. Expect a registered candidate with composition Zn4 C24 H12 O13, a CIF resource and a native framework URI. Keep the native URI for slot edits. Use `autografs_edit` with `operation="defect"`, `indices=[1]`, a chemical rationale in `basis` and explicit `confirmed=true` for a single uncapped vacancy. Inspect coordination before choosing compensation.
+3. Pass the original structure ID to `autografs_deconstruct`. Review the inferred bonds, guests and periodic mapping. Use `pormake_build` with the following input after replacing the two placeholders. Without confirmation, inferred blocks are rejected.
+
+```json
+{"combinations":[{"topology":"pcu","nodes":["NODE_URI"],"linker":"LINKER_URI","confirmed":true}]}
+```
+
+**Building blocks.** Import installed names via `autografs_import` or `pormake_import`. For `mof_import_block`, supply name, role, source, license, version and sites such as `[{"element":"X","xyz":[0,0,0]},{"element":"C","xyz":[1,0,0]},{"element":"X","xyz":[2,0,0]}]`. This example tests geometry only. X marks an attachment point. Unknown charge stays unknown. `mof_find_blocks` groups matching ordered geometry, charge, role and bond indices. Rotations and atom permutations may remain separate. `mof_convert_block` exports geometry to XYZ. It cannot certify compatibility with a trained model.
+
+**Local edits.** Use `mofun_match` to locate a periodic pattern. For `mofun_edit`, supply zero-based parent model indices to remove and absolute Cartesian insert sites in angstroms. Preview first and repeat with a reviewed basis and confirmation. Metal substitution takes a metal symbol. Mixing takes complete eligible groups and an exactly attainable fraction. Coordinated guest removal, detached replacements and overlapping sites are rejected. The site editor uses ASE geometry checks and MOFUN supplies pattern matching. Recheck charges and force fields after every edit.
+
+**Optional GPU profiles.** Install [MOFFlow-2](https://github.com/nayoung10/MOFFlow-2/tree/385a5a7) and [MOFDiff](https://github.com/microsoft/MOFDiff/tree/e0b207e) in separate, trusted upstream environments. Set absolute `MOFFLOW2_ROOT`, `MOFFLOW2_PYTHON`, `MOFDIFF_ROOT` and `MOFDIFF_PYTHON` for the selected profiles. Keep each upstream .env consistent with its own root. Never use an untrusted model or checkpoint. The server does not download weights.
+
+- `--mofflow2` expects upstream `logs/{csp,gen}/sp_module`, `logs/gen/seq_module_{cond,uncond}` with config.yaml and ckpt.pt, data/metals/gen/metal_lib_train.pkl and data/seqs/vocab.json. Use `mofflow2_generate` with `mode` set to `known_blocks` (native metal tokens and linker SMILES separated by <SEP>), `unconditional` or `conditional`. Known blocks use the native sequence loader. The default predictor requires dedicated CSP weights. Only explicit `predictor="gen"` selects the generation checkpoint for the same input. Inspect the returned atom counts and sequence, then independently verify final chemistry.
+- `--mofdiff` expects pretrained/mofdiff_ckpt, the corresponding encoder and pretrained/bb_emb_space.pt. For unconditional sampling only, a matched pretrained/bb_compact.npz cache can substitute for that file when the original is absent. Use `mofdiff_generate` for `unconditional` sampling or `optimize` with data/MetalOxo.lmdb. Optimization starts from dataset samples.
+- Check `catalog` first. Example planning input is `{"mode":"conditional","target_mmol_g":2,"count":1,"seed":42,"timeout_s":300}`. Only conditional generation and optimization accept the CO₂ vacuum-swing target. Review the plan and budget before `submit_job`. Use `get_job_status`, `cancel_job` or `get_job_result` and read samples_uri for individual outcomes. A target is never an adsorption measurement. Check candidates, rejected and review separately. A successful GPU job may produce zero usable candidates. On timeout or engine failure, check the failed step for complete samples. Partial files are ignored. The geometric screen uses the same short-contact and periodicity rules as inspect_structure. File discovery alone cannot verify inference or GPU compatibility.
+
+
 ### Software profiles
 
 Run `porous-mcp --workspace workspace --raspa3 --analysis --lammps --vasp --bader` or select a subset. The older examples below use `--compat legacy`. The default CLI translates these names. Shared tools keep their names. Never mix the two modes in one session.
@@ -72,6 +106,14 @@ With `--adsorption`, `convert_structure` exports registered geometry as `cif`, `
 Use `get_job_result(job_id, direction)` to evaluate an existing mixture point without resubmission. For external absolute loadings, `binary_selectivity` accepts omitted `halfwidths`. A zero denominator or an interval spanning zero prevents a ratio. Marginal widths alone do not determine the ratio uncertainty.
 
 ## 中文
+
+### MOF 设计
+
+在 Linux 或 WSL 中安装 `.[design]`，按需启用 `--mofun`、`--autografs`、`--pormake`。先查询 `autografs_slots`，再使用英文示例按槽位顺序组装。示例应得到含 53 个原子的候选结构。保留原生框架引用，以便按槽位编辑。拆解得到的构件需核对连接关系，再交给 PORMAKE 或 AuToGraFS 重建。构件库按来源保留版本，X 表示连接点，未知电荷留空。
+
+对已有晶体，先运行 `mofun_match`，再用 `mofun_edit` 预览官能化、配体或金属替换、混合配体、缺陷、补偿和客体操作。位点从 0 起算，插入坐标为母体晶胞内的笛卡尔坐标，单位 Å。确认化学依据后生成新结构。混合比例必须能由所选位点实现。补偿方案、配位、电荷与力场均需独立核查。
+
+AI 工具通过 `--mofflow2` 和 `--mofdiff` 单独启用。按英文段落配置独立环境、权重和数据，使用 `catalog` 检查。给定构件需要模型原生序列，默认使用专用 CSP 权重。只有显式指定 `predictor="gen"` 时才使用生成阶段的结构预测器。请核对几何拒绝数、待复核数和候选数，作业执行成功时可用候选仍可能为零。性质条件生成和性质优化均需指定 CO₂ 真空变压工作容量目标，单位 mmol/g。确认作业后才能启动推理，结果按样本编号返回。超时或引擎报错时，失败步骤仍会保留已完整写出的样本。模型条件不能作为吸附计算结果。
 
 ### 多软件使用
 
@@ -192,3 +234,13 @@ Use `get_job_result(job_id, direction)` to evaluate an existing mixture point wi
 | [`bader/__init__.py`](bader/__init__.py) | Define the independent partition and import operations. |
 | [`bader/partition.py`](bader/partition.py) | Verify a reference grid, run a confirmed partition and store ACF output. |
 | [`bader/analysis.py`](bader/analysis.py) | Map electron counts to atoms and check charge conservation. |
+| [`design/__init__.py`](design/__init__.py) | Discover optional software profiles and install shared block tools. |
+| [`design/library.py`](design/library.py) | Store Cartesian fragments, anchor sites, source versions and geometry exports. |
+| [`design/candidates.py`](design/candidates.py) | Screen periodic contacts and register candidate CIFs with provenance. |
+| [`design/inference.py`](design/inference.py) | Bind model inputs to confirmation and recover individual sample outcomes. |
+| [`design/runner.py`](design/runner.py) | Run upstream model scripts in their dedicated interpreters. |
+| [`mofun/__init__.py`](mofun/__init__.py) | Find periodic patterns and preview or apply explicit site edits. |
+| [`autografs/__init__.py`](autografs/__init__.py) | Build frameworks, edit native slots and extract provisional fragments. |
+| [`pormake/__init__.py`](pormake/__init__.py) | Assemble node and edge combinations on installed nets. |
+| [`mofflow2/__init__.py`](mofflow2/__init__.py) | Register known-block prediction and unconditional or conditional generation. |
+| [`mofdiff/__init__.py`](mofdiff/__init__.py) | Register sampling and latent property optimization. |

@@ -11,6 +11,9 @@ RENAMES.update(import_raspa3_output="raspa3_import_output", simulate_pxrd="pymat
 RENAMES.update(
     {k: "zeopp_" + k for k in ("pore_geometry", "pore_surface_volume", "pore_size_distribution")}
 )
+DESIGN = ("mofun", "autografs", "pormake", "mofflow2", "mofdiff")
+AI = ("mofflow2", "mofdiff")
+PACKAGES = ("lammps", "vasp", "bader", *DESIGN)
 JOBS = {"submit_job", "get_job_status", "cancel_job", "get_job_result"}
 
 
@@ -62,21 +65,24 @@ def install(app):
     from porous.workflows.multiengine import extend
 
     require(
-        app.modern and set(app.packages) <= {"lammps", "vasp", "bader"},
+        app.modern and set(app.packages) <= set(PACKAGES),
         "Select new engines only in modern mode.",
     )
     common = {"catalog", "recommend_workflow", "convert_structure", "visualize"}
-    if set(app.packages) & {"lammps", "bader"}:
+    if set(app.packages) & {"lammps", "bader", *AI}:
         common |= JOBS
     for key in sorted(common):
         app.names[key] = key
         app.tools.setdefault(key, deepcopy(TOOLS[key]))
+    if set(app.packages).intersection(DESIGN):
+        from porous.modules.design import install_common
+        install_common(app)
     for package in app.packages:
         import_module("porous.modules." + package).install(app)
     for schema in app.tools.values():
         defs = schema["outputSchema"]["$defs"]
         if "job" in defs:
-            defs["job"]["properties"]["engine"]["enum"] += ["lammps", "bader"]
+            defs["job"]["properties"]["engine"]["enum"] += ["lammps", "bader", *AI]
     extend(app.tools["recommend_workflow"]["inputSchema"]["properties"])
 
 

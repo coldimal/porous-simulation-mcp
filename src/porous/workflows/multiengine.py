@@ -38,6 +38,7 @@ def route(app, name, a):
             info = capability(package)
             guide["backends"][package] = info
             guide["supported"].extend(k for k in app.handlers if k.startswith(package + "_"))
+        guide["supported"].extend(k for k in app.handlers if k.startswith("mof_"))
         guide["references"] = {
             "lammps": "https://docs.lammps.org/units.html",
             "vasp": "https://vasp.at/wiki/CHGCAR",

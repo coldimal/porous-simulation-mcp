@@ -14,6 +14,7 @@ requires-python = ">=3.12"
 dependencies = ["jsonschema>=4.26", "numpy", "scipy", "ase", "pymatgen", "jdk4py"]
 
 [project.optional-dependencies]
+design = ["mofun==1.0", "autografs==3.2.0", "pormake==0.2.3"]
 charges = ["openbabel-wheel"]
 plot = ["matplotlib"]
 verify = ["google-adk[mcp]", "mcp", "tiktoken", "pytest"]

@@ -22,6 +22,7 @@ def run_cli(app, jid, path, timeout, command=None):
             stdin=subprocess.DEVNULL,
             stdout=log,
             stderr=log,
+            start_new_session=True,
             env={**os.environ, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"},
         )
         start = heartbeat = time.monotonic()
@@ -45,7 +46,14 @@ def run_cli(app, jid, path, timeout, command=None):
                 raise Fault("ENGINE_FAILED", f"Engine exit {child.returncode}. See engine.log.")
         finally:
             if child.poll() is None:
-                child.kill()
+                if os.name == "posix":
+                    import signal
+                    try:
+                        os.killpg(child.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                else:
+                    child.kill()
             child.wait()
 
 

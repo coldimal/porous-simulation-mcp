@@ -4,9 +4,11 @@ The validation profile and the adsorption profile are mutually exclusive.
 """
 
 import argparse
+from contextlib import redirect_stdout
 import json
 import sys
 
+from porous.core.registry import PACKAGES
 from porous.init_mcp import handle
 from porous.service import App, dump
 
@@ -24,10 +26,10 @@ def main():
         help="Enable read-only numerical postprocessing",
     )
     ap.add_argument("--compat", choices=("legacy", "modern"), default="modern")
-    for package in ("lammps", "vasp", "bader"):
+    for package in PACKAGES:
         ap.add_argument("--" + package, action="store_true")
     args = ap.parse_args()
-    packages = tuple(x for x in ("lammps", "vasp", "bader") if getattr(args, x))
+    packages = tuple(x for x in PACKAGES if getattr(args, x))
     if packages and (args.validation_only or args.compat == "legacy"):
         ap.error("New engines require modern mode")
     app = App(
@@ -40,7 +42,9 @@ def main():
     )
     for line in sys.stdin.buffer:
         try:
-            response = handle(app, json.loads(line))
+            # Third-party Python libraries may print diagnostics during import or execution.
+            with redirect_stdout(sys.stderr):
+                response = handle(app, json.loads(line))
         except (ValueError, UnicodeError):
             response = dict(
                 jsonrpc="2.0", id=None, error=dict(code=-32700, message="Bad JSON")

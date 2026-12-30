@@ -33,3 +33,4 @@ Run `python -m pytest -q tests/test_analysis.py` from the repository root for nu
 | File | Purpose |
 | --- | --- |
 | [`test_multiengine.py`](test_multiengine.py) | Check profile isolation, dual-material inputs, synthetic observables and recovery. |
+| [`test_design.py`](test_design.py) | Check design profiles, edit guards, model job controls and optional assembly round trips. |

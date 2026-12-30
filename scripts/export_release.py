@@ -91,7 +91,7 @@ REPO = [
     "scripts/*.py",
     *(f"tests/test_{name}.py" for name in (
         "adsorption", "analysis", "contract", "dataset", "grounding", "planning",
-        "recommendations", "research", "science", "tasks", "multiengine",
+        "recommendations", "research", "science", "tasks", "multiengine", "design",
     )),
     "tests/budget.json",
     "tests/fixtures/MCP-LICENSE",

@@ -1,10 +1,12 @@
 """Bind only allowlisted local calculations to the existing confirmation gate."""
 
 from porous.core.capabilities import capability, executable, fingerprint
-from porous.modules.engines import require
+from porous.core.registry import AI
+from porous.modules.engines import Fault, require
 from porous.modules.util.common import digest, dump
 
 LOCAL = {
+    **{name + "_generate": name for name in AI},
     "lammps_minimize": "lammps",
     "lammps_relaxation": "lammps",
     "lammps_dynamics": "lammps",
@@ -62,14 +64,28 @@ def execute(app, jid, plan, bundle):
     if not persist(app, jid, result, "Preparing " + name, 0.1):
         return
     try:
-        if name == "lammps":
+        if name in AI:
+            from porous.modules.design.inference import collect, materialize
+        elif name == "lammps":
             from porous.modules.lammps.dynamics import collect, materialize
         else:
             from porous.modules.bader.partition import collect, materialize
         args = materialize(app, folder, bundle)
         require(app.get(jid, "job")["state"] == "running", "Job cancelled.")
-        run_cli(app, jid, folder, plan["budget"]["max_engine_seconds"], [executable(name), *args])
-        step.update(result=collect(app, folder, bundle), state="succeeded")
+        command = args if name in AI else [executable(name), *args]
+        try:
+            run_cli(app, jid, folder, plan["budget"]["max_engine_seconds"], command)
+        except Fault as exc:
+            if name not in AI or exc.data["code"] not in ("ENGINE_FAILED", "ENGINE_TIMEOUT"):
+                raise
+            # Recover completed samples without changing the failed job's state.
+            step.update(state="failed", reason=str(exc)[:300], result=collect(app, folder, bundle))
+        else:
+            step.update(result=collect(app, folder, bundle), state="succeeded")
+            if name in AI and step["result"]["failed"]:
+                step.update(
+                    state="failed", reason="Incomplete batch. Inspect samples_uri for per-sample results."
+                )
     except Exception as exc:
         step.update(state="failed", reason=str(exc)[:300])
     log = folder / "engine.log"
